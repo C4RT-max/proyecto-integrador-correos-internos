@@ -1,0 +1,6 @@
+digraph arquitectura {
+ graph [rankdir=LR,bgcolor="white",fontname="Arial",fontsize=17,pad=.2,nodesep=.45,ranksep=.65]; node [shape=box,style="rounded,filled",fillcolor="#e9f1f8",color="#334b63",fontname="Arial",fontsize=13,margin=.17]; edge [fontname="Arial",fontsize=11,color="#38556e",arrowsize=.8];
+ subgraph cluster_client {label="Equipo empleado · sede 1 o 2";color="#a8b8c8"; client [label="Cliente Go\nApp + ConsoleUI + APIClient\nToken solo en memoria"];}
+ subgraph cluster_server {label="Entorno de servidores de la empresa";color="#a8b8c8"; go [label="Servidor Go\nHandler / MailService\nSessionValidator / Authorizer"]; auth [label="FastAPI\nCredenciales con hash\nSesiones y bloqueo"]; store [shape=cylinder,label="Volumen privado del servidor Go\nmail.json + mail.json.bak\nMensajes, adjuntos, copias",fillcolor="#e7f4e8"]; go -> store [label="Lectura / escritura",dir=both]; go -> auth [label="Validar token / destinatario",dir=both];}
+ client -> go [label="HTTPS + JSON\nOperaciones con token",dir=both]; client -> auth [label="HTTPS\nLogin / logout",dir=both];
+}

@@ -7,3 +7,8 @@
 __pycache__/
 .venv/
 tmp/
+
+# Archivos privados y temporales de Fase 4
+runtime/
+*.pyc
+*.bak

@@ -1,0 +1,8 @@
+# Añadir al .gitignore existente; no reemplazarlo.
+.env
+runtime/
+.venv/
+__pycache__/
+*.pyc
+*.key
+*.bak

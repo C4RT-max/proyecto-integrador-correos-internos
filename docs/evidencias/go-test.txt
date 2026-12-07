@@ -1,0 +1,30 @@
+?   	correos/cmd/mail-client	[no test files]
+?   	correos/cmd/mail-server	[no test files]
+?   	correos/internal/authclient	[no test files]
+?   	correos/internal/config	[no test files]
+?   	correos/internal/domain	[no test files]
+?   	correos/internal/handler	[no test files]
+=== RUN   TestSessionExpiredClearsToken
+    client_test.go:37: 401 elimina token del cliente; vuelve al login
+--- PASS: TestSessionExpiredClearsToken (0.01s)
+PASS
+ok  	correos/internal/client	0.014s
+=== RUN   TestInvalidInputAndAuthorization
+    service_test.go:39: Destinatario inexistente rechazado; administrador no participante denegado
+--- PASS: TestInvalidInputAndAuthorization (0.00s)
+PASS
+ok  	correos/internal/mail	(cached)
+?   	correos/internal/session	[no test files]
+?   	correos/internal/transport	[no test files]
+?   	correos/internal/ui	[no test files]
+=== RUN   TestPersistenceAndCopies
+    store_test.go:38: Persistencia tras reapertura; copia del remitente conservada
+--- PASS: TestPersistenceAndCopies (0.00s)
+=== RUN   TestBackupIsolated
+    store_test.go:61: Copia recién creada, reapertura aislada en 1.372853ms
+--- PASS: TestBackupIsolated (0.00s)
+=== RUN   TestBackupSchedule
+    store_test.go:86: Respaldo con antigüedad simulada 24 h renovado: edad 965.007µs
+--- PASS: TestBackupSchedule (0.00s)
+PASS
+ok  	correos/internal/repository	(cached)

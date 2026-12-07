@@ -13,3 +13,8 @@ Esta carpeta respalda la documentación del repositorio y organiza los entregabl
 Documentos complementarios: [integridad y licencia](INTEGRIDAD_Y_LICENCIA.md) y [estado de entrega](ENTREGA.md).
 
 Los acuerdos de organización están confirmados por los tres integrantes. El trabajo se limita a fase 1.
+
+
+## Fase 4 POO
+
+Se conserva arriba la documentación histórica de Fase 1. Esta rama añade el [informe de Fase 4](Fase4_POO_Grupo9.pdf), el [informe de Fase 3](Fase3_POO_Grupo9.pdf), código y diagramas editables. Consultar el [estado actual y pendientes](../ESTADO_FASE4.md).

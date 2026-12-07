@@ -62,3 +62,118 @@ Aqui se presentaran los archivos entregables de la materia de TECNOLOGIA DE COMU
 4. [Ver tabla de cronograma](./docs/updated_schedule.md)
 5. [Ver diagrama](./pkt-topology/Diagrama_pkt.png) 
 6. [Descargar archivo pkt](./pkt-topology/archivo_pocket_tracer_terminado_proyecto.pkt)
+
+
+---
+
+# Fase 4 POO: implementación y revisión
+
+Universidad Internacional del Ecuador · Grupo 9 · Paralelo 3-B.
+Integrantes: José Martín Fuel, Kevin Almache y Felipe Montenegro.
+Repositorio base: https://github.com/elskibidikevinxd/proyecto-integrador-correos
+
+> Esta rama incorpora Fase 4 sobre la versión de Kevin del 4 de noviembre (2fbb0c6), conservando sus archivos e historial. La relación histórica es inversa: el repositorio de Kevin es un fork de este repositorio. Ver [estado e integración](ESTADO_FASE4.md).
+
+## Fase 4
+
+[Informe de implementación y resultados](docs/Fase4_POO_Grupo9.pdf) · [Fase 3 original](docs/Fase3_POO_Grupo9.pdf) · [Diagramas editables](docs/).
+
+La aplicación de consola en Go permite inicio/cierre de sesión, bandeja, enviados, envío, lectura, descarga de adjuntos y eliminación de la copia propia. No utiliza SMTP ni correo externo. El cliente inicia sesión directamente en FastAPI por HTTPS; Go valida cada token en FastAPI antes de entregar datos. El servidor es el único que accede al archivo privado JSON y sus respaldos. La elección de JSON es una implementación local de la persistencia privada definida en Fase 3; no se verificó un motor obligatorio en el PDF POO de Fase 2. El servicio FastAPI incluido es de demostración independiente: verificar los contratos contra el servicio oficial del equipo antes de integrar.
+
+## Requisitos
+
+Go 1.23 o superior, Python 3.10+, OpenSSL, Git, terminal Bash (macOS/Linux o WSL). Python instala FastAPI y Uvicorn. En Windows usar WSL o Git Bash con `stty`; el cliente oculta contraseña mediante `stty` en terminal interactiva. Ejecutar en red privada de laboratorio, no publicar en Internet.
+
+## Instalación y ejecución local
+
+Desde la raíz del proyecto:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r auth-demo/requirements.txt
+cp .env.example .env
+bash scripts/cert.sh 127.0.0.1
+```
+
+Terminal 1 (entorno virtual activado): `bash scripts/auth.sh`
+
+Terminal 2: `bash scripts/server.sh`
+
+Terminal 3: `bash scripts/client.sh`
+
+El certificado de laboratorio se crea localmente. No deshabilitar la validación TLS. No compartir el archivo `server.key`. El usuario de prueba es ficticio; la contraseña se introduce en consola y no se escribe en Go ni se persiste. Las cuentas se inicializan con hash PBKDF2-HMAC-SHA256 de 600.000 iteraciones, sesiones opacas en memoria y bloqueo de cinco fallos por quince minutos. El servicio demo pierde sesiones y estados de bloqueo al reiniciarse; para uso real debe emplearse el servicio oficial persistente.
+
+| Usuario ficticio | Clave de demostración | Rol |
+|---|---|---|
+| martin@interna | Demo-martin-2026! | empleado |
+| kevin@interna | Demo-kevin-2026! | empleado |
+| felipe@interna | Demo-felipe-2026! | empleado |
+| admin@interna | Demo-admin-2026! | administrador |
+
+No usar estas claves para ninguna cuenta real. Los datos en `runtime/` son privados, se excluyen de Git. La implementación de cuentas administrativas no incluye altas o bajas desde Go; el respaldo y restauración de laboratorio están protegidos por el rol admin (`POST /admin/backup` y `POST /admin/restore`). La restauración sustituye el estado actual: probar solo con datos ficticios. Se revisa la antigüedad de respaldo cada hora y se renueva a partir de 23 horas mientras el servidor funciona.
+
+## Variables de entorno
+
+Se cargan desde `.env` por los scripts; se pueden exportar manualmente antes de `go run`.
+
+| Variable | Propósito |
+|---|---|
+| MAIL_LISTEN | Dirección de escucha del servidor Go |
+| MAIL_URL | URL HTTPS del servidor Go |
+| AUTH_URL | URL HTTPS del servicio FastAPI |
+| MAIL_DATA | Ruta privada del archivo JSON |
+| TLS_CERT / TLS_KEY | Certificado y clave privada del servidor |
+| TLS_CA | Certificado público que el cliente y servidor confían en laboratorio |
+| DEMO_PASSWORD_* | Claves ficticias del servicio FastAPI demo; se establecen en auth.sh |
+
+## Probar en dos equipos (evidencia obligatoria)
+
+1. Equipo servidor: localizar IPv4 LAN (`ipconfig getifaddr en0` en macOS Wi-Fi; `ip -4 addr` en Linux; `ipconfig` en Windows). Ambos equipos deben estar en la misma LAN o red enrutada autorizada.
+2. Crear el certificado usando la IPv4 real del servidor: `bash scripts/cert.sh IP_REAL`. Editar `.env`: `MAIL_URL=https://IP_REAL:8443`, `AUTH_URL=https://IP_REAL:9443`, `MAIL_LISTEN=0.0.0.0:8443`. Iniciar FastAPI y servidor como arriba. Permitir solo puertos 8443 y 9443 desde la red de laboratorio si el firewall los bloquea. No abrirlos a Internet.
+3. Equipo cliente: clonar el fork; copiar únicamente `runtime/tls/server.crt` del servidor al cliente (verificar huella por canal confiable). Crear `.env` con las mismas URL y `TLS_CA=../runtime/tls/server.crt`. No copiar `server.key`, `mail.json` ni `.env` del servidor. Ejecutar `bash scripts/client.sh`.
+4. Registrar la IP real de cada equipo y una operación de envío/lectura. Capturar terminal del servidor con IP y servicio, y terminal del cliente con su IP y menú/resultado. Enviar como martin y consultar como kevin. No capturar contraseñas ni tokens. Guardar capturas en `docs/evidencias/` y añadirlas al informe.
+
+## Pruebas
+
+```bash
+cd app-go
+go build ./...
+go vet ./...
+go test -v ./...
+cd ..
+python3 scripts/integration.py
+```
+
+La integración inicia procesos reales en un solo equipo, con almacenamiento aislado, TLS verificado y FastAPI demo. Genera resultados y registros en `docs/evidencias/`. No equivale a pruebas en dos equipos. CP-01 a CP-24 conservan numeración de Fase 3; CP-25 añade medición de RNF-01 (2 s). Los códigos RF-SW distintos de 02 y 03 y umbrales originales RNF-02 a RNF-07 deben cotejarse con el PDF POO Fase 2. No sustituir resultados por afirmaciones generales.
+
+## Estructura
+
+```text
+app-go/
+  cmd/mail-client/    # arranque cliente
+  cmd/mail-server/    # arranque servidor
+  internal/client/    # APIClient
+  internal/ui/        # App y ConsoleUI
+  internal/handler/   # Handler, rutas, validación
+  internal/session/   # Principal, SessionValidator
+  internal/authclient/# adaptador FastAPI
+  internal/mail/      # MailService, Authorizer
+  internal/domain/    # Message, Attachment, Box
+  internal/repository/# Store, MailRepository
+  internal/config/    # variables y TLS
+  internal/transport/ # Server HTTPS
+  go.mod
+auth-demo/            # servicio auxiliar
+docs/                 # informe y evidencias
+```
+
+## Licencia y créditos
+
+El repositorio base declara licencia MIT; su archivo LICENSE debe conservarse al integrar en el fork (este ZIP es una superposición y no incluye el repositorio completo). Go: biblioteca estándar. FastAPI y Uvicorn: dependencias de demostración. Se utilizó ChatGPT (OpenAI) para asistencia en diseño, implementación de código, pruebas automatizadas, elaboración de diagramas y preparación de documentación; los integrantes deben revisar, validar y defender el resultado, y registrar sus propias contribuciones reales. No se atribuyen commits ni actividades no verificadas.
+
+Autores del proyecto: José Martín Fuel (coordinación de software según README base), Kevin Almache (infraestructura y repositorio según README base), Felipe Montenegro (comunicación, seguridad e integridad según README base). Distribución sugerida para revisión Fase 4: Martín cliente y operaciones; Kevin integración y red; Felipe pruebas, seguridad y documentación. No son aportes realizados hasta que cada integrante los revise y registre en su propio commit.
+
+## Revisión final del paquete
+
+Consultar `ESTADO_FASE4.md` antes de integrar. Diagramas vigentes: `docs/*.drawio`. Informe final: `docs/Fase4_POO_Grupo9.pdf`. Regenerar con `scripts/generate_report_final.py`. Las comprobaciones nuevas de Go están en `docs/evidencias/revision-final-go*.txt`; los registros de integración anteriores se conservan sin modificaciones.

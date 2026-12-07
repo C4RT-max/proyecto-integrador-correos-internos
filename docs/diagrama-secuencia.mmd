@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor U as Usuario
+    participant C as Cliente Go
+    participant G as Servidor Go
+    participant F as FastAPI
+    participant D as Datos privados
+    U->>C: ID y contraseña
+    C->>F: POST /auth/login (HTTPS)
+    alt Credenciales correctas
+        F-->>C: 200 token (solo memoria)
+    else Credenciales incorrectas o bloqueo
+        F-->>C: 401/429 sin token
+        C-->>U: Error; permite reintentar
+    else FastAPI no responde
+        F--xC: Error de conexión / timeout
+        C-->>U: Servicio no disponible; no cierra
+    end
+    U->>C: Consultar bandeja
+    C->>G: GET /inbox + token
+    G->>F: POST /auth/validate
+    alt Sesión válida
+        F-->>G: 200 Principal
+        G->>D: Consulta autorizada del buzón
+        D-->>G: Datos propios
+        G-->>C: 200 mensajes
+    else Sesión vencida o revocada
+        F-->>G: 401
+        G-->>C: 401 sin datos
+        C-->>U: Borra token; volver al login
+    else FastAPI no responde
+        F--xG: Timeout / conexión fallida
+        G-->>C: 503 sin datos (fail closed)
+    end

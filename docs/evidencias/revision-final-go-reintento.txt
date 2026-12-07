@@ -1,0 +1,23 @@
+Reintento con permiso para servidor temporal local. Mismo código.
+$ go test -count=1 -v ./...
+TestSessionExpiredClearsToken: PASS; 401 elimina token del cliente; vuelve al login.
+=== RUN   TestInvalidInputAndAuthorization
+    service_test.go:39: Destinatario inexistente rechazado; administrador no participante denegado
+--- PASS: TestInvalidInputAndAuthorization (0.01s)
+PASS
+ok  	correos/internal/mail	1.164s
+=== RUN   TestPersistenceAndCopies
+    store_test.go:38: Persistencia tras reapertura; copia del remitente conservada
+--- PASS: TestPersistenceAndCopies (0.01s)
+=== RUN   TestBackupIsolated
+    store_test.go:61: Copia recién creada, reapertura aislada en 8.0435ms
+--- PASS: TestBackupIsolated (0.01s)
+=== RUN   TestBackupSchedule
+    store_test.go:86: Respaldo con antigüedad simulada 24 h renovado: edad 3.915941ms
+--- PASS: TestBackupSchedule (0.02s)
+PASS
+ok  	correos/internal/repository	0.748s
+?   	correos/internal/session	[no test files]
+?   	correos/internal/transport	[no test files]
+?   	correos/internal/ui	[no test files]
+Código de salida: 0
