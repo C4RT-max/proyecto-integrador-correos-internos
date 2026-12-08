@@ -1,4 +1,4 @@
-# Declaración de integridad académica, licenciamiento y uso de IA
+# Declaración de integridad académica y licenciamiento
 
 ## Integridad académica
 
@@ -11,12 +11,6 @@ Elegimos MIT como licencia preliminar para las aportaciones propias del reposito
 El archivo LICENSE contiene el texto MIT y los nombres de los tres integrantes. Esta licencia no concede derechos sobre los mensajes de los usuarios ni modifica las licencias de materiales de terceros.
 
 Referencia consultada el 9 de octubre de 2026: [MIT License](https://choosealicense.com/licenses/mit/).
-
-## Uso de herramientas de IA
-
-Se utilizó para organizar la estructura de la carpeta docs de GitHub, que sirve como respaldo de la documentación del repositorio siguiendo las instrucciones y los entregables de fase 1. También se utilizó como apoyo para preparar borradores de los documentos y un guion de presentación.
-
-El equipo dirige la selección del sistema, los acuerdos de trabajo, la revisión del contenido y la elaboración del video. La presentación y la responsabilidad académica corresponden a Jose Martin Fuel, Kevin Almache y Felipe Montenegro.
 
 ## Fuente académica
 

@@ -1,0 +1,10 @@
+Revisión local del proyecto ejecutable
+Go 1.23.2 Linux amd64
+go build: OK
+go vet: OK
+12 pruebas unitarias/regresión: OK
+25/25 comprobaciones integración: OK
+CP-11: alta, baja y revocación en FastAPI demo verificadas.
+30 consultas locales; máximo 13.28 ms; promedio 3.51 ms; umbral 2000 ms
+Certificado de laboratorio: generación y SAN verificados en Linux.
+No se verificó entre dos equipos físicos ni FastAPI oficial.

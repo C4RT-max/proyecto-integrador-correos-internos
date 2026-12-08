@@ -13,11 +13,13 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type ConsoleUI struct {
-	input *bufio.Scanner
-	out   io.Writer
+	input    *bufio.Scanner
+	out      io.Writer
+	terminal *os.File
 }
 type App struct {
 	ui  ConsoleUI
@@ -25,45 +27,82 @@ type App struct {
 }
 
 func New(a *client.APIClient, in io.Reader, out io.Writer) *App {
-	return &App{ConsoleUI{bufio.NewScanner(in), out}, a}
+	s := bufio.NewScanner(in)
+	s.Buffer(make([]byte, 4096), 256*1024)
+	var terminal *os.File
+	if f, ok := in.(*os.File); ok {
+		if info, e := f.Stat(); e == nil && info.Mode()&os.ModeCharDevice != 0 {
+			terminal = f
+		}
+	}
+	return &App{ConsoleUI{s, out, terminal}, a}
 }
 func (u ConsoleUI) ask(p string) (string, error) {
+	return u.read(p, true)
+}
+func (u ConsoleUI) read(p string, trim bool) (string, error) {
 	fmt.Fprint(u.out, p+": ")
 	if !u.input.Scan() {
+		if e := u.input.Err(); e != nil {
+			return "", e
+		}
 		return "", io.EOF
 	}
-	return strings.TrimSpace(u.input.Text()), nil
+	if trim {
+		return strings.TrimSpace(u.input.Text()), nil
+	}
+	return u.input.Text(), nil
 }
 func (u ConsoleUI) password() (string, error) {
-	info, e := os.Stdin.Stat()
-	if e != nil || info.Mode()&os.ModeCharDevice == 0 {
-		return u.ask("Contraseña (entrada no interactiva)")
+	if u.terminal == nil {
+		return u.read("Contraseña (entrada no interactiva)", false)
+	}
+	get := exec.Command("stty", "-g")
+	get.Stdin = u.terminal
+	state, e := get.Output()
+	if e != nil {
+		return "", fmt.Errorf("no se pudo consultar terminal; use Bash/WSL: %w", e)
 	}
 	off := exec.Command("stty", "-echo")
-	off.Stdin = os.Stdin
+	off.Stdin = u.terminal
 	if e = off.Run(); e != nil {
 		return "", fmt.Errorf("no se pudo ocultar la contraseña")
 	}
 	defer func() {
-		on := exec.Command("stty", "echo")
-		on.Stdin = os.Stdin
+		on := exec.Command("stty", strings.TrimSpace(string(state)))
+		on.Stdin = u.terminal
 		if e := on.Run(); e != nil {
 			fmt.Fprintln(u.out, "No se pudo restaurar eco; ejecute stty echo")
 		}
 		fmt.Fprintln(u.out)
 	}()
-	return u.ask("Contraseña")
+	return u.read("Contraseña", false)
 }
 func (a *App) Run(c context.Context) error {
 	u := a.ui
+	defer func() {
+		if a.api.Active() {
+			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+			defer cancel()
+			if e := a.api.Logout(ctx); e != nil {
+				fmt.Fprintln(u.out, "Aviso al cerrar sesión:", e)
+			}
+		}
+	}()
 	fmt.Fprintln(u.out, "CORREOS INTERNOS | Grupo 9")
 	for {
 		if !a.api.Active() {
 			id, e := u.ask("Usuario (0 para salir)")
-			if e != nil || id == "0" {
+			if e == io.EOF || id == "0" {
 				return nil
 			}
+			if e != nil {
+				return e
+			}
 			pw, e := u.password()
+			if e == io.EOF {
+				return nil
+			}
 			if e != nil {
 				return e
 			}
@@ -77,8 +116,11 @@ func (a *App) Run(c context.Context) error {
 		}
 		fmt.Fprintln(u.out, "1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir")
 		op, e := u.ask("Opción")
-		if e != nil {
+		if e == io.EOF {
 			return nil
+		}
+		if e != nil {
+			return e
 		}
 		if op == "0" {
 			if e := a.api.Logout(c); e != nil {
@@ -112,7 +154,15 @@ func (a *App) operation(c context.Context, op string) error {
 			fmt.Fprintln(u.out, "Sin mensajes")
 		}
 		for _, x := range m {
-			fmt.Fprintf(u.out, "%s | %s -> %s | %s\n", x.ID, x.SenderID, strings.Join(x.RecipientIDs, ","), x.Subject)
+			status := ""
+			if op == "1" {
+				if x.Read {
+					status = "[Leído] "
+				} else {
+					status = "[No leído] "
+				}
+			}
+			fmt.Fprintf(u.out, "%s%s | %s -> %s | %s\n", status, x.ID, x.SenderID, strings.Join(x.RecipientIDs, ","), x.Subject)
 		}
 	case "3", "5", "6":
 		id, e := u.ask("ID del mensaje")
@@ -146,16 +196,21 @@ func (a *App) operation(c context.Context, op string) error {
 			if e != nil {
 				return e
 			}
-			f, e := os.OpenFile(filepath.Base(v.Name), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+			if v.Name == "" || v.Name == "." || v.Name == ".." || filepath.Base(v.Name) != v.Name || strings.ContainsAny(v.Name, "/\\\x00\r\n") {
+				return fmt.Errorf("nombre de adjunto inválido")
+			}
+			f, e := os.OpenFile(v.Name, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
 			if e != nil {
 				return e
 			}
 			_, we := f.Write(v.Data)
 			ce := f.Close()
 			if we != nil {
+				os.Remove(v.Name)
 				return we
 			}
 			if ce != nil {
+				os.Remove(v.Name)
 				return ce
 			}
 			fmt.Fprintln(u.out, "Descargado:", v.Name)
@@ -185,6 +240,11 @@ func (a *App) operation(c context.Context, op string) error {
 			f, e := os.Open(path)
 			if e != nil {
 				return e
+			}
+			info, e := f.Stat()
+			if e != nil || !info.Mode().IsRegular() {
+				f.Close()
+				return fmt.Errorf("el adjunto debe ser un archivo regular")
 			}
 			data, e := io.ReadAll(io.LimitReader(f, 10000001))
 			ce := f.Close()

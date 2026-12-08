@@ -6,12 +6,13 @@ import (
 )
 
 var (
-	ErrInvalid     = errors.New("datos inválidos")
-	ErrDenied      = errors.New("acceso denegado")
-	ErrNotFound    = errors.New("mensaje no encontrado")
-	ErrRate        = errors.New("límite de 20 envíos por minuto")
-	ErrUnavailable = errors.New("autenticación no disponible")
-	ErrSession     = errors.New("sesión inválida o vencida")
+	ErrInvalid      = errors.New("datos inválidos")
+	ErrDenied       = errors.New("acceso denegado")
+	ErrNotFound     = errors.New("mensaje no encontrado")
+	ErrRate         = errors.New("límite de 20 envíos por minuto")
+	ErrUnavailable  = errors.New("autenticación no disponible")
+	ErrLoginBlocked = errors.New("cuenta temporalmente bloqueada; espere antes de reintentar")
+	ErrSession      = errors.New("sesión inválida o vencida")
 )
 
 type Box string
@@ -34,6 +35,7 @@ type Message struct {
 	Body         string       `json:"body"`
 	Attachments  []Attachment `json:"attachments,omitempty"`
 	CreatedAt    time.Time    `json:"created_at"`
+	Read         bool         `json:"read"`
 }
 type MessageInput struct {
 	RecipientIDs []string     `json:"recipients"`

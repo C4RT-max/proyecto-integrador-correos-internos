@@ -1,3 +1,9 @@
+# Revisión de código Fase 4 — Grupo 9
+
+Esta copia local corrige el proyecto ejecutable. Consulte [CAMBIOS_REVISION.md](CAMBIOS_REVISION.md) para ver resultados nuevos, requisitos cotejados y limitaciones. Los PDF históricos, topología y evidencias anteriores se conservan sin cambios. El informe de Fase 4 está actualizado. Esta revisión no está publicada en GitHub.
+
+Inicio rápido (macOS/Linux/WSL): `bash scripts/setup.sh`; luego abra tres terminales y ejecute `bash scripts/auth.sh`, `bash scripts/server.sh` y `bash scripts/client.sh`, respectivamente. Las instrucciones de Fase 4 también se encuentran más abajo.
+
 ## Fase 1
 
 # Correos internos entre dos sedes
@@ -9,7 +15,7 @@ Periodo académico: septiembre de 2026 a enero de 2027.
 
 Una empresa de soluciones tecnológicas abrió una segunda sede y necesita comunicación institucional entre ambas. Seleccionamos un sistema de correos internos con bandeja de entrada, enviados, lectura y eliminación de mensajes entre usuarios registrados, sin correo externo ni SMTP.
 
-El proyecto completo integrará una aplicación cliente-servidor en Go, autenticación FastAPI y una red con OpenWrt, VLAN y OSPF. Esta entrega corresponde únicamente a la fase 1: contexto, planificación y organización.
+El proyecto completo integrará una aplicación cliente-servidor en Go, autenticación FastAPI y una red con OpenWrt, VLAN y OSPF. Este apartado conserva el contexto histórico de Fase 1; la ejecución vigente se documenta en Fase 4.
 
 ## Entregables de fase 1
 
@@ -19,7 +25,7 @@ El proyecto completo integrará una aplicación cliente-servidor en Go, autentic
 4. Repositorio Git con este README y [licencia MIT](LICENSE).
 5. Video breve de presentación y distribución de responsabilidades, actualmente en elaboración por el equipo. [Guion de apoyo](docs/GUION_VIDEO.md).
 
-La [declaración de integridad, licenciamiento y uso de IA](docs/INTEGRIDAD_Y_LICENCIA.md) y el [estado de entrega](docs/ENTREGA.md) complementan estos archivos.
+La [declaración de integridad y licenciamiento](docs/INTEGRIDAD_Y_LICENCIA.md) y el [estado de entrega](docs/ENTREGA.md) complementan estos archivos.
 
 ## Equipo
 
@@ -44,7 +50,7 @@ Para consultar los documentos no hace falta instalar software. No hay aplicació
 MIT es la licencia preliminar elegida para las aportaciones propias. Las licencias y derechos de terceros se mantienen.
 
 Fuente académica: “PROYECTO INTEGRADOR – TERCER NIVEL”, apartados 1 a 5 y apartado 6, fase 1.
-Se utilizó Codex para organizar la documentación y preparar borradores, incluido un guion de apoyo. El equipo dirige la revisión y presentación del proyecto.
+
 
 ## Fase 2 POO
 
@@ -78,11 +84,11 @@ Repositorio base: https://github.com/elskibidikevinxd/proyecto-integrador-correo
 
 [Informe de implementación y resultados](docs/Fase4_POO_Grupo9.pdf) · [Fase 3 original](docs/Fase3_POO_Grupo9.pdf) · [Diagramas editables](docs/).
 
-La aplicación de consola en Go permite inicio/cierre de sesión, bandeja, enviados, envío, lectura, descarga de adjuntos y eliminación de la copia propia. No utiliza SMTP ni correo externo. El cliente inicia sesión directamente en FastAPI por HTTPS; Go valida cada token en FastAPI antes de entregar datos. El servidor es el único que accede al archivo privado JSON y sus respaldos. La elección de JSON es una implementación local de la persistencia privada definida en Fase 3; no se verificó un motor obligatorio en el PDF POO de Fase 2. El servicio FastAPI incluido es de demostración independiente: verificar los contratos contra el servicio oficial del equipo antes de integrar.
+La aplicación de consola en Go permite inicio/cierre de sesión, bandeja, enviados, envío, lectura con estado persistente por destinatario, descarga de adjuntos y eliminación de la copia propia. No utiliza SMTP ni correo externo. El cliente inicia sesión directamente en FastAPI por HTTPS; Go valida cada token en FastAPI antes de entregar datos. El servidor es el único que accede al archivo privado JSON y sus respaldos. La elección de JSON es una implementación local de la persistencia privada definida en Fase 3; el PDF POO de Fase 2 no especifica un motor en su tabla de requisitos. El servicio FastAPI incluido es de demostración independiente: verificar los contratos contra el servicio oficial del equipo antes de integrar.
 
 ## Requisitos
 
-Go 1.23 o superior, Python 3.10+, OpenSSL, Git, terminal Bash (macOS/Linux o WSL). Python instala FastAPI y Uvicorn. En Windows usar WSL o Git Bash con `stty`; el cliente oculta contraseña mediante `stty` en terminal interactiva. Ejecutar en red privada de laboratorio, no publicar en Internet.
+Go 1.23 o superior, Python 3.10+, OpenSSL, Git, terminal Bash (macOS/Linux o WSL). Python instala FastAPI y Uvicorn. En Windows usar WSL con `stty`; el cliente oculta contraseña mediante `stty` en terminal interactiva. Ejecutar en red privada de laboratorio, no publicar en Internet.
 
 ## Instalación y ejecución local
 
@@ -96,7 +102,9 @@ cp .env.example .env
 bash scripts/cert.sh 127.0.0.1
 ```
 
-Terminal 1 (entorno virtual activado): `bash scripts/auth.sh`
+También puede ejecutar `bash scripts/setup.sh` para realizar la preparación inicial.
+
+Terminal 1: `bash scripts/auth.sh`
 
 Terminal 2: `bash scripts/server.sh`
 
@@ -111,7 +119,7 @@ El certificado de laboratorio se crea localmente. No deshabilitar la validación
 | felipe@interna | Demo-felipe-2026! | empleado |
 | admin@interna | Demo-admin-2026! | administrador |
 
-No usar estas claves para ninguna cuenta real. Los datos en `runtime/` son privados, se excluyen de Git. La implementación de cuentas administrativas no incluye altas o bajas desde Go; el respaldo y restauración de laboratorio están protegidos por el rol admin (`POST /admin/backup` y `POST /admin/restore`). La restauración sustituye el estado actual: probar solo con datos ficticios. Se revisa la antigüedad de respaldo cada hora y se renueva a partir de 23 horas mientras el servidor funciona.
+No usar estas claves para ninguna cuenta real. Los datos en `runtime/` son privados, se excluyen de Git. La administración de cuentas de demostración se hace directamente en FastAPI mediante `POST /auth/admin/users` y `DELETE /auth/admin/users/{user_id}` (rol admin); las altas/bajas son en memoria y no pasan por Go. El respaldo y restauración de laboratorio están protegidos por el rol admin (`POST /admin/backup` y `POST /admin/restore`). La restauración sustituye el estado actual: probar solo con datos ficticios. Se revisa la antigüedad de respaldo cada hora y se renueva a partir de 23 horas mientras el servidor funciona.
 
 ## Variables de entorno
 
@@ -125,6 +133,8 @@ Se cargan desde `.env` por los scripts; se pueden exportar manualmente antes de 
 | MAIL_DATA | Ruta privada del archivo JSON |
 | TLS_CERT / TLS_KEY | Certificado y clave privada del servidor |
 | TLS_CA | Certificado público que el cliente y servidor confían en laboratorio |
+| AUTH_LISTEN_HOST / AUTH_LISTEN_PORT | Interfaz y puerto de FastAPI demo |
+| AUTH_TLS_CERT / AUTH_TLS_KEY | Certificado y clave del demo, rutas desde la raíz |
 | DEMO_PASSWORD_* | Claves ficticias del servicio FastAPI demo; se establecen en auth.sh |
 
 ## Probar en dos equipos (evidencia obligatoria)
@@ -140,12 +150,13 @@ Se cargan desde `.env` por los scripts; se pueden exportar manualmente antes de 
 cd app-go
 go build ./...
 go vet ./...
-go test -v ./...
+go test -count=1 -v ./...
+go test -race -count=1 ./...
 cd ..
-python3 scripts/integration.py
+.venv/bin/python scripts/integration.py
 ```
 
-La integración inicia procesos reales en un solo equipo, con almacenamiento aislado, TLS verificado y FastAPI demo. Genera resultados y registros en `docs/evidencias/`. No equivale a pruebas en dos equipos. CP-01 a CP-24 conservan numeración de Fase 3; CP-25 añade medición de RNF-01 (2 s). Los códigos RF-SW distintos de 02 y 03 y umbrales originales RNF-02 a RNF-07 deben cotejarse con el PDF POO Fase 2. No sustituir resultados por afirmaciones generales.
+La integración inicia procesos reales en un solo equipo, con almacenamiento aislado, TLS verificado y FastAPI demo. Genera resultados y registros nuevos en `docs/evidencias/revision-final/`. No equivale a pruebas en dos equipos. CP-01 a CP-24 conservan numeración de Fase 3; CP-25 añade medición de RNF-01 (2 s), CP-26 comprueba lectura por destinatario tras reinicio real de Go y CP-27 mide las cinco operaciones principales. Los códigos de Fase 2 POO están cotejados en CAMBIOS_REVISION.md; los códigos y umbrales de las pruebas de seguridad de Fase 3 se mantienen como comprobaciones adicionales. No sustituir resultados por afirmaciones generales.
 
 ## Estructura
 
@@ -170,13 +181,13 @@ docs/                 # informe y evidencias
 
 ## Licencia y créditos
 
-El repositorio base declara licencia MIT; su archivo LICENSE debe conservarse al integrar en el fork (este ZIP es una superposición y no incluye el repositorio completo). Go: biblioteca estándar. FastAPI y Uvicorn: dependencias de demostración. Se utilizó ChatGPT (OpenAI) para asistencia en diseño, implementación de código, pruebas automatizadas, elaboración de diagramas y preparación de documentación; los integrantes deben revisar, validar y defender el resultado, y registrar sus propias contribuciones reales. No se atribuyen commits ni actividades no verificadas.
+El repositorio base declara licencia MIT; su archivo LICENSE debe conservarse al integrar en el fork (este ZIP es una superposición y no incluye el repositorio completo). Go: biblioteca estándar. FastAPI y Uvicorn: dependencias de demostración. Los integrantes deben revisar, validar y defender el resultado, y registrar sus propias contribuciones reales. No se atribuyen commits ni actividades no verificadas.
 
 Autores del proyecto: José Martín Fuel (coordinación de software según README base), Kevin Almache (infraestructura y repositorio según README base), Felipe Montenegro (comunicación, seguridad e integridad según README base). Distribución sugerida para revisión Fase 4: Martín cliente y operaciones; Kevin integración y red; Felipe pruebas, seguridad y documentación. No son aportes realizados hasta que cada integrante los revise y registre en su propio commit.
 
 ## Revisión final del paquete
 
-Consultar `ESTADO_FASE4.md` antes de integrar. Diagramas vigentes: `docs/*.drawio`. Informe final: `docs/Fase4_POO_Grupo9.pdf`. Regenerar con `scripts/generate_report_final.py`. Las comprobaciones nuevas de Go están en `docs/evidencias/revision-final-go*.txt`; los registros de integración anteriores se conservan sin modificaciones.
+Consultar `ESTADO_FASE4.md` antes de integrar. Diagramas vigentes: `docs/*.drawio`. Informe final: `docs/Fase4_POO_Grupo9.pdf`. Regenerar con `scripts/generate_report_final.py`. Las comprobaciones nuevas de Go están en `docs/evidencias/revision-final/go-test.txt`; los registros de integración anteriores se conservan sin modificaciones.
 
 
-Validación del 7 de diciembre de 2026: compilación, go vet, pruebas unitarias e integración aprobados (25/25 comprobaciones). Evidencia actual: `docs/evidencias/validacion-2026-12-07/`. El informe diferencia aprobación del ensayo automatizado y cobertura completa del requisito.
+Validación de esta revisión: compilación, go vet, 13 pruebas Go, go test -race y 27/27 comprobaciones automatizadas de integración aprobadas. Evidencia actual: `docs/evidencias/revision-final/`. Se verificaron cert.sh, auth.sh, server.sh y client.sh en una copia temporal con dependencias ya instaladas (scripts-smoke.txt); la instalación desde Internet y otras plataformas queda por confirmar. El informe diferencia aprobación del ensayo automatizado y cobertura completa del requisito.

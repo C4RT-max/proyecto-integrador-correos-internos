@@ -55,8 +55,13 @@ func (a *AuthClient) call(ctx context.Context, path, token string, in, out any) 
 			return domain.ErrUnavailable
 		}
 		return nil
-	case 401, 403, 429:
+	case 401, 403:
 		return domain.ErrSession
+	case 429:
+		if path == "/auth/login" {
+			return domain.ErrLoginBlocked
+		}
+		return domain.ErrUnavailable
 	case 404:
 		return domain.ErrNotFound
 	default:
@@ -79,7 +84,7 @@ func (a *AuthClient) Validate(ctx context.Context, token string) (session.Princi
 		return p, domain.ErrSession
 	}
 	e := a.call(ctx, "/auth/validate", token, nil, &p)
-	if e == nil && p.UserID == "" {
+	if e == nil && (p.UserID == "" || p.Role == "") {
 		e = domain.ErrUnavailable
 	}
 	return p, e

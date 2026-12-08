@@ -17,11 +17,13 @@ type MailRepository interface {
 	FindByID(context.Context, string) (domain.Message, error)
 	ListBox(context.Context, string, domain.Box) ([]domain.Message, error)
 	HideCopy(context.Context, string, string) error
+	MarkRead(context.Context, string, string) (bool, error)
 	Visible(context.Context, string, string) bool
 }
 type state struct {
 	Messages map[string]domain.Message  `json:"messages"`
 	Hidden   map[string]map[string]bool `json:"hidden"`
+	Read     map[string]map[string]bool `json:"read_by_user"`
 }
 type Store struct {
 	mu   sync.Mutex
@@ -33,7 +35,7 @@ func New(path string) (*Store, error) {
 	if path == "" {
 		return nil, fmt.Errorf("MAIL_DATA requerido")
 	}
-	s := &Store{path: path, data: state{map[string]domain.Message{}, map[string]map[string]bool{}}}
+	s := &Store{path: path, data: state{Messages: map[string]domain.Message{}, Hidden: map[string]map[string]bool{}, Read: map[string]map[string]bool{}}}
 	b, e := os.ReadFile(path)
 	if e == nil {
 		if e = json.Unmarshal(b, &s.data); e != nil {
@@ -41,6 +43,9 @@ func New(path string) (*Store, error) {
 		}
 		if s.data.Messages == nil || s.data.Hidden == nil {
 			return nil, fmt.Errorf("almacenamiento inválido")
+		}
+		if s.data.Read == nil {
+			s.data.Read = map[string]map[string]bool{}
 		}
 	} else if !os.IsNotExist(e) {
 		return nil, e
@@ -73,13 +78,22 @@ func (s *Store) persist() error {
 	}
 	return os.Rename(f.Name(), s.path)
 }
+func cloneMessage(m domain.Message) domain.Message {
+	m.RecipientIDs = append([]string(nil), m.RecipientIDs...)
+	m.Attachments = append([]domain.Attachment(nil), m.Attachments...)
+	for i := range m.Attachments {
+		m.Attachments[i].Data = append([]byte(nil), m.Attachments[i].Data...)
+	}
+	return m
+}
 func (s *Store) Save(_ context.Context, m domain.Message) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if _, ok := s.data.Messages[m.ID]; ok {
 		return domain.ErrInvalid
 	}
-	s.data.Messages[m.ID] = m
+	m.Read = false
+	s.data.Messages[m.ID] = cloneMessage(m)
 	if e := s.persist(); e != nil {
 		delete(s.data.Messages, m.ID)
 		return e
@@ -93,12 +107,24 @@ func (s *Store) FindByID(_ context.Context, id string) (domain.Message, error) {
 	if !ok {
 		return m, domain.ErrNotFound
 	}
-	return m, nil
+	return cloneMessage(m), nil
 }
 func (s *Store) Visible(_ context.Context, u, id string) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return !s.data.Hidden[u][id]
+	m, ok := s.data.Messages[id]
+	if !ok || s.data.Hidden[u][id] {
+		return false
+	}
+	if m.SenderID == u {
+		return true
+	}
+	for _, x := range m.RecipientIDs {
+		if x == u {
+			return true
+		}
+	}
+	return false
 }
 func (s *Store) ListBox(_ context.Context, u string, b domain.Box) ([]domain.Message, error) {
 	s.mu.Lock()
@@ -117,17 +143,71 @@ func (s *Store) ListBox(_ context.Context, u string, b domain.Box) ([]domain.Mes
 			}
 		}
 		if match {
+			m.Read = b == domain.Inbox && s.data.Read[u][m.ID]
 			m.Body = ""
 			m.Attachments = nil
+			m.RecipientIDs = append([]string(nil), m.RecipientIDs...)
 			out = append(out, m)
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].CreatedAt.After(out[j].CreatedAt) })
 	return out, nil
 }
+
+// MarkRead registra la lectura por destinatario, sin afectar otras copias.
+func (s *Store) MarkRead(_ context.Context, u, id string) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	m, ok := s.data.Messages[id]
+	if !ok {
+		return false, domain.ErrNotFound
+	}
+	recipient := false
+	for _, x := range m.RecipientIDs {
+		if x == u {
+			recipient = true
+			break
+		}
+	}
+	if !recipient && m.SenderID != u {
+		return false, domain.ErrDenied
+	}
+	if s.data.Hidden[u][id] {
+		return false, domain.ErrNotFound
+	}
+	if !recipient {
+		return false, nil
+	}
+	if s.data.Read[u][id] {
+		return true, nil
+	}
+	if s.data.Read[u] == nil {
+		s.data.Read[u] = map[string]bool{}
+	}
+	s.data.Read[u][id] = true
+	if e := s.persist(); e != nil {
+		delete(s.data.Read[u], id)
+		return false, e
+	}
+	return true, nil
+}
 func (s *Store) HideCopy(_ context.Context, u, id string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	m, ok := s.data.Messages[id]
+	if !ok {
+		return domain.ErrNotFound
+	}
+	participant := m.SenderID == u
+	for _, x := range m.RecipientIDs {
+		participant = participant || x == u
+	}
+	if !participant {
+		return domain.ErrDenied
+	}
+	if s.data.Hidden[u][id] {
+		return domain.ErrNotFound
+	}
 	if s.data.Hidden[u] == nil {
 		s.data.Hidden[u] = map[string]bool{}
 	}
@@ -141,6 +221,9 @@ func (s *Store) HideCopy(_ context.Context, u, id string) error {
 func (s *Store) Backup() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	return s.backupLocked()
+}
+func (s *Store) backupLocked() error {
 	if e := s.persist(); e != nil {
 		return e
 	}
@@ -169,6 +252,8 @@ func (s *Store) Backup() error {
 
 // BackupIfDue conserva un respaldo vigente, sin sustituirlo en cada arranque.
 func (s *Store) BackupIfDue(maxAge time.Duration) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	info, e := os.Stat(s.path + ".bak")
 	if e == nil && time.Since(info.ModTime()) < maxAge {
 		return nil
@@ -176,7 +261,7 @@ func (s *Store) BackupIfDue(maxAge time.Duration) error {
 	if e != nil && !os.IsNotExist(e) {
 		return e
 	}
-	return s.Backup()
+	return s.backupLocked()
 }
 func (s *Store) Restore() error {
 	s.mu.Lock()
@@ -191,6 +276,9 @@ func (s *Store) Restore() error {
 	}
 	if restored.Messages == nil || restored.Hidden == nil {
 		return fmt.Errorf("respaldo inválido")
+	}
+	if restored.Read == nil {
+		restored.Read = map[string]map[string]bool{}
 	}
 	old := s.data
 	s.data = restored

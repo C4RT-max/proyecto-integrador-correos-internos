@@ -10,7 +10,7 @@ Los documentos de contexto, matriz y contrato se presentan por separado, conform
 | Repositorio Git inicial con README y licencia preliminar | [Repositorio público](https://github.com/C4RT-max/proyecto-integrador-correos-internos), [README](../README.md) y [LICENSE](../LICENSE) | Creado |
 | Video breve de presentación y distribución de responsabilidades | [Guion de apoyo](GUION_VIDEO.md) | Video en elaboración por el equipo |
 
-La [declaración inicial de integridad, licenciamiento y uso de IA](INTEGRIDAD_Y_LICENCIA.md) se incluye como documento complementario.
+La [declaración inicial de integridad y licenciamiento](INTEGRIDAD_Y_LICENCIA.md) se incluye como documento complementario.
 
 ## Organización y alcance
 

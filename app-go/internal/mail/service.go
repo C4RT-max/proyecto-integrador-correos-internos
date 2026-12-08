@@ -7,6 +7,7 @@ import (
 	"correos/internal/session"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
@@ -56,21 +57,26 @@ func (s *MailService) Send(c context.Context, p session.Principal, token string,
 		return m, fmt.Errorf("%w: destinatarios, asunto y cuerpo obligatorios; asunto máximo 200 bytes", domain.ErrInvalid)
 	}
 	seen := map[string]bool{}
-	for _, u := range in.RecipientIDs {
+	for i, u := range in.RecipientIDs {
+		u = strings.TrimSpace(u)
+		in.RecipientIDs[i] = u
 		if u == "" || seen[u] {
 			return m, fmt.Errorf("%w: destinatario vacío o repetido", domain.ErrInvalid)
 		}
 		seen[u] = true
 		if e := s.directory.Exists(c, token, u); e != nil {
-			if e == domain.ErrNotFound {
+			if errors.Is(e, domain.ErrNotFound) {
 				return m, fmt.Errorf("%w: destinatario inexistente", domain.ErrInvalid)
 			}
 			return m, e
 		}
 	}
+	if len(in.Attachments) > 50 {
+		return m, fmt.Errorf("%w: máximo 50 adjuntos", domain.ErrInvalid)
+	}
 	total := 0
 	for _, a := range in.Attachments {
-		if a.Name == "" || filepath.Base(a.Name) != a.Name || strings.ContainsAny(a.Name, "/\\") || a.Name == "." || a.Name == ".." {
+		if strings.TrimSpace(a.Name) == "" || len(a.Name) > 255 || strings.ContainsAny(a.Name, "\x00\r\n") || filepath.Base(a.Name) != a.Name || strings.ContainsAny(a.Name, "/\\") || a.Name == "." || a.Name == ".." {
 			return m, fmt.Errorf("%w: nombre de adjunto", domain.ErrInvalid)
 		}
 		total += len(a.Data)
@@ -95,6 +101,9 @@ func (s *MailService) Send(c context.Context, p session.Principal, token string,
 		return m, e
 	}
 	m = domain.Message{ID: hex.EncodeToString(id), SenderID: p.UserID, RecipientIDs: in.RecipientIDs, Subject: in.Subject, Body: in.Body, Attachments: in.Attachments, CreatedAt: now.UTC()}
+	if e := c.Err(); e != nil {
+		return domain.Message{}, e
+	}
 	if e := s.repo.Save(c, m); e != nil {
 		return domain.Message{}, e
 	}
@@ -107,7 +116,7 @@ func (s *MailService) List(c context.Context, p session.Principal, b domain.Box)
 	}
 	return s.repo.ListBox(c, p.UserID, b)
 }
-func (s *MailService) Read(c context.Context, p session.Principal, id string) (domain.Message, error) {
+func (s *MailService) authorizedMessage(c context.Context, p session.Principal, id string) (domain.Message, error) {
 	m, e := s.repo.FindByID(c, id)
 	if e != nil {
 		return m, e
@@ -120,8 +129,19 @@ func (s *MailService) Read(c context.Context, p session.Principal, id string) (d
 	}
 	return m, nil
 }
+func (s *MailService) Read(c context.Context, p session.Principal, id string) (domain.Message, error) {
+	m, e := s.authorizedMessage(c, p, id)
+	if e != nil {
+		return domain.Message{}, e
+	}
+	m.Read, e = s.repo.MarkRead(c, p.UserID, id)
+	if e != nil {
+		return domain.Message{}, e
+	}
+	return m, nil
+}
 func (s *MailService) Delete(c context.Context, p session.Principal, id string) error {
-	m, e := s.Read(c, p, id)
+	m, e := s.authorizedMessage(c, p, id)
 	if e != nil {
 		return e
 	}
@@ -131,7 +151,7 @@ func (s *MailService) Delete(c context.Context, p session.Principal, id string) 
 	return s.repo.HideCopy(c, p.UserID, id)
 }
 func (s *MailService) Download(c context.Context, p session.Principal, id string, n int) (domain.Attachment, error) {
-	m, e := s.Read(c, p, id)
+	m, e := s.authorizedMessage(c, p, id)
 	if e != nil {
 		return domain.Attachment{}, e
 	}

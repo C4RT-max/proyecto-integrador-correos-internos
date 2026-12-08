@@ -1,0 +1,2 @@
+2026/12/08 01:03:20 Servidor HTTPS 127.0.0.1:18443; datos privados /tmp/tmp4epdwgn0/mail.json
+2026/12/08 01:03:21 Servidor HTTPS 127.0.0.1:18443; datos privados /tmp/tmp4epdwgn0/mail.json

@@ -6,6 +6,7 @@ import (
 	"correos/internal/session"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -63,8 +64,8 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		reply(w, 200, map[string]string{"status": "ok"})
 		return
 	}
-	token := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
-	if token == r.Header.Get("Authorization") || token == "" {
+	scheme, token, ok := strings.Cut(r.Header.Get("Authorization"), " ")
+	if !ok || !strings.EqualFold(scheme, "Bearer") || token == "" || strings.ContainsAny(token, " \t\r\n") {
 		fail(w, domain.ErrSession)
 		return
 	}
@@ -106,6 +107,10 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 15<<20))
 		d.DisallowUnknownFields()
 		if e := d.Decode(&in); e != nil {
+			fail(w, domain.ErrInvalid)
+			return
+		}
+		if e := d.Decode(new(any)); e != io.EOF {
 			fail(w, domain.ErrInvalid)
 			return
 		}

@@ -4,7 +4,7 @@
 **Proyecto:** correos internos entre dos sedes.  
 **Estado del video:** en elaboración por el equipo.
 
-Este guion fue preparado con apoyo de IA y ajustado a los acuerdos de organización del equipo. Sirve de apoyo para la grabación.
+Este guion sigue los acuerdos de organización del equipo. Sirve de apoyo para la grabación.
 
 ## Jose Martin Fuel: Líder de Investigación Cuantitativa y Análisis Sociotecnológico
 

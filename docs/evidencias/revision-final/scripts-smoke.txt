@@ -1,0 +1,5 @@
+cert.sh: certificado generado en copia temporal
+auth.sh: HTTPS health 200
+server.sh: HTTPS health 200
+client.sh: login, bandeja y cierre correctos; salida 0
+Dependencias Python ya instaladas; no se comprobó la descarga pip de setup.sh.

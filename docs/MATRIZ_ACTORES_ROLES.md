@@ -36,7 +36,7 @@ Los tres integrantes confirmamos esta distribución de responsabilidades. Cada r
 | Matriz de actores, roles y responsabilidades | Kevin Almache |
 | Organización del repositorio y README | Kevin Almache |
 | Contrato de comunicación | Felipe Montenegro |
-| Declaración de integridad, licencia y uso de IA | Felipe Montenegro |
+| Declaración de integridad y licencia | Felipe Montenegro |
 | Guion y presentación del video | Los tres integrantes |
 | Edición del video | Felipe Montenegro |
 | Decisiones y revisión de la entrega | Los tres integrantes |

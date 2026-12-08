@@ -29,11 +29,11 @@ func HTTPClient(ca string) (*http.Client, error) {
 			return nil, fmt.Errorf("CA inválida")
 		}
 	}
-	return &http.Client{Timeout: 3 * time.Second, Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}}}, nil
+	return &http.Client{Timeout: 10 * time.Second, Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}}, CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }}, nil
 }
 func CheckURL(s string) error {
 	u, e := url.Parse(s)
-	if e != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+	if e != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || u.ForceQuery || (u.Path != "" && u.Path != "/") {
 		return fmt.Errorf("se requiere URL HTTPS válida")
 	}
 	return nil

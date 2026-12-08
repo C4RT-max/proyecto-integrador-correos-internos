@@ -24,7 +24,7 @@
 | F1-02 | Matriz de actores, roles y responsabilidades | KA | 1–2 | Hecho | No | `docs/` |
 | F1-03 | Contrato de comunicación del equipo | FM | 1–2 | Hecho | No | `docs/` |
 | F1-04 | Repositorio Git con README y licencia preliminar | KA | 1–2 | Hecho | No | https://github.com/elskibidikevinxd/proyecto-integrador-correos.git |
-| F1-05 | Declaración de integridad, licencia y uso de IA | FM | 1–2 | hecho | No | declarado en el documento Diagrama UML listo|
+| F1-05 | Declaración de integridad y licencia | FM | 1–2 | hecho | No | declarado en el documento Diagrama UML listo|
 | F1-06 | Video de presentación y distribución de responsabilidades | Todos (edita FM) | 1–2 | hecho | No | subido al canvas |
 
 ## Fase 2 – Análisis y requisitos (Sem. 3–5)
@@ -129,5 +129,5 @@
 - [ ] Acceso a recursos protegidos con autenticación y autorización
 - [ ] Contraseñas con hash seguro (no texto plano ni cifrado reversible)
 - [ ] Datos, análisis estadístico e interpretación
-- [ ] Repositorio, licencia, créditos y declaración de uso de IA
+- [ ] Repositorio, licencia, créditos
 - [ ] Cada integrante demuestra conocimiento y contribución en la defensa

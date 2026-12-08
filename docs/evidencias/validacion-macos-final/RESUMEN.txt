@@ -1,0 +1,5 @@
+Validación macOS, 7 de diciembre de 2026.
+setup, go build, go vet, go test y go test -race: salida 0.
+Integración: 27/27 comprobaciones aprobadas.
+Las rutas personales se normalizan en los registros para portabilidad.
+Alcance: un equipo, FastAPI demo; cobertura parcial conservada en el informe.

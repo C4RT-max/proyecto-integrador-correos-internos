@@ -1,0 +1,1 @@
+2026/12/08 00:48:00 Servidor HTTPS 127.0.0.1:18443; datos privados /tmp/tmpb369jx0s/mail.json

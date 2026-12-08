@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -26,7 +27,11 @@ func New(url string, h *http.Client, a *authclient.AuthClient) (*APIClient, erro
 	return &APIClient{baseURL: strings.TrimRight(url, "/"), httpClient: h, auth: a}, nil
 }
 func (a *APIClient) Login(c context.Context, in authclient.LoginInput) error {
-	a.token = ""
+	if a.Active() {
+		if e := a.Logout(c); e != nil {
+			return e
+		}
+	}
 	t, e := a.auth.Login(c, in)
 	if e == nil {
 		a.token = t
@@ -37,9 +42,15 @@ func (a *APIClient) Active() bool { return a.token != "" }
 func (a *APIClient) Logout(c context.Context) error {
 	t := a.token
 	a.token = ""
+	if t == "" {
+		return nil
+	}
 	return a.auth.Logout(c, t)
 }
 func (a *APIClient) do(c context.Context, method, path string, in, out any) error {
+	if !a.Active() {
+		return domain.ErrSession
+	}
 	var b bytes.Buffer
 	if in != nil {
 		if e := json.NewEncoder(&b).Encode(in); e != nil {
@@ -60,7 +71,7 @@ func (a *APIClient) do(c context.Context, method, path string, in, out any) erro
 	if resp.StatusCode == 401 {
 		a.token = ""
 	}
-	if resp.StatusCode >= 400 {
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		var v map[string]string
 		if e = json.NewDecoder(resp.Body).Decode(&v); e != nil {
 			return fmt.Errorf("HTTP %d", resp.StatusCode)
@@ -89,14 +100,14 @@ func (a *APIClient) Send(c context.Context, in domain.MessageInput) (string, err
 }
 func (a *APIClient) Read(c context.Context, id string) (domain.Message, error) {
 	var v domain.Message
-	e := a.do(c, "GET", "/messages/"+id, nil, &v)
+	e := a.do(c, "GET", "/messages/"+url.PathEscape(id), nil, &v)
 	return v, e
 }
 func (a *APIClient) Delete(c context.Context, id string) error {
-	return a.do(c, "DELETE", "/messages/"+id, nil, nil)
+	return a.do(c, "DELETE", "/messages/"+url.PathEscape(id), nil, nil)
 }
 func (a *APIClient) Download(c context.Context, id string, n int) (domain.Attachment, error) {
 	var v domain.Attachment
-	e := a.do(c, "GET", fmt.Sprintf("/messages/%s/attachments/%d", id, n), nil, &v)
+	e := a.do(c, "GET", fmt.Sprintf("/messages/%s/attachments/%d", url.PathEscape(id), n), nil, &v)
 	return v, e
 }

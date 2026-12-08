@@ -1,0 +1,64 @@
+go version go1.23.2 linux/amd64
+?   	correos/cmd/mail-client	[no test files]
+?   	correos/cmd/mail-server	[no test files]
+?   	correos/internal/authclient	[no test files]
+?   	correos/internal/domain	[no test files]
+=== RUN   TestSessionExpiredClearsToken
+    client_test.go:37: 401 elimina token del cliente; vuelve al login
+--- PASS: TestSessionExpiredClearsToken (0.01s)
+=== RUN   TestRedirectNotSuccess
+--- PASS: TestRedirectNotSuccess (0.00s)
+PASS
+ok  	correos/internal/client	0.018s
+=== RUN   TestCheckURL
+--- PASS: TestCheckURL (0.00s)
+=== RUN   TestRedirectsDisabled
+--- PASS: TestRedirectsDisabled (0.03s)
+PASS
+ok  	correos/internal/config	0.036s
+=== RUN   TestRejectExtraJSON
+--- PASS: TestRejectExtraJSON (0.00s)
+=== RUN   TestRejectMalformedBearer
+--- PASS: TestRejectMalformedBearer (0.00s)
+PASS
+ok  	correos/internal/handler	0.003s
+=== RUN   TestInvalidInputAndAuthorization
+    service_test.go:39: Destinatario inexistente rechazado; administrador no participante denegado
+--- PASS: TestInvalidInputAndAuthorization (0.00s)
+PASS
+ok  	correos/internal/mail	0.004s
+?   	correos/internal/session	[no test files]
+?   	correos/internal/transport	[no test files]
+=== RUN   TestPersistenceAndCopies
+    store_test.go:38: Persistencia tras reapertura; copia del remitente conservada
+--- PASS: TestPersistenceAndCopies (0.00s)
+=== RUN   TestBackupIsolated
+    store_test.go:61: Copia recién creada, reapertura aislada en 1.528451ms
+--- PASS: TestBackupIsolated (0.00s)
+=== RUN   TestBackupSchedule
+    store_test.go:86: Respaldo con antigüedad simulada 24 h renovado: edad 1.429115ms
+--- PASS: TestBackupSchedule (0.00s)
+=== RUN   TestStoreDoesNotExposeMutableData
+--- PASS: TestStoreDoesNotExposeMutableData (0.00s)
+=== RUN   TestReadStatusPersistenceAndIsolation
+    store_test.go:163: Lectura persistente por destinatario; copias independientes
+--- PASS: TestReadStatusPersistenceAndIsolation (0.00s)
+PASS
+ok  	correos/internal/repository	0.014s
+=== RUN   TestEOFRevokesSessionAndKeepsPasswordSpaces
+--- PASS: TestEOFRevokesSessionAndKeepsPasswordSpaces (0.00s)
+PASS
+ok  	correos/internal/ui	0.006s
+?   	correos/cmd/mail-client	[no test files]
+?   	correos/cmd/mail-server	[no test files]
+?   	correos/internal/authclient	[no test files]
+ok  	correos/internal/client	1.042s
+?   	correos/internal/domain	[no test files]
+?   	correos/internal/session	[no test files]
+?   	correos/internal/transport	[no test files]
+ok  	correos/internal/config	1.085s
+ok  	correos/internal/handler	1.011s
+ok  	correos/internal/mail	1.015s
+ok  	correos/internal/repository	1.040s
+ok  	correos/internal/ui	1.027s
+exit=0
