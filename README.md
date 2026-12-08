@@ -1,150 +1,90 @@
-# Revisión de código Fase 4 — Grupo 9
+# Correos internos — Fase 4 POO, Grupo 9
 
-Esta copia local corrige el proyecto ejecutable. Consulte [CAMBIOS_REVISION.md](CAMBIOS_REVISION.md) para ver resultados nuevos, requisitos cotejados y limitaciones. Los PDF históricos, topología y evidencias anteriores se conservan sin cambios. El informe de Fase 4 está actualizado. Esta revisión no está publicada en GitHub.
+Universidad Internacional del Ecuador · Ingeniería en Sistemas · Paralelo 3-B.
+José Martín Fuel, Kevin Almache y Felipe Montenegro.
 
-Inicio rápido (macOS/Linux/WSL): `bash scripts/setup.sh`; luego abra tres terminales y ejecute `bash scripts/auth.sh`, `bash scripts/server.sh` y `bash scripts/client.sh`, respectivamente. Las instrucciones de Fase 4 también se encuentran más abajo.
-
-## Fase 1
-
-# Correos internos entre dos sedes
-
-Proyecto integrador de tercer nivel de Ingeniería en Sistemas de Información.
-Periodo académico: septiembre de 2026 a enero de 2027.
-
-## Descripción
-
-Una empresa de soluciones tecnológicas abrió una segunda sede y necesita comunicación institucional entre ambas. Seleccionamos un sistema de correos internos con bandeja de entrada, enviados, lectura y eliminación de mensajes entre usuarios registrados, sin correo externo ni SMTP.
-
-El proyecto completo integrará una aplicación cliente-servidor en Go, autenticación FastAPI y una red con OpenWrt, VLAN y OSPF. Este apartado conserva el contexto histórico de Fase 1; la ejecución vigente se documenta en Fase 4.
-
-## Entregables de fase 1
-
-1. [Documento de contexto y selección del sistema](docs/FASE_1.md).
-2. [Matriz de actores, roles y responsabilidades](docs/MATRIZ_ACTORES_ROLES.md).
-3. [Contrato de comunicación del equipo](docs/CONTRATO_COMUNICACION.md).
-4. Repositorio Git con este README y [licencia MIT](LICENSE).
-5. Video breve de presentación y distribución de responsabilidades, actualmente en elaboración por el equipo. [Guion de apoyo](docs/GUION_VIDEO.md).
-
-La [declaración de integridad y licenciamiento](docs/INTEGRIDAD_Y_LICENCIA.md) y el [estado de entrega](docs/ENTREGA.md) complementan estos archivos.
-
-## Equipo
-
-| Integrante | Responsabilidad principal |
-| --- | --- |
-| Jose Martin Fuel | Contexto, selección del sistema y coordinación de software |
-| Kevin Almache | Matriz de actores, organización de infraestructura y repositorio |
-| Felipe Montenegro | Contrato de comunicación, integridad, seguridad y edición del video |
-
-Los tres integrantes confirman esta distribución. Cada responsable revisará su tarea para comprobar que el documento esté correcto y tenga coherencia. Las decisiones se tomarán entre los tres.
-
-## Repositorio y documentación
-
-[Repositorio público en GitHub](https://github.com/C4RT-max/proyecto-integrador-correos-internos).
-
-La carpeta docs sirve como respaldo organizado de la documentación del proyecto, siguiendo los entregables de fase 1 de la consigna. Contiene documentos separados para contexto, matriz y contrato, además del guion, la declaración de integridad y el estado de entrega.
-
-Para consultar los documentos no hace falta instalar software. No hay aplicación implementada ni pruebas ejecutables en esta fase. La instalación, configuración y ejecución se documentarán cuando correspondan.
-
-## Licencia y créditos
-
-MIT es la licencia preliminar elegida para las aportaciones propias. Las licencias y derechos de terceros se mantienen.
-
-Fuente académica: “PROYECTO INTEGRADOR – TERCER NIVEL”, apartados 1 a 5 y apartado 6, fase 1.
-
-
-## Fase 2 POO
-
-Aqui se presentaran los archivos entregables de la materia de PROGRAMACION ORIENTADA A OBJETOS
-
-[Ver documento en PDF de la Fase 2](./docs/Fase2_POO_Grupo9.pdf)
-
-# Fase 2 Redes
-
-Aqui se presentaran los archivos entregables de la materia de TECNOLOGIA DE COMUNICACION DE INFORMACION EN RED
-
-1. [Ver documento en PDF de la Fase 2](./docs/Redes_informe_fase_2.pdf)
-2. [Ver tabla preliminar](./docs/Preliminary_test_matrix_redes.md)
-3. [Ver tabla de vlan's](./docs/tabla_vlans.md)
-4. [Ver tabla de cronograma](./docs/updated_schedule.md)
-5. [Ver diagrama](./pkt-topology/Diagrama_pkt.png) 
-6. [Descargar archivo pkt](./pkt-topology/archivo_pocket_tracer_terminado_proyecto.pkt)
-
-
----
-
-# Fase 4 POO: implementación y revisión
-
-Universidad Internacional del Ecuador · Grupo 9 · Paralelo 3-B.
-Integrantes: José Martín Fuel, Kevin Almache y Felipe Montenegro.
-Repositorio base: https://github.com/elskibidikevinxd/proyecto-integrador-correos
-
-> Esta rama incorpora Fase 4 sobre la versión de Kevin del 4 de noviembre (2fbb0c6), conservando sus archivos e historial. La relación histórica es inversa: el repositorio de Kevin es un fork de este repositorio. Ver [estado e integración](ESTADO_FASE4.md).
+Aplicación de consola en Go para enviar mensajes internos, consultar bandeja y enviados, leer con estado persistente por destinatario, eliminar únicamente la copia propia, descargar adjuntos y cerrar sesión. No utiliza SMTP ni correo externo.
 
 ## Fase 4
 
-[Informe de implementación y resultados](docs/Fase4_POO_Grupo9.pdf) · [Fase 3 original](docs/Fase3_POO_Grupo9.pdf) · [Diagramas editables](docs/).
+[PDF definitivo para Canvas](docs/Fase4_POO_Grupo9.pdf) · [Auditoría y alcance](docs/AUDITORIA_FINAL.md) · [Bitácora](docs/BITACORA_FASE4.md).
 
-La aplicación de consola en Go permite inicio/cierre de sesión, bandeja, enviados, envío, lectura con estado persistente por destinatario, descarga de adjuntos y eliminación de la copia propia. No utiliza SMTP ni correo externo. El cliente inicia sesión directamente en FastAPI por HTTPS; Go valida cada token en FastAPI antes de entregar datos. El servidor es el único que accede al archivo privado JSON y sus respaldos. La elección de JSON es una implementación local de la persistencia privada definida en Fase 3; el PDF POO de Fase 2 no especifica un motor en su tabla de requisitos. El servicio FastAPI incluido es de demostración independiente: verificar los contratos contra el servicio oficial del equipo antes de integrar.
+Rama de entrega: [fase4-poo](https://github.com/C4RT-max/proyecto-integrador-correos-internos/tree/fase4-poo). Las pruebas se realizan en una computadora; la demostración entre dos equipos físicos y la evaluación de usabilidad con personas requieren participación del grupo.
 
-## Requisitos
+## Arquitectura
 
-Go 1.23 o superior, Python 3.10+, OpenSSL, Git, terminal Bash (macOS/Linux o WSL). Python instala FastAPI y Uvicorn. En Windows usar WSL con `stty`; el cliente oculta contraseña mediante `stty` en terminal interactiva. Ejecutar en red privada de laboratorio, no publicar en Internet.
+Cliente Go → HTTPS → servidor Go → almacenamiento JSON privado y respaldo. El cliente envía la contraseña exclusivamente a FastAPI mediante HTTPS. Recibe un token opaco y lo mantiene en memoria; Go consulta su validez en FastAPI antes de autorizar cada operación. App compone ConsoleUI y utiliza APIClient; no compone Handler del servidor. MailService depende de las interfaces MailRepository, Authorizer y Directory. Store implementa persistencia atómica, lectura por destinatario y ocultación independiente.
 
-## Instalación y ejecución local
+[Arquitectura](docs/arquitectura.png) · [Clases cliente](docs/clases-cliente.png) · [Clases servidor](docs/clases-servidor.png) · [Contratos](docs/clases-contratos.png) · [Secuencia login](docs/secuencia-login.png) · [Secuencia consulta](docs/secuencia-consulta.png). Los archivos `.drawio` homónimos son editables. Los miembros privados se resumen; el reloj privado de MailService permite pruebas deterministas sin alterar su interfaz pública.
 
-Desde la raíz del proyecto:
+El servicio `auth-demo` es FastAPI de demostración. No se encontró un servicio original distinto en las ramas e historial accesibles de este repositorio y del de Kevin. Contrato: POST `/auth/login`, `/auth/validate`, `/auth/exists`, `/auth/logout`; administración demo: POST `/auth/admin/users`, DELETE `/auth/admin/users/{user_id}`. El demo mantiene usuarios, sesiones y bloqueos en memoria; no es autenticación persistente de producción.
+
+## Requisitos e instalación desde un clon limpio
+
+Go 1.23 o superior, Python 3.10 o superior con venv/pip, OpenSSL, Git y Bash. macOS/Linux; Windows mediante WSL con `stty`. Se necesita Internet para instalar las dependencias Python. Validación realizada en macOS; no se afirma validación en otros sistemas.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r auth-demo/requirements.txt
-cp .env.example .env
-bash scripts/cert.sh 127.0.0.1
+git clone --branch fase4-poo --single-branch https://github.com/C4RT-max/proyecto-integrador-correos-internos.git
+cd proyecto-integrador-correos-internos
+bash scripts/setup.sh
 ```
 
-También puede ejecutar `bash scripts/setup.sh` para realizar la preparación inicial.
+El instalador crea `.venv`, instala dependencias, copia `.env.example` a `.env` si no existe y genera certificados locales. No sobrescribe una configuración existente. Abrir tres terminales en la raíz del clon:
 
-Terminal 1: `bash scripts/auth.sh`
+```bash
+# Terminal 1
+bash scripts/auth.sh
+# Terminal 2
+bash scripts/server.sh
+# Terminal 3
+bash scripts/client.sh
+```
 
-Terminal 2: `bash scripts/server.sh`
+En el menú: 1 Bandeja, 2 Enviados, 3 Leer, 4 Enviar, 5 Eliminar copia, 6 Descargar, 7 Cerrar sesión, 0 Salir. Los ID aparecen al enviar/listar. Adjuntos: máximo total 10.000.000 bytes. Las descargas se guardan en `app-go/` y no sobrescriben un archivo existente. Probar con datos ficticios y no incluir las descargas en Git.
 
-Terminal 3: `bash scripts/client.sh`
+## Configuración
 
-El certificado de laboratorio se crea localmente. No deshabilitar la validación TLS. No compartir el archivo `server.key`. El usuario de prueba es ficticio; la contraseña se introduce en consola y no se escribe en Go ni se persiste. Las cuentas se inicializan con hash PBKDF2-HMAC-SHA256 de 600.000 iteraciones, sesiones opacas en memoria y bloqueo de cinco fallos por quince minutos. El servicio demo pierde sesiones y estados de bloqueo al reiniciarse; para uso real debe emplearse el servicio oficial persistente.
+Los scripts cargan `.env` desde la raíz; las rutas del servidor y cliente Go se resuelven desde `app-go/`.
 
-| Usuario ficticio | Clave de demostración | Rol |
+| Variable | Ejemplo / finalidad |
+|---|---|
+| MAIL_LISTEN | `0.0.0.0:8443`, escucha Go |
+| MAIL_URL | `https://127.0.0.1:8443`, URL Go |
+| AUTH_URL | `https://127.0.0.1:9443`, URL FastAPI |
+| MAIL_DATA | `../runtime/mail.json`, almacén privado |
+| TLS_CERT / TLS_KEY | `../runtime/tls/server.crt` / `../runtime/tls/server.key` |
+| TLS_CA | `../runtime/tls/server.crt`, certificado público confiable |
+| AUTH_LISTEN_HOST / AUTH_LISTEN_PORT | `0.0.0.0` / `9443` |
+| AUTH_TLS_CERT / AUTH_TLS_KEY | `runtime/tls/server.crt` / `runtime/tls/server.key`, desde raíz |
+| DEMO_PASSWORD_MARTIN / KEVIN / FELIPE / ADMIN | Cuatro variables con prefijo `DEMO_PASSWORD_`; reemplazan las claves ficticias del script |
+
+No desactivar TLS ni compartir `server.key`, `.env` o `mail.json`. `runtime/` y `.env` están excluidos de Git. Se conserva la CA pública únicamente en los equipos autorizados. No exponer el laboratorio a Internet.
+
+## Usuarios ficticios de prueba
+
+| Usuario | Contraseña ficticia | Rol |
 |---|---|---|
 | martin@interna | Demo-martin-2026! | empleado |
 | kevin@interna | Demo-kevin-2026! | empleado |
 | felipe@interna | Demo-felipe-2026! | empleado |
 | admin@interna | Demo-admin-2026! | administrador |
 
-No usar estas claves para ninguna cuenta real. Los datos en `runtime/` son privados, se excluyen de Git. La administración de cuentas de demostración se hace directamente en FastAPI mediante `POST /auth/admin/users` y `DELETE /auth/admin/users/{user_id}` (rol admin); las altas/bajas son en memoria y no pasan por Go. El respaldo y restauración de laboratorio están protegidos por el rol admin (`POST /admin/backup` y `POST /admin/restore`). La restauración sustituye el estado actual: probar solo con datos ficticios. Se revisa la antigüedad de respaldo cada hora y se renueva a partir de 23 horas mientras el servidor funciona.
+No reutilizar estas contraseñas. FastAPI deriva hashes PBKDF2-HMAC-SHA256 con 600.000 iteraciones. Cinco fallos bloquean esa cuenta por 900 s; sesión: 1.800 s sin actividad o 28.800 s totales. El límite Go es 20 envíos por usuario en 60 s. Los contadores se reinician al reiniciar sus servicios. Admin no puede leer mensajes ajenos. Respaldo/restauración: POST `/admin/backup` y `/admin/restore`, Bearer admin; la restauración reemplaza datos actuales. Go revisa cada hora y renueva respaldos a partir de 23 horas. Usar solo datos de laboratorio.
 
-## Variables de entorno
+## Ejecución entre dos computadoras físicas
 
-Se cargan desde `.env` por los scripts; se pueden exportar manualmente antes de `go run`.
+Esta prueba aún requiere dos equipos y capturas auténticas. Localhost y los procesos separados del ensayo automatizado no satisfacen ese requisito.
 
-| Variable | Propósito |
-|---|---|
-| MAIL_LISTEN | Dirección de escucha del servidor Go |
-| MAIL_URL | URL HTTPS del servidor Go |
-| AUTH_URL | URL HTTPS del servicio FastAPI |
-| MAIL_DATA | Ruta privada del archivo JSON |
-| TLS_CERT / TLS_KEY | Certificado y clave privada del servidor |
-| TLS_CA | Certificado público que el cliente y servidor confían en laboratorio |
-| AUTH_LISTEN_HOST / AUTH_LISTEN_PORT | Interfaz y puerto de FastAPI demo |
-| AUTH_TLS_CERT / AUTH_TLS_KEY | Certificado y clave del demo, rutas desde la raíz |
-| DEMO_PASSWORD_* | Claves ficticias del servicio FastAPI demo; se establecen en auth.sh |
+1. Clonar la rama en ambos equipos con el comando anterior. Instalar los requisitos; ejecutar `bash scripts/setup.sh` solo en el servidor. Obtener IP LAN: `ipconfig getifaddr en0` en macOS Wi-Fi, `ip -4 addr` en Linux o `ipconfig` en Windows. Usar una LAN autorizada común.
+2. En el servidor, sustituir `192.168.1.50` por su IP real y ejecutar `bash scripts/cert.sh 192.168.1.50`. En `.env`, establecer `MAIL_URL=https://192.168.1.50:8443`, `AUTH_URL=https://192.168.1.50:9443`, `MAIL_LISTEN=0.0.0.0:8443` y `AUTH_LISTEN_HOST=0.0.0.0`. Conservar las otras rutas del ejemplo. Ejecutar auth.sh y server.sh en terminales separadas. Permitir TCP 8443 y 9443 únicamente desde la LAN en el firewall.
+3. En el cliente: `mkdir -p runtime/tls` y `cp .env.example .env`. Copiar solo `runtime/tls/server.crt` desde el servidor a esa misma ruta. Comparar en ambos equipos `openssl x509 -in runtime/tls/server.crt -noout -fingerprint -sha256` por un canal confiable. Configurar en su `.env` ambas URL con la IP real del servidor y conservar `TLS_CA=../runtime/tls/server.crt`. No generar otro certificado en el cliente ni copiar la clave privada.
+4. Desde la raíz del cliente: `curl --cacert runtime/tls/server.crt https://192.168.1.50:9443/health` y el mismo comando con puerto 8443. Ambos deben responder `status: ok`. Si fallan, revisar IP, conectividad, firewall, servicios y SAN del certificado. No usar `-k`.
+5. Ejecutar `bash scripts/client.sh` en ambos equipos. Iniciar como martin en uno y kevin en otro. Enviar con adjunto; consultar enviados, bandeja, leer, descargar, borrar la copia del destinatario y comprobar que la copia del remitente sigue disponible. Reiniciar solo Go y comprobar que lectura y ocultación persisten. Cerrar sesiones.
+6. Capturar realmente las terminales con la IP de cada equipo visible y los resultados. No capturar claves ni tokens. Guardar evidencias en `docs/evidencias/dos-equipos/` y actualizar el informe con fecha, equipos y resultados reales.
 
-## Probar en dos equipos (evidencia obligatoria)
+## Pruebas reproducibles
 
-1. Equipo servidor: localizar IPv4 LAN (`ipconfig getifaddr en0` en macOS Wi-Fi; `ip -4 addr` en Linux; `ipconfig` en Windows). Ambos equipos deben estar en la misma LAN o red enrutada autorizada.
-2. Crear el certificado usando la IPv4 real del servidor: `bash scripts/cert.sh IP_REAL`. Editar `.env`: `MAIL_URL=https://IP_REAL:8443`, `AUTH_URL=https://IP_REAL:9443`, `MAIL_LISTEN=0.0.0.0:8443`. Iniciar FastAPI y servidor como arriba. Permitir solo puertos 8443 y 9443 desde la red de laboratorio si el firewall los bloquea. No abrirlos a Internet.
-3. Equipo cliente: clonar el fork; copiar únicamente `runtime/tls/server.crt` del servidor al cliente (verificar huella por canal confiable). Crear `.env` con las mismas URL y `TLS_CA=../runtime/tls/server.crt`. No copiar `server.key`, `mail.json` ni `.env` del servidor. Ejecutar `bash scripts/client.sh`.
-4. Registrar la IP real de cada equipo y una operación de envío/lectura. Capturar terminal del servidor con IP y servicio, y terminal del cliente con su IP y menú/resultado. Enviar como martin y consultar como kevin. No capturar contraseñas ni tokens. Guardar capturas en `docs/evidencias/` y añadirlas al informe.
-
-## Pruebas
+Desde la raíz del clon ya instalado:
 
 ```bash
 cd app-go
@@ -153,41 +93,35 @@ go vet ./...
 go test -count=1 -v ./...
 go test -race -count=1 ./...
 cd ..
+.venv/bin/python scripts/test_auth.py
 .venv/bin/python scripts/integration.py
 ```
 
-La integración inicia procesos reales en un solo equipo, con almacenamiento aislado, TLS verificado y FastAPI demo. Genera resultados y registros nuevos en `docs/evidencias/revision-final/`. No equivale a pruebas en dos equipos. CP-01 a CP-24 conservan numeración de Fase 3; CP-25 añade medición de RNF-01 (2 s), CP-26 comprueba lectura por destinatario tras reinicio real de Go y CP-27 mide las cinco operaciones principales. Los códigos de Fase 2 POO están cotejados en CAMBIOS_REVISION.md; los códigos y umbrales de las pruebas de seguridad de Fase 3 se mantienen como comprobaciones adicionales. No sustituir resultados por afirmaciones generales.
+Integración: 27 casos CP-01 a CP-27, procesos reales, almacenamiento temporal y TLS verificado; necesita libres los puertos locales 18443, 19443, 18444 y 19444. Evidencias vigentes: `docs/evidencias/validacion-macos-final/`. CP-25 mide 30 consultas y CP-27 cinco repeticiones de cada operación principal, umbral 2.000 ms. El cliente Go real recorre todas sus operaciones, incluida descarga, recuperación de entradas inválidas y cierre. Los ensayos de reloj controlado prueban fronteras de 900/1.800/28.800/60 s sin esperar esos intervalos reales. CP-21 simula antigüedad del archivo y prueba restauración real.
+
+`trafico-tls.bin` contiene bytes cifrados reales de un retransmisor TCP local usado por el cliente Go. No es un pcap, no contiene claves de descifrado y no acredita dos equipos. La comprobación confirma ausencia de los textos de prueba en claro y rechazo de CA no confiable. CP-22 automatizado no sustituye una evaluación humana de usabilidad/accesibilidad.
 
 ## Estructura
 
 ```text
-app-go/
-  cmd/mail-client/    # arranque cliente
-  cmd/mail-server/    # arranque servidor
-  internal/client/    # APIClient
-  internal/ui/        # App y ConsoleUI
-  internal/handler/   # Handler, rutas, validación
-  internal/session/   # Principal, SessionValidator
-  internal/authclient/# adaptador FastAPI
-  internal/mail/      # MailService, Authorizer
-  internal/domain/    # Message, Attachment, Box
-  internal/repository/# Store, MailRepository
-  internal/config/    # variables y TLS
-  internal/transport/ # Server HTTPS
-  go.mod
-auth-demo/            # servicio auxiliar
-docs/                 # informe y evidencias
+app-go/cmd/             arranque de mail-client y mail-server
+app-go/internal/        client, ui, handler, session, authclient,
+                       mail, domain, repository, config, transport
+auth-demo/             FastAPI auxiliar y dependencias
+scripts/               instalación, ejecución, pruebas y generación del informe
+docs/                  PDF históricos, PDF Fase 4, diagramas y evidencias
+pkt-topology/          topología histórica de Redes
+runtime/               datos y certificados locales, fuera de Git
 ```
+
+## Historial, integrantes y contribuciones
+
+El historial original se conserva. Kevin figura como `elskibidikevinxd` en commits de documentación, requisitos y topología hasta `2fbb0c6`; `C4RT-max` figura en Fase 1 y en la publicación de Fase 4, incluida `fe40343`, que incorpora lectura persistente. Las cuentas son evidencia del autor registrado en Git, no una demostración de autoría individual de cada línea. No se encontró un autor Git identificable como Felipe Montenegro. Su participación y la conversación grupal deben acreditarse con evidencia real; no se fabrican commits ni coautores. Los tres integrantes figuran en los informes del proyecto.
 
 ## Licencia y créditos
 
-El repositorio base declara licencia MIT; su archivo LICENSE debe conservarse al integrar en el fork (este ZIP es una superposición y no incluye el repositorio completo). Go: biblioteca estándar. FastAPI y Uvicorn: dependencias de demostración. Los integrantes deben revisar, validar y defender el resultado, y registrar sus propias contribuciones reales. No se atribuyen commits ni actividades no verificadas.
+[Licencia MIT](LICENSE). Se mantienen los derechos y créditos históricos y las licencias de dependencias (Go, FastAPI, Uvicorn, ReportLab y Pillow para generar el informe). Se utilizó ChatGPT y Codex como apoyo en revisión técnica, correcciones, documentación y ejecución de pruebas. Los integrantes deben revisar, comprender y defender la entrega; el uso de herramientas no acredita contribuciones humanas que no consten en el historial.
 
-Autores del proyecto: José Martín Fuel (coordinación de software según README base), Kevin Almache (infraestructura y repositorio según README base), Felipe Montenegro (comunicación, seguridad e integridad según README base). Distribución sugerida para revisión Fase 4: Martín cliente y operaciones; Kevin integración y red; Felipe pruebas, seguridad y documentación. No son aportes realizados hasta que cada integrante los revise y registre en su propio commit.
+## Fases anteriores
 
-## Revisión final del paquete
-
-Consultar `ESTADO_FASE4.md` antes de integrar. Diagramas vigentes: `docs/*.drawio`. Informe final: `docs/Fase4_POO_Grupo9.pdf`. Regenerar con `scripts/generate_report_final.py`. Las comprobaciones nuevas de Go están en `docs/evidencias/revision-final/go-test.txt`; los registros de integración anteriores se conservan sin modificaciones.
-
-
-Validación de esta revisión: compilación, go vet, 13 pruebas Go, go test -race y 27/27 comprobaciones automatizadas de integración aprobadas. Evidencia actual: `docs/evidencias/revision-final/`. Se verificaron cert.sh, auth.sh, server.sh y client.sh en una copia temporal con dependencias ya instaladas (scripts-smoke.txt); la instalación desde Internet y otras plataformas queda por confirmar. El informe diferencia aprobación del ensayo automatizado y cobertura completa del requisito.
+[Fase 1](docs/FASE_1.md) · [Fase 2 POO original](docs/Fase2_POO_Grupo9.pdf) · [Fase 3 POO original](docs/Fase3_POO_Grupo9.pdf) · [Fase 2 Redes](docs/Redes_informe_fase_2.pdf) · [Topología](pkt-topology/Diagrama_pkt.png). Se restauraron los PDF POO históricos originales con sus declaraciones y créditos. El grupo dispone únicamente del comentario directo de Canvas de Fase 3; las observaciones recogidas en documentos anteriores son antecedentes documentales.

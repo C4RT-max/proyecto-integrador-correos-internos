@@ -2,6 +2,7 @@
 """Ejecuta pruebas reales en un solo equipo, con procesos separados y TLS verificado."""
 import base64, json, os, pathlib, ssl, subprocess, sys, tempfile, time, urllib.request, urllib.error
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+from tls_relay import TLSRelay
 results={}
 EVIDENCE = ROOT / 'docs/evidencias/validacion-macos-final'
 EVIDENCE.mkdir(parents=True, exist_ok=True)
@@ -106,9 +107,16 @@ with tempfile.TemporaryDirectory() as td:
             out=subprocess.check_output([sys.executable,'-c',script],cwd=ROOT/'auth-demo',env=env,text=True).strip();record('CP-20',out=='2',f'{out}/2 vencimientos con marcas temporales simuladas; 1800 s inactividad y 28800 s duración')
             record('CP-21',results['CP-12']['pass'],f'Antigüedad {age:.4f} s ≤ 86400 s; restauración {elapsed:.4f} s ≤ 7200 s; renovación simulada en TestBackupSchedule')
             # Cliente Go real, entrada automatizada por teclado (stdin); no imprime credenciales.
-            cli=subprocess.run([str(d/'mail-client')],input='martin@interna\nDemo-martin-2026!\n9\n1\n2\n3\n'+mid+'\n4\nkevin@interna\nPrueba consola\nMensaje desde CLI\n\n5\n'+mid+'\n7\n0\n',text=True,capture_output=True,env=env,timeout=30)
+            ar=TLSRelay(19444,19443);mr=TLSRelay(18444,18443)
+            cli_env=env.copy();cli_env.update(AUTH_URL='https://127.0.0.1:19444',MAIL_URL='https://127.0.0.1:18444')
+            cli=subprocess.run([str(d/'mail-client')],cwd=d,input='martin@interna\nDemo-martin-2026!\n9\n1\n2\n3\n'+mid+'\n6\n'+mid+'\nx\n6\n'+mid+'\n0\n4\nkevin@interna\nPrueba consola\nMensaje desde CLI\n\n5\n'+mid+'\n7\n0\n',text=True,capture_output=True,env=cli_env,timeout=30)
             (EVIDENCE/'cliente-local.txt').write_text(cli.stdout+cli.stderr)
-            record('CP-22',cli.returncode==0 and all(x in cli.stdout for x in ['Sesión iniciada','opción inválida','Bandeja','Enviados','Enviado:','Copia eliminada','Sesión cerrada']),f'Cliente Go: salida {cli.returncode}; menú textual, entrada inválida y flujo automatizado; accesibilidad humana no evaluada')
+            tls_bytes=ar.close()+mr.close()
+            (EVIDENCE/'trafico-tls.bin').write_bytes(tls_bytes)
+            assert (d/'hola.txt').read_bytes()==b'hola'
+            forbidden=[b'Demo-martin-2026!',b'Authorization: Bearer ',b'Mensaje desde CLI']
+            record('CP-10',rejected and len(tls_bytes)>1000 and not any(x in tls_bytes for x in forbidden),f'CA no confiable rechazada; cliente Go a FastAPI y Go por TLS; {len(tls_bytes)} bytes reales de flujo TCP cifrado inspeccionados sin clave, token HTTP ni cuerpo en claro. trafico-tls.bin no es pcap; ensayo local')
+            record('CP-22',cli.returncode==0 and all(x in cli.stdout for x in ['Sesión iniciada','opción inválida','Bandeja','Enviados','Enviado:','Copia eliminada','Sesión cerrada','Descargado: hola.txt','número inválido']),f'Cliente Go: salida {cli.returncode}; menú textual, entrada inválida y flujo automatizado; accesibilidad humana no evaluada')
             record('CP-23',results['CP-13']['pass'] and results['CP-17']['pass'] and results['CP-14']['pass'],'5 fallos/900 s configurados; 20 envíos/60 s y aislamiento observados')
             before=(d/'mail.json').read_bytes();x=msg(A,to='desconocido@interna');y=msg(A,subject='');record('CP-24',x[0]==y[0]==400 and before==(d/'mail.json').read_bytes(),f'Destinatario inexistente {x[0]}, asunto vacío {y[0]}; datos sin cambios')
             ap.terminate();ap.wait(timeout=10);q=request(mail,'/inbox',token=A);record('CP-19',q[0]==503 and 'error' in q[1],f'FastAPI detenido; HTTP {q[0]}; sin datos')

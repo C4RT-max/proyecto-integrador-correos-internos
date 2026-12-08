@@ -162,3 +162,57 @@ func TestReadStatusPersistenceAndIsolation(t *testing.T) {
 	}
 	t.Log("Lectura persistente por destinatario; copias independientes")
 }
+
+func TestBackupPreservesRecentAndRestoresReadState(t *testing.T) {
+	c := context.Background()
+	p := filepath.Join(t.TempDir(), "db.json")
+	s, e := New(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Save(c, domain.Message{ID: "1", SenderID: "a", RecipientIDs: []string{"b"}}); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.MarkRead(c, "b", "1"); e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Backup(); e != nil {
+		t.Fatal(e)
+	}
+	before, e := os.ReadFile(p + ".bak")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = s.HideCopy(c, "b", "1"); e != nil {
+		t.Fatal(e)
+	}
+	if e = s.BackupIfDue(23 * time.Hour); e != nil {
+		t.Fatal(e)
+	}
+	after, e := os.ReadFile(p + ".bak")
+	if e != nil || string(before) != string(after) {
+		t.Fatal("recent backup overwritten", e)
+	}
+	if e = s.Restore(); e != nil {
+		t.Fatal(e)
+	}
+	s, e = New(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	rows, e := s.ListBox(c, "b", domain.Inbox)
+	if e != nil || len(rows) != 1 || !rows[0].Read {
+		t.Fatal("read state not restored", rows, e)
+	}
+	if e = os.WriteFile(p+".bak", []byte("invalid"), 0600); e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Restore(); e == nil {
+		t.Fatal("accepted corrupt backup")
+	}
+	rows, e = s.ListBox(c, "b", domain.Inbox)
+	if e != nil || len(rows) != 1 || !rows[0].Read {
+		t.Fatal("corrupt backup changed data", e)
+	}
+	t.Log("Recent backup retained; restored read state survives reopen; corrupt backup leaves live data intact")
+}

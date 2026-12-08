@@ -45,10 +45,11 @@ type MailService struct {
 	directory  Directory
 	mu         sync.Mutex
 	sent       map[string][]time.Time
+	now        func() time.Time
 }
 
 func New(r repository.MailRepository, a Authorizer, d Directory) *MailService {
-	return &MailService{repo: r, authorizer: a, directory: d, sent: map[string][]time.Time{}}
+	return &MailService{repo: r, authorizer: a, directory: d, sent: map[string][]time.Time{}, now: time.Now}
 }
 func (s *MailService) Send(c context.Context, p session.Principal, token string, in domain.MessageInput) (domain.Message, error) {
 	var m domain.Message
@@ -86,7 +87,7 @@ func (s *MailService) Send(c context.Context, p session.Principal, token string,
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	now := time.Now()
+	now := s.now()
 	recent := []time.Time{}
 	for _, t := range s.sent[p.UserID] {
 		if now.Sub(t) < time.Minute {

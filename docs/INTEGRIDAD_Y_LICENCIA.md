@@ -15,3 +15,7 @@ Referencia consultada el 9 de octubre de 2026: [MIT License](https://choosealice
 ## Fuente académica
 
 “PROYECTO INTEGRADOR – TERCER NIVEL”, apartados 1 a 5 y apartado 6, fase 1.
+
+## Herramientas de apoyo en Fase 4
+
+Se utilizó ChatGPT y Codex para revisión técnica, correcciones, documentación y pruebas. La revisión y defensa académica corresponden al grupo. No se atribuyen contribuciones humanas sin evidencia.
