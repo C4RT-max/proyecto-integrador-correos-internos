@@ -20,9 +20,9 @@ El repositorio de Kevin es históricamente un fork de `C4RT-max/proyecto-integra
 
 ## Validación disponible
 
-El código de aplicación, las pruebas y los scripts originales coinciden byte a byte con el paquete revisado. En la revisión previa pasaron `go build ./...`, `go vet ./...` y `go test -count=1 -v ./...` (este último tras permitir el servidor temporal local). No se repitió la integración completa al publicar: sus registros son los recibidos originalmente. La publicación no añade pruebas entre dos equipos ni certifica la integración con el servicio oficial.
+El código de aplicación, las pruebas y los scripts originales coinciden byte a byte con el paquete revisado. En la revisión previa pasaron `go build ./...`, `go vet ./...` y `go test -count=1 -v ./...` (este último tras permitir el servidor temporal local). El 7 de diciembre se ejecutó además la integración completa: 25/25 comprobaciones aprobadas. Los registros nuevos están en `docs/evidencias/validacion-2026-12-07/`; los anteriores se conservan como historial. La publicación no añade pruebas entre dos equipos ni certifica la integración con el servicio oficial.
 
-El PDF conserva su fecha del 4 de diciembre y describe el estado de aquella revisión. Sus referencias a fork/publicación pendientes deben leerse junto con el estado de esta rama. La creación de esta rama no representa aportes individuales de los tres integrantes.
+El PDF se actualizó el 7 de diciembre con los resultados de esta ejecución y la cobertura parcial de los escenarios que no se verifican completamente en laboratorio local. La creación de esta rama no representa aportes individuales de los tres integrantes.
 
 ## Pendientes antes de la entrega académica
 

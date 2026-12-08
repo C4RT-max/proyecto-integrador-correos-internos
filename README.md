@@ -177,3 +177,6 @@ Autores del proyecto: José Martín Fuel (coordinación de software según READM
 ## Revisión final del paquete
 
 Consultar `ESTADO_FASE4.md` antes de integrar. Diagramas vigentes: `docs/*.drawio`. Informe final: `docs/Fase4_POO_Grupo9.pdf`. Regenerar con `scripts/generate_report_final.py`. Las comprobaciones nuevas de Go están en `docs/evidencias/revision-final-go*.txt`; los registros de integración anteriores se conservan sin modificaciones.
+
+
+Validación del 7 de diciembre de 2026: compilación, go vet, pruebas unitarias e integración aprobados (25/25 comprobaciones). Evidencia actual: `docs/evidencias/validacion-2026-12-07/`. El informe diferencia aprobación del ensayo automatizado y cobertura completa del requisito.

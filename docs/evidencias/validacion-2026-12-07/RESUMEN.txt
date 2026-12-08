@@ -1,0 +1,5 @@
+Validación local del 7 de diciembre de 2026.
+Go build, go vet y go test: salida 0.
+Integración: 25/25 comprobaciones automatizadas aprobadas.
+30 consultas locales; máximo 1.68 ms; promedio 1.54 ms; umbral 2000 ms
+Ensayo en un solo equipo con FastAPI demo. CP-10, 11, 13, 20, 21, 22 y 23 conservan cobertura parcial según el informe.
