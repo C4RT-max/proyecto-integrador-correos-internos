@@ -1,0 +1,13 @@
+{
+  "commits": 59,
+  "unique_blobs_scanned": 213,
+  "secret_pattern_findings_paths": [],
+  "authentication_python_paths_across_history": [
+    "auth-demo/main.py",
+    "scripts/test_auth.py"
+  ],
+  "broken_relative_markdown_links": [],
+  "authors": "    49\telskibidikevinxd <kevinalmache7@gmail.com>\n    10\tC4RT-max <C4RT@tutamail.com>\n",
+  "branches": "* fase4-poo\n  main\n  remotes/kevin/HEAD -> kevin/main\n  remotes/kevin/main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/fase4-poo\n  remotes/origin/main\n",
+  "scan_limit": "Patrones de claves privadas y tokens comunes; no garantiza detectar cualquier secreto arbitrario. Claves Demo-* son ficticias y explícitas."
+}

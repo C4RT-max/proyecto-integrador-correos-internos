@@ -2,6 +2,7 @@ package config
 
 import (
 	"net/http"
+	"net/http/httptest"
 	"testing"
 )
 
@@ -23,4 +24,18 @@ func TestRedirectsDisabled(t *testing.T) {
 	if c.CheckRedirect(nil, nil) != http.ErrUseLastResponse {
 		t.Fatal("no debe seguir redirecciones")
 	}
+}
+
+func TestHTTPClientRejectsUntrustedCertificate(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(200) }))
+	defer srv.Close()
+	c, e := HTTPClient("")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if response, e := c.Get(srv.URL); e == nil {
+		response.Body.Close()
+		t.Fatal("untrusted certificate accepted")
+	}
+	t.Log("Production Go HTTPClient rejects untrusted TLS certificate")
 }

@@ -46,8 +46,8 @@ Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 cl
 [notice] A new release of pip is available: 25.0.1 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 Generating a 2048 bit RSA private key
-........+++++
-.............................+++++
+..............................................+++++
+..............................................................................+++++
 writing new private key to 'runtime/tls/server.key'
 -----
 

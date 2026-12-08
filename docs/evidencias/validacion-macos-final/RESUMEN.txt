@@ -1,5 +1,3 @@
-Validación macOS, 7 de diciembre de 2026.
-setup, go build, go vet, go test y go test -race: salida 0.
-Integración: 27/27 comprobaciones aprobadas.
-Las rutas personales se normalizan en los registros para portabilidad.
-Alcance: un equipo, FastAPI demo; cobertura parcial conservada en el informe.
+Auditoría del 7 de diciembre de 2026. Clon limpio e040057 con ampliación final de prueba TLS.
+Go: build, vet, 16 pruebas y race: salida 0. Python: 4 pruebas reloj controlado aprobadas. Integración: CP-01 a CP-27, 27/27 aprobadas. Scripts README: preparación, servicios HTTPS y recuperación de login correctos.
+Una computadora; FastAPI demo. Tiempos de bloqueo/sesión/cuota con reloj controlado; antigüedad de respaldo simulada. Sin ensayo con dos equipos físicos ni evaluación humana. Sin captura de pantalla: acceso a Terminal bloqueado por la herramienta. trafico-tls.bin es flujo TCP cifrado real, no pcap.

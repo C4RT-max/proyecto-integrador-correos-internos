@@ -1,6 +1,6 @@
 # Revisión del proyecto ejecutable — Fase 4 / Grupo 9
 
-Esta copia es una revisión local del ZIP recibido. Se integra en fase4-poo y el informe Fase 4 se actualiza. Conserva los integrantes, la licencia y la arquitectura cliente Go — servidor Go — FastAPI — almacenamiento privado.
+Esta rama integra la revisión del ZIP recibido y la auditoría posterior. Se integra en fase4-poo y el informe Fase 4 se actualiza. Conserva los integrantes, la licencia y la arquitectura cliente Go — servidor Go — FastAPI — almacenamiento privado.
 
 ## Inicio rápido
 
@@ -72,6 +72,7 @@ go test -count=1 -v ./...
 go test -race -count=1 ./...
 cd ..
 source .venv/bin/activate
+python3 scripts/test_auth.py
 python3 scripts/integration.py
 ```
 

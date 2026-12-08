@@ -1,0 +1,8 @@
+{
+  "go-build": 0,
+  "go-vet": 0,
+  "go-test": 0,
+  "go-race": 0,
+  "auth-clock": 0,
+  "integracion": 0
+}

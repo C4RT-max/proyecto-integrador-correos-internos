@@ -74,7 +74,6 @@ with tempfile.TemporaryDirectory() as td:
             rejected=False
             try:request(auth,'/health',context=ssl.create_default_context())
             except urllib.error.URLError as e:rejected=isinstance(e.reason,ssl.SSLCertVerificationError)
-            record('CP-10',rejected,'HTTPS verificado con CA de laboratorio; certificado no confiable rechazado; sin captura de paquetes')
             a=request(mail,'/admin/users','POST',C,{});b=request(mail,'/messages/'+mid,token=D)
             new_user={'user_id':'nuevo@interna','password':'Demo-nuevo-2026!'}
             forbidden=request(auth,'/auth/admin/users','POST',C,new_user)

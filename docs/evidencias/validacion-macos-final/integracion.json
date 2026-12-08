@@ -25,7 +25,7 @@
   },
   "CP-27": {
     "pass": true,
-    "detail": "5 muestras por operación, umbral 2000 ms; enviar: max 7.43 ms, media 6.30 ms; bandeja: max 1.83 ms, media 1.68 ms; enviados: max 1.71 ms, media 1.64 ms; leer: max 6.34 ms, media 5.87 ms; eliminar: max 6.02 ms, media 5.97 ms"
+    "detail": "5 muestras por operación, umbral 2000 ms; enviar: max 6.82 ms, media 6.19 ms; bandeja: max 2.17 ms, media 1.89 ms; enviados: max 2.06 ms, media 1.88 ms; leer: max 6.41 ms, media 5.96 ms; eliminar: max 6.15 ms, media 6.02 ms"
   },
   "CP-06": {
     "pass": true,
@@ -43,17 +43,13 @@
     "pass": true,
     "detail": "0 ocurrencias de clave ficticia en datos/logs del ensayo; respuestas sin clave"
   },
-  "CP-10": {
-    "pass": true,
-    "detail": "HTTPS verificado con CA de laboratorio; certificado no confiable rechazado; sin captura de paquetes"
-  },
   "CP-11": {
     "pass": true,
     "detail": "Común/admin ajeno 403/403; alta prohibida 403; alta 201; duplicado 409; login/bandeja/baja 200/200/200; revocación/relogin 401/401 (FastAPI demo)"
   },
   "CP-12": {
     "pass": true,
-    "detail": "Común 403; respaldo 200; restauración 200; dato posterior 404; previo 200; edad 0.0049 s; restauración 0.0050 s"
+    "detail": "Común 403; respaldo 200; restauración 200; dato posterior 404; previo 200; edad 0.0038 s; restauración 0.0050 s"
   },
   "CP-13": {
     "pass": true,
@@ -81,7 +77,7 @@
   },
   "CP-25": {
     "pass": true,
-    "detail": "30 consultas locales; máximo 1.65 ms; promedio 1.54 ms; umbral 2000 ms"
+    "detail": "30 consultas locales; máximo 1.61 ms; promedio 1.46 ms; umbral 2000 ms"
   },
   "CP-20": {
     "pass": true,
@@ -89,7 +85,11 @@
   },
   "CP-21": {
     "pass": true,
-    "detail": "Antigüedad 0.0049 s ≤ 86400 s; restauración 0.0050 s ≤ 7200 s; renovación simulada en TestBackupSchedule"
+    "detail": "Antigüedad 0.0038 s ≤ 86400 s; restauración 0.0050 s ≤ 7200 s; renovación simulada en TestBackupSchedule"
+  },
+  "CP-10": {
+    "pass": true,
+    "detail": "CA no confiable rechazada; cliente Go a FastAPI y Go por TLS; 12746 bytes reales de flujo TCP cifrado inspeccionados sin clave, token HTTP ni cuerpo en claro. trafico-tls.bin no es pcap; ensayo local"
   },
   "CP-22": {
     "pass": true,

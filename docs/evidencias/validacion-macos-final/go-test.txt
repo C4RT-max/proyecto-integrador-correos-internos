@@ -7,44 +7,54 @@
 === RUN   TestRedirectNotSuccess
 --- PASS: TestRedirectNotSuccess (0.00s)
 PASS
-ok  	correos/internal/client	0.612s
+ok  	correos/internal/client	0.343s
 === RUN   TestCheckURL
 --- PASS: TestCheckURL (0.00s)
 === RUN   TestRedirectsDisabled
 --- PASS: TestRedirectsDisabled (0.00s)
+=== RUN   TestHTTPClientRejectsUntrustedCertificate
+    config_test.go:40: Production Go HTTPClient rejects untrusted TLS certificate
+2026/12/07 21:39:01 http: TLS handshake error from 127.0.0.1:60884: remote error: tls: bad certificate
+--- PASS: TestHTTPClientRejectsUntrustedCertificate (0.01s)
 PASS
-ok  	correos/internal/config	0.386s
+ok  	correos/internal/config	0.715s
 ?   	correos/internal/domain	[no test files]
 === RUN   TestRejectExtraJSON
 --- PASS: TestRejectExtraJSON (0.00s)
 === RUN   TestRejectMalformedBearer
 --- PASS: TestRejectMalformedBearer (0.00s)
 PASS
-ok  	correos/internal/handler	1.000s
+ok  	correos/internal/handler	1.044s
 === RUN   TestInvalidInputAndAuthorization
-    service_test.go:39: Destinatario inexistente rechazado; administrador no participante denegado
+    service_test.go:40: Destinatario inexistente rechazado; administrador no participante denegado
 --- PASS: TestInvalidInputAndAuthorization (0.01s)
+=== RUN   TestRateWindowAndUserIsolation
+    service_test.go:74: 20 accepted; 21 denied; another sender accepted; 59.999999999s denied; 60s accepted (controlled clock)
+--- PASS: TestRateWindowAndUserIsolation (0.09s)
 PASS
-ok  	correos/internal/mail	0.797s
+ok  	correos/internal/mail	0.968s
 === RUN   TestPersistenceAndCopies
     store_test.go:38: Persistencia tras reapertura; copia del remitente conservada
 --- PASS: TestPersistenceAndCopies (0.01s)
 === RUN   TestBackupIsolated
-    store_test.go:61: Copia recién creada, reapertura aislada en 7.961625ms
---- PASS: TestBackupIsolated (0.01s)
+    store_test.go:61: Copia recién creada, reapertura aislada en 14.340042ms
+--- PASS: TestBackupIsolated (0.02s)
 === RUN   TestBackupSchedule
-    store_test.go:86: Respaldo con antigüedad simulada 24 h renovado: edad 4.006964ms
+    store_test.go:86: Respaldo con antigüedad simulada 24 h renovado: edad 4.642993ms
 --- PASS: TestBackupSchedule (0.02s)
 === RUN   TestStoreDoesNotExposeMutableData
 --- PASS: TestStoreDoesNotExposeMutableData (0.01s)
 === RUN   TestReadStatusPersistenceAndIsolation
     store_test.go:163: Lectura persistente por destinatario; copias independientes
---- PASS: TestReadStatusPersistenceAndIsolation (0.01s)
+--- PASS: TestReadStatusPersistenceAndIsolation (0.02s)
+=== RUN   TestBackupPreservesRecentAndRestoresReadState
+    store_test.go:217: Recent backup retained; restored read state survives reopen; corrupt backup leaves live data intact
+--- PASS: TestBackupPreservesRecentAndRestoresReadState (0.03s)
 PASS
-ok  	correos/internal/repository	1.480s
+ok  	correos/internal/repository	0.585s
 ?   	correos/internal/session	[no test files]
 ?   	correos/internal/transport	[no test files]
 === RUN   TestEOFRevokesSessionAndKeepsPasswordSpaces
 --- PASS: TestEOFRevokesSessionAndKeepsPasswordSpaces (0.00s)
 PASS
-ok  	correos/internal/ui	1.224s
+ok  	correos/internal/ui	1.238s

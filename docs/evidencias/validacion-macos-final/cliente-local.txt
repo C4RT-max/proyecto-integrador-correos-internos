@@ -3,42 +3,46 @@ Usuario (0 para salir): Contraseña (entrada no interactiva): Sesión iniciada
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
 Opción: Error: opción inválida
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
-Opción: [No leído] 1d7bbec2e31b7b7e34a446247f15f2cd | kevin@interna -> martin@interna | Prueba
-[No leído] f7c7bc27b1200b418317b230433c45a6 | kevin@interna -> martin@interna | Prueba
-[No leído] a23020a599ae89f97492f461cd8dc9af | kevin@interna -> martin@interna | Prueba
-[No leído] 8f29d03b244f44b6d4ddc97b830cb736 | kevin@interna -> martin@interna | Prueba
-[No leído] 2ed1f0fb295c8bfb74a4ee6138f56467 | kevin@interna -> martin@interna | Prueba
-[No leído] 7a7f7364f3f2c45620da01d130bc0c45 | kevin@interna -> martin@interna | Prueba
-[No leído] b13c23c416225c7807e6836c1622baee | kevin@interna -> martin@interna | Prueba
-[No leído] bada31fc290f11552e8da9c73b0244b2 | kevin@interna -> martin@interna | Prueba
-[No leído] ec66298640768dee685c51acea4b7b73 | kevin@interna -> martin@interna | Prueba
-[No leído] 2f6bef0110e0db01fc70ea60ce1e9689 | kevin@interna -> martin@interna | Prueba
-[No leído] 63a0395dff91d3cc02c625e20136d788 | kevin@interna -> martin@interna | Prueba
-[No leído] a1a072a5b1166517a66191cb60583776 | kevin@interna -> martin@interna | Prueba
-[No leído] 2e169f051f71c07fd2a7095fbede3c5f | kevin@interna -> martin@interna | Prueba
-[No leído] 48518ed11a687033dfa7f282204b7d16 | kevin@interna -> martin@interna | Prueba
-[No leído] 8ecaa96ce9c80bb61da4171b184e59fb | kevin@interna -> martin@interna | Prueba
-[No leído] 90f37ed0461fa541179991cfb14bc2b8 | kevin@interna -> martin@interna | Prueba
-[No leído] 63640a3b4ec53769e9f1c8798f143744 | kevin@interna -> martin@interna | Prueba
-[No leído] 83503482b7b89f7a054235b51f53b3f3 | kevin@interna -> martin@interna | Prueba
-[No leído] 66d793701b8cfbbf2b2dc4f46af781a0 | kevin@interna -> martin@interna | Prueba
-[No leído] ecae816079f3cb0a4827a74f98629966 | kevin@interna -> martin@interna | Prueba
+Opción: [No leído] efc4795fd5e2e373c3856a9a672bbcf9 | kevin@interna -> martin@interna | Prueba
+[No leído] bc0800c1c82c01f763a23ed1ed80b082 | kevin@interna -> martin@interna | Prueba
+[No leído] fa3a9bc141a9c6ea1c833f1a7a7fac5b | kevin@interna -> martin@interna | Prueba
+[No leído] bc50d9536efaa86f02147ad3d29c708c | kevin@interna -> martin@interna | Prueba
+[No leído] c9fb70e98bc03019fee64a22040f3606 | kevin@interna -> martin@interna | Prueba
+[No leído] 16bbb5816a659e3943e2bc9fd1437afe | kevin@interna -> martin@interna | Prueba
+[No leído] 2906943cdde86cf0fa38a627c42cf1ff | kevin@interna -> martin@interna | Prueba
+[No leído] ed0ae3a491c061ff4361127092232590 | kevin@interna -> martin@interna | Prueba
+[No leído] 3b30c4c707bb8c38d6aaa9074940f7d3 | kevin@interna -> martin@interna | Prueba
+[No leído] 3c241a2bb9ce24f6ef7bc9de9fca5b2b | kevin@interna -> martin@interna | Prueba
+[No leído] ff42e855029121d6b89263a43677d541 | kevin@interna -> martin@interna | Prueba
+[No leído] 15e7e68196adee63eeca593ed9c1ac0a | kevin@interna -> martin@interna | Prueba
+[No leído] b96efdbd65751b444fc45c8e2a786447 | kevin@interna -> martin@interna | Prueba
+[No leído] 0be621a69315a7e3b003b5eab5af0957 | kevin@interna -> martin@interna | Prueba
+[No leído] 0b0eb77ee5f7f06ed99940e02f1b0ad6 | kevin@interna -> martin@interna | Prueba
+[No leído] 2d50e489388d8a72ad29f0bfd1d6e489 | kevin@interna -> martin@interna | Prueba
+[No leído] d9246ba4c31260053791eaf2f1bfa707 | kevin@interna -> martin@interna | Prueba
+[No leído] 8049d70fd1ccb7b87359b407eeea5943 | kevin@interna -> martin@interna | Prueba
+[No leído] c07d7ae826ec72a72deee4c2d8ff1be5 | kevin@interna -> martin@interna | Prueba
+[No leído] f83d5be2b06d74c3fcba238a707d2ebf | kevin@interna -> martin@interna | Prueba
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
-Opción: 4e5340948f915634582d476ed14c75bb | martin@interna -> kevin@interna | Prueba
-ab7e76a43efbfe28c64036d51eeab5d5 | martin@interna -> kevin@interna | Prueba
-0bac3c9e3230adca3472a3eb84e43bcc | martin@interna -> kevin@interna | Prueba
-bc0810e8f67163b2e24ef594f005a970 | martin@interna -> kevin@interna | Prueba
-58ef3b7753a230b7068698d5d10db886 | martin@interna -> kevin@interna | Prueba
-ac2a8f2fc00a61cc0ddc761196f9f272 | martin@interna -> kevin@interna | Prueba
-f285bc7564961104f8e0aa7f6fbbbbec | martin@interna -> kevin@interna,felipe@interna | Lectura
-0273224f8c515be40a6861f87a2b7abb | martin@interna -> kevin@interna | Prueba
+Opción: 4d0fdfa0b07373f8404c81d6c1dd01a3 | martin@interna -> kevin@interna | Prueba
+9debed01a99a0b86a4ca9525fa0bcdd7 | martin@interna -> kevin@interna | Prueba
+0b79f2f27c8a1c24ec42aa4cb463c617 | martin@interna -> kevin@interna | Prueba
+1bbcf04de8aefbd4528eeceb05e15eb9 | martin@interna -> kevin@interna | Prueba
+e43910cd2cbcec49b3e000e13960c543 | martin@interna -> kevin@interna | Prueba
+5e1f306ce8e7b84449ea2b5ce5e88975 | martin@interna -> kevin@interna | Prueba
+7dd9aab36df48de32d1a2123689e9eb8 | martin@interna -> kevin@interna,felipe@interna | Lectura
+158d223e70c2e3d69265cbb9f6e40fd9 | martin@interna -> kevin@interna | Prueba
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
 Opción: ID del mensaje: De: martin@interna
 Asunto: Prueba
 Mensaje de prueba
 Adjunto 0: hola.txt
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
-Opción: Destinatarios separados por coma: Asunto: Mensaje: Ruta de adjunto (vacío si ninguno): Enviado: f347b0b59686f204780fafec60281e3b
+Opción: ID del mensaje: Número de adjunto (desde 0): Error: número inválido
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: ID del mensaje: Número de adjunto (desde 0): Descargado: hola.txt
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: Destinatarios separados por coma: Asunto: Mensaje: Ruta de adjunto (vacío si ninguno): Enviado: ac58d346d57f7a56d99f734d6deb0a16
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
 Opción: ID del mensaje: Copia eliminada
 1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
