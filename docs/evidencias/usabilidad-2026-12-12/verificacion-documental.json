@@ -1,0 +1,25 @@
+{
+  "capturas_previas_intactas": 47,
+  "figuras_previas_pdf_intactas": 47,
+  "figuras_pdf_actual": 50,
+  "paginas_pdf": 71,
+  "regresion_completa": "Aprobada",
+  "segunda_evaluacion_humana": false,
+  "figuras_nuevas": [
+    {
+      "figura": 48,
+      "archivo": "docs/evidencias/usabilidad-2026-12-12/regresion/navegador/04-enviar.png",
+      "sha256": "b929c4cf6c60e2063367126de70675e5908b5e842de6c9df2cb7f563599d1ee4"
+    },
+    {
+      "figura": 49,
+      "archivo": "docs/evidencias/usabilidad-2026-12-12/regresion/navegador/11-eliminar.png",
+      "sha256": "8e876e334620065580aef1e2a1f741c2a314bcbea97fd6813181288d69680e31"
+    },
+    {
+      "figura": 50,
+      "archivo": "docs/evidencias/usabilidad-2026-12-12/regresion/navegador/19-formulario-200.png",
+      "sha256": "d7ec0415e8c1c99a213f1b01c394d854db0b9a151ea37d7d52aeeef030d2c3ab"
+    }
+  ]
+}

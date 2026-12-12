@@ -232,7 +232,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		a.redirect(w, r, "/login", notice)
 	case "/inbox", "/sent", "/read", "/delete":
 		p.View = strings.TrimPrefix(r.URL.Path, "/")
-		p.Title = map[string]string{"inbox": "Bandeja de entrada", "sent": "Enviados", "read": "Leer mensaje", "delete": "Eliminar copia"}[p.View]
+		p.Title = map[string]string{"inbox": "Bandeja de entrada", "sent": "Enviados", "read": "Leer mensaje", "delete": "Eliminar mensaje"}[p.View]
 		if r.Method == "POST" {
 			id := r.PostForm.Get("id")
 			if id == "" {

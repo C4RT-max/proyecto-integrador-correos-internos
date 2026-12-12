@@ -1,0 +1,294 @@
+{
+  "origen": "Registros de evaluación humana proporcionados por el equipo; no exportados por el asistente automático.",
+  "recepcion": "2026-12-12",
+  "fecha_evaluacion": null,
+  "registro_durante_prueba_confirmado": true,
+  "tipo_respuestas": "Opciones seleccionadas por los participantes",
+  "bloqueos_teclado": null,
+  "detalle_incidentes": null,
+  "segunda_evaluacion": false,
+  "participantes": [
+    {
+      "id": "P1",
+      "externo": true,
+      "consentimiento": true,
+      "anonimato": true,
+      "observaciones": [
+        {
+          "tarea": "Iniciar sesión",
+          "segundos": 18,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Enviar mensaje",
+          "segundos": 42,
+          "completada": true,
+          "ayuda": false,
+          "errores": 1,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Consultar recibidos",
+          "segundos": 12,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Consultar enviados",
+          "segundos": 15,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Leer mensaje",
+          "segundos": 10,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Eliminar mensaje",
+          "segundos": 22,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Cerrar sesión",
+          "segundos": 8,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué parte te resultó más fácil?",
+          "respuesta": "Enviar mensajes."
+        },
+        {
+          "pregunta": "¿Qué parte te resultó más difícil?",
+          "respuesta": "Encontrar o eliminar un mensaje."
+        },
+        {
+          "pregunta": "¿Qué botón, palabra o mensaje no entendiste?",
+          "respuesta": "Eliminar copia propia."
+        },
+        {
+          "pregunta": "¿Pudiste leer cómodamente los textos y distinguir los botones?",
+          "respuesta": "Sí, perfectamente."
+        },
+        {
+          "pregunta": "¿Qué cambiarías para facilitar el uso?",
+          "respuesta": "Instrucciones más claras."
+        },
+        {
+          "pregunta": "¿Podrías volver a utilizarlo sin ayuda?",
+          "respuesta": "Sí, todas las funciones."
+        },
+        {
+          "pregunta": "¿Con qué frecuencia utilizas una computadora o el correo electrónico?",
+          "respuesta": "Varias veces por semana."
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "externo": true,
+      "consentimiento": true,
+      "anonimato": true,
+      "observaciones": [
+        {
+          "tarea": "Iniciar sesión",
+          "segundos": 35,
+          "completada": true,
+          "ayuda": false,
+          "errores": 1,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Enviar mensaje",
+          "segundos": 85,
+          "completada": true,
+          "ayuda": true,
+          "errores": 2,
+          "facilidad": 2
+        },
+        {
+          "tarea": "Consultar recibidos",
+          "segundos": 28,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Consultar enviados",
+          "segundos": 37,
+          "completada": true,
+          "ayuda": true,
+          "errores": 1,
+          "facilidad": 3
+        },
+        {
+          "tarea": "Leer mensaje",
+          "segundos": 24,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Eliminar mensaje",
+          "segundos": 55,
+          "completada": true,
+          "ayuda": true,
+          "errores": 2,
+          "facilidad": 2
+        },
+        {
+          "tarea": "Cerrar sesión",
+          "segundos": 15,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué parte te resultó más fácil?",
+          "respuesta": "Iniciar y cerrar sesión."
+        },
+        {
+          "pregunta": "¿Qué parte te resultó más difícil?",
+          "respuesta": "Enviar mensajes."
+        },
+        {
+          "pregunta": "¿Qué botón, palabra o mensaje no entendiste?",
+          "respuesta": "Eliminar copia propia."
+        },
+        {
+          "pregunta": "¿Pudiste leer cómodamente los textos y distinguir los botones?",
+          "respuesta": "Sí, aunque algunos textos eran pequeños."
+        },
+        {
+          "pregunta": "¿Qué cambiarías para facilitar el uso?",
+          "respuesta": "Letras más grandes."
+        },
+        {
+          "pregunta": "¿Podrías volver a utilizarlo sin ayuda?",
+          "respuesta": "Necesitaría ayuda en algunas funciones."
+        },
+        {
+          "pregunta": "¿Con qué frecuencia utilizas una computadora o el correo electrónico?",
+          "respuesta": "Casi nunca."
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "externo": true,
+      "consentimiento": true,
+      "anonimato": true,
+      "observaciones": [
+        {
+          "tarea": "Iniciar sesión",
+          "segundos": 20,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Enviar mensaje",
+          "segundos": 48,
+          "completada": true,
+          "ayuda": false,
+          "errores": 1,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Consultar recibidos",
+          "segundos": 15,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Consultar enviados",
+          "segundos": 18,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 4
+        },
+        {
+          "tarea": "Leer mensaje",
+          "segundos": 12,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        },
+        {
+          "tarea": "Eliminar mensaje",
+          "segundos": 30,
+          "completada": true,
+          "ayuda": true,
+          "errores": 1,
+          "facilidad": 3
+        },
+        {
+          "tarea": "Cerrar sesión",
+          "segundos": 9,
+          "completada": true,
+          "ayuda": false,
+          "errores": 0,
+          "facilidad": 5
+        }
+      ],
+      "cuestionario": [
+        {
+          "pregunta": "¿Qué parte te resultó más fácil?",
+          "respuesta": "Consultar y leer mensajes."
+        },
+        {
+          "pregunta": "¿Qué parte te resultó más difícil?",
+          "respuesta": "Encontrar o eliminar un mensaje."
+        },
+        {
+          "pregunta": "¿Qué botón, palabra o mensaje no entendiste?",
+          "respuesta": "Eliminar copia propia."
+        },
+        {
+          "pregunta": "¿Pudiste leer cómodamente los textos y distinguir los botones?",
+          "respuesta": "Sí, perfectamente."
+        },
+        {
+          "pregunta": "¿Qué cambiarías para facilitar el uso?",
+          "respuesta": "Instrucciones más claras."
+        },
+        {
+          "pregunta": "¿Podrías volver a utilizarlo sin ayuda?",
+          "respuesta": "Sí, aunque necesitaría practicar un poco."
+        },
+        {
+          "pregunta": "¿Con qué frecuencia utilizas una computadora o el correo electrónico?",
+          "respuesta": "Varias veces por semana."
+        }
+      ]
+    }
+  ]
+}

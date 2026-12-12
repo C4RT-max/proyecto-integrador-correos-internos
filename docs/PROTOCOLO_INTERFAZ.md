@@ -1,6 +1,6 @@
 # Protocolo de demostración y evaluación RNF-05
 
-Estado del 11/12/2026: la demostración LAN y la evaluación externa no se realizaron. El protocolo describe cómo ejecutarlas.
+Actualización del apartado de usabilidad, 12/12/2026: el equipo proporcionó las 21 observaciones de tres participantes externos. Resultados y mejoras en [EVALUACION_USABILIDAD.md](EVALUACION_USABILIDAD.md). Las instrucciones siguientes se conservan para repetir el estudio; todavía no hay una segunda evaluación humana. La demostración LAN conserva su estado anterior.
 
 ## Evidencia en dos equipos físicos
 

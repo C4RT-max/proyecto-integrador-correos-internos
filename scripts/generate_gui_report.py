@@ -43,7 +43,7 @@ new('1. Interfaz gráfica y alcance')
 add('La plataforma de correos internos incorpora una interfaz gráfica web servida por Go. Conserva las operaciones, persistencia y autenticación de la Fase 4, sin duplicar las reglas de negocio del servidor. El acceso se realiza mediante el navegador del equipo cliente.')
 table([['Requisito','Operación','Evidencia (anexo A)'],['RF-SW-03','Iniciar sesión / cerrar sesión','Figuras 1, 8 y 15'],['RF-SW-02.1','Enviar mensaje con adjunto','Figuras 4 y 6'],['RF-SW-02.2','Consultar bandeja de entrada','Figura 9'],['RF-SW-02.3','Consultar enviados','Figura 7'],['RF-SW-02.4','Leer mensaje y descargar adjunto','Figura 10'],['RF-SW-02.5','Eliminar copia propia','Figuras 11 y 12'],['RF-INT-01','Integración con FastAPI','Figuras 3, 14, 15 y 16']],[125,230,152])
 sub('Alcance de la evidencia')
-add('Las pruebas y capturas corresponden a un laboratorio local con FastAPI de demostración. No se realizó la demostración entre dos equipos físicos ni la evaluación con tres usuarios externos. La conversación grupal y las contribuciones de las otras cuentas no están acreditadas en esta entrega. Se incorporan 27 capturas de pruebas obtenidas durante su ejecución. Los resultados automatizados se presentan como tales.')
+add('Las pruebas y capturas corresponden a un laboratorio local con FastAPI de demostración. No se realizó la demostración entre dos equipos físicos. La sección 7 presenta la evaluación con tres participantes externos y las mejoras posteriores. La conversación grupal y las contribuciones de las otras cuentas no están acreditadas en esta entrega. Se incorporan 27 capturas de pruebas obtenidas durante su ejecución. Los resultados automatizados se presentan como tales.')
 sub('Repositorio')
 add('Rama: '+C['rama']+'. Código de esta revisión: '+C['commit_tecnico']+'. El identificador corresponde al commit técnico previo al cierre documental.')
 new('2. Respuesta a la retroalimentación')
@@ -86,13 +86,13 @@ add('Fase 3, p. 10: teclado, etiquetas, errores que expliquen lo ocurrido y la a
 table([['Criterio','Implementación y verificación','Captura del anexo'],['Teclado y foco','GUI-13 recorre operaciones con Tab/Shift+Tab y Enter/Space. Descarga y apertura del selector comprobadas. El archivo de prueba se seleccionó mediante automatización.','17-foco-teclado; 02-teclado'],['Etiquetas','label asociado a usuario, clave, destinatarios, asunto, mensaje y adjuntos. Las pruebas usan sus nombres accesibles.','01-login; 04-enviar'],['Legibilidad y contraste','Texto y controles visibles medidos en Chromium. Todos los siete pares comprobados superan 4,5:1.','04-enviar; contraste.json'],['Ampliación 200 %','Zoom de contenido mediante CSS, tabla con ancho mínimo y desplazamiento por teclado. No equivale a ensayo manual de zoom nativo.','18-zoom-200; 19-formulario-200'],['Consistencia y orden','Navegación compartida, nombres estables y encabezados semánticos.','07-enviados; 09-bandeja'],['Errores sin depender del color','Texto de Error/Resultado con explicación y recuperación; no se muestra buzón vacío cuando falló la consulta.','03-clave-incorrecta; 13-servidor-caido; 14-fastapi-caido']],[107,290,110])
 contrast=json.loads((N/'contraste.json').read_text());table([['Elemento medido','Relación de contraste']]+[[c['selector'],str(c['ratio'])+':1'] for c in contrast],[330,177])
 add('4,5:1 es un objetivo complementario propuesto, no un umbral numérico de RNF-05 de Fase 2. La comprensión por usuarios se evalúa mediante el protocolo de la sección 7.','SmallX')
-new('7. Evaluación de usabilidad')
-add('Se preparó el instrumento para evaluar RNF-05 con tres personas externas al grupo, siete tareas por persona. En esta versión no se realizó el estudio con participantes. La mejora de la tabla ampliada corresponde a la inspección técnica de accesibilidad.')
-add('Se implementó un asistente local separado de producción. Muestra una tarea a la vez; registra participante P1–P3, tarea, ronda, tiempo monotónico, resultado, ayuda, abandono, errores clasificados y facilidad 1–5 introducida por la persona. Un observador valida la clasificación: las peticiones normales no cuentan como errores.')
-table([['Aspecto','Comportamiento verificado'],['Preparación','Correo temporal con cuentas ficticias y mensaje Bienvenida para cada participante. No se usa mail.json de producción.'],['Cronómetro','Inicio explícito; fin por Terminé o Desistir. La valoración posterior no aumenta el tiempo de tarea.'],['Resultados','Rechaza valores fuera de rango, falta de consentimiento y observaciones duplicadas. Conserva fallos y ayuda.'],['Exportación','CSV/JSON con tasas, medianas, errores y desglose por tarea. Las repeticiones no inflan resultados iniciales.'],['Privacidad','Sin captura de teclas, contraseñas, tokens o mensajes. Directorios reales y simulados separados, excluidos de Git.'],['Evidencia de pruebas','SIMULACION_NO_EVIDENCIA.json/csv y asistente-navegador.json prueban instrumentación. No son participantes reales.']],[110,397])
-sub('Criterio original y propuesta')
-add('RNF-05 de Fase 2, p. 4, pide opciones comprensibles para los usuarios de prueba, sin umbral numérico. La propuesta para un estudio futuro es 21/21 tareas sin ayuda, mediana de facilidad ≥ 4/5 y cero bloqueos de teclado, previa confirmación antes de medir. Los tiempos se reportan sin atribuirles un límite histórico.')
-add('Ejecución del instrumento: .venv/bin/python scripts/evaluation_lab.py; asistente en http://127.0.0.1:38081. Para comprobar la instrumentación: añadir --simulation. README describe ejecución, almacenamiento y repetición.','SmallX')
+from usability_report import blocks, write_markdown
+write_markdown()
+for kind,args in blocks():
+ if kind=='page':new(*args)
+ elif kind=='sub':sub(*args)
+ elif kind=='table':table(*args)
+ else:add(*args)
 new('8. Bitácora, contribuciones y créditos')
 sub('Lectura persistente: antecedente conservado')
 add('Se revisó el diff de fe403432a2e9cf7faaf8b44062c71d8ff3427896, del 7/12/2026: incorpora MarkRead y read_by_user. CP-26 comprobó nuevamente persistencia e independencia por destinatario. La corrección se conserva en esta entrega.')
@@ -130,6 +130,14 @@ for group in (range(1,7),range(7,13),range(13,19),range(19,25),range(25,28)):
 for i in range(1,28):
  c=CASES[f'CP-{i:02d}'];S.append(PageBreak());title(f'Figura {i+19}. '+c['code']+' · '+c['title']);image(CP/c['file'],745,440)
 S.append(PageBreak());title('Figura 47. Contraseña enmascarada antes de iniciar sesión');image(V/'navegador/20-password-oculta.png',745,440)
+
+
+S.append(PageBreak());title('Anexo C. Mejoras tras la evaluación')
+add('Capturas reales de la regresión técnica del 12/12/2026. No son una segunda evaluación con participantes. Las figuras 1–47 se conservan sin sustituir sus imágenes originales.')
+table([['Antes','Después','Cambio observable'],['Figura 4','Figura 48','Instrucciones de destinatarios, asunto y adjuntos; textos secundarios a 16 px.'],['Figura 11','Figura 49','Nombre «Eliminar mensaje» y explicación de que solo afecta a la cuenta del usuario.'],['Figura 19','Figura 50','Formulario corregido con ampliación de contenido al 200 %.']],[130,130,485])
+U=D/'evidencias/usabilidad-2026-12-12/regresion/navegador'
+for number,name,caption,vertical in [(48,'04-enviar','Instrucciones del formulario y textos secundarios',False),(49,'11-eliminar','Eliminación con explicación del alcance',False),(50,'19-formulario-200','Formulario corregido ampliado al 200 %',True)]:
+ S.extend([NextPageTemplate('vertical' if vertical else 'horizontal'),PageBreak()]);title(f'Figura {number}. {caption}');image(U/(name+'.png'),507 if vertical else 745,620 if vertical else 440)
 
 
 doc=BaseDocTemplate(str(D/'Interfaz_POO_Grupo9.pdf'),pagesize=A4,title='Interfaz gráfica y correcciones - Grupo 9',author='José Martín Fuel; Kevin Almache; Felipe Montenegro')

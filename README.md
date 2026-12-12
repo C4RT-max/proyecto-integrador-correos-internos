@@ -218,4 +218,10 @@ Las 27 capturas de cierre se encuentran en `docs/evidencias/cierre-2026-12-11/cp
 
 ## Alcance de aceptación
 
-La validación corresponde a una Mac y FastAPI de demostración. No se realizaron la demostración LAN ni el estudio con tres participantes externos; tampoco se acredita una conversación grupal. La publicación actual se realiza con C4RT-max. Las contribuciones posteriores se incorporarán con su autoría real, sin modificar el historial.
+La validación corresponde a una Mac y FastAPI de demostración. No se realizó la demostración LAN; tampoco se acredita una conversación grupal. La evaluación con tres participantes externos registró 21/21 tareas completadas, 17/21 sin ayuda y mediana de facilidad de 4/5. Las mejoras posteriores están verificadas técnicamente, sin segunda evaluación humana. La publicación actual se realiza con C4RT-max. Las contribuciones posteriores se incorporarán con su autoría real, sin modificar el historial.
+
+## Resultados de usabilidad y mejoras
+
+[Evaluación con tres participantes externos](docs/EVALUACION_USABILIDAD.md): registros individuales, cuestionarios, estadísticas y comparación con RNF-05. Los datos humanos proporcionados por el equipo se mantienen separados de las simulaciones del instrumento. Se simplificó el nombre «Eliminar mensaje», se aclaró el alcance de la eliminación, se añadieron ayudas al formulario de envío y se aumentaron textos secundarios de 14 a 16 px. Las 47 capturas anteriores se conservan; las nuevas figuras 48–50 muestran la interfaz corregida.
+
+Recalcular resultados: `python3 scripts/summarize_usability.py`. Regenerar el informe con las dependencias de `scripts/requirements-report.txt`: `python3 scripts/generate_gui_report.py`. Evidencias de la regresión posterior: `docs/evidencias/usabilidad-2026-12-12/regresion/`.

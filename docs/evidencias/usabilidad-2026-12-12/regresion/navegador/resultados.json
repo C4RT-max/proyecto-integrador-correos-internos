@@ -1,0 +1,77 @@
+[
+  {
+    "prueba": "GUI-01",
+    "resultado": "Sí",
+    "detalle": "Inicio de sesión, campo password y etiquetas visibles."
+  },
+  {
+    "prueba": "GUI-02",
+    "resultado": "Sí",
+    "detalle": "Navegación y envío de formulario solo con teclado; error visible."
+  },
+  {
+    "prueba": "GUI-03",
+    "resultado": "Sí",
+    "detalle": "Destinatario inexistente rechazado por servidor; formulario se conserva."
+  },
+  {
+    "prueba": "GUI-04",
+    "resultado": "Sí",
+    "detalle": "RF-SW-02.1 envío con adjunto a través de APIClient."
+  },
+  {
+    "prueba": "GUI-05",
+    "resultado": "Sí",
+    "detalle": "RF-SW-02.3 consulta de enviados."
+  },
+  {
+    "prueba": "GUI-06",
+    "resultado": "Sí",
+    "detalle": "RF-SW-02.2 destinatario recibe mensaje no leído."
+  },
+  {
+    "prueba": "GUI-07",
+    "resultado": "Sí",
+    "detalle": "RF-SW-02.4 lectura y descarga íntegra; leído persiste al reiniciar Go."
+  },
+  {
+    "prueba": "GUI-08",
+    "resultado": "Sí",
+    "detalle": "RF-SW-02.5 borrado de copia propia; remitente conserva mensaje."
+  },
+  {
+    "prueba": "GUI-09",
+    "resultado": "Sí",
+    "detalle": "Servidor caído, aviso y recuperación sin cerrar interfaz."
+  },
+  {
+    "prueba": "GUI-10",
+    "resultado": "Sí",
+    "detalle": "FastAPI caído y sesión revocada tras reinicio; regreso al login."
+  },
+  {
+    "prueba": "GUI-11",
+    "resultado": "Sí",
+    "detalle": "FastAPI caído al iniciar sesión; login recuperado y cierre correcto."
+  },
+  {
+    "prueba": "GUI-12",
+    "resultado": "Sí",
+    "detalle": "Operación protegida sin sesión no muestra datos."
+  },
+  {
+    "prueba": "GUI-13",
+    "resultado": "Sí",
+    "detalle": "Todas las operaciones y descarga con Tab/Shift+Tab, Enter/Space; selector de archivo abierto con Space, archivo de prueba suministrado por automatización. No es evaluación humana."
+  },
+  {
+    "prueba": "GUI-14",
+    "resultado": "Sí",
+    "detalle": "Zoom de contenido 200%: tabla desplazable con foco, navegación y formulario accesibles. Inspección automatizada; zoom nativo del navegador no medido."
+  },
+  {
+    "prueba": "GUI-15",
+    "resultado": "Sí",
+    "detalle": "Contraste de siete pares de colores renderizados ≥4,5:1; etiquetas y nombres accesibles usados por las pruebas."
+  }
+]

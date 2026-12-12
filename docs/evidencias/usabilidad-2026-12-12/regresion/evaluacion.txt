@@ -1,0 +1,11 @@
+test_21_and_retest_separate (__main__.Tests.test_21_and_retest_separate) ... ok
+test_abandon_and_help (__main__.Tests.test_abandon_and_help) ... ok
+test_consent_sequence_duplicate (__main__.Tests.test_consent_sequence_duplicate) ... ok
+test_csv_formula_and_private_fields (__main__.Tests.test_csv_formula_and_private_fields) ... ok
+test_invalid_rating_and_observer (__main__.Tests.test_invalid_rating_and_observer) ... ok
+test_timer_excludes_rating (__main__.Tests.test_timer_excludes_rating) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK

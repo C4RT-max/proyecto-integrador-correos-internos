@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "study": "ee8b41cac30c457ead51ad6891fa3369",
+  "mode": "SIMULACIÓN — NO EVIDENCIA",
+  "agreements": {
+    "P1": {
+      "consent": true,
+      "external": true,
+      "thresholds": true,
+      "at": "2026-12-12T14:42:44.249857+00:00"
+    }
+  },
+  "observations": [
+    {
+      "participant": "P1",
+      "task": "login",
+      "round": 1,
+      "started_at": "2026-12-12T14:42:44.249857+00:00",
+      "seconds": 0.322,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "enviar",
+      "round": 1,
+      "started_at": "2026-12-12T14:42:44.704390+00:00",
+      "seconds": 0.034,
+      "abandoned": true,
+      "rating": 2,
+      "help": false,
+      "observer_validated": true,
+      "success": false,
+      "errors": {
+        "navegacion": 1,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    }
+  ],
+  "summary": {
+    "observaciones": 2,
+    "completadas_sin_ayuda": 1,
+    "tasa_sin_ayuda": 50.0,
+    "mediana_segundos": 0.178,
+    "mediana_facilidad": 3.0,
+    "errores": 1,
+    "bloqueos_teclado": 0,
+    "por_tarea": {
+      "login": {
+        "observaciones": 1,
+        "completadas_sin_ayuda": 1,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 0.322,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "enviar": {
+        "observaciones": 1,
+        "completadas_sin_ayuda": 0,
+        "tasa_sin_ayuda": 0.0,
+        "mediana_segundos": 0.034,
+        "mediana_facilidad": 2,
+        "errores": 1,
+        "bloqueos_teclado": 0
+      },
+      "bandeja": {
+        "observaciones": 0,
+        "completadas_sin_ayuda": 0,
+        "tasa_sin_ayuda": null,
+        "mediana_segundos": null,
+        "mediana_facilidad": null,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "enviados": {
+        "observaciones": 0,
+        "completadas_sin_ayuda": 0,
+        "tasa_sin_ayuda": null,
+        "mediana_segundos": null,
+        "mediana_facilidad": null,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "leer": {
+        "observaciones": 0,
+        "completadas_sin_ayuda": 0,
+        "tasa_sin_ayuda": null,
+        "mediana_segundos": null,
+        "mediana_facilidad": null,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "eliminar": {
+        "observaciones": 0,
+        "completadas_sin_ayuda": 0,
+        "tasa_sin_ayuda": null,
+        "mediana_segundos": null,
+        "mediana_facilidad": null,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "cerrar": {
+        "observaciones": 0,
+        "completadas_sin_ayuda": 0,
+        "tasa_sin_ayuda": null,
+        "mediana_segundos": null,
+        "mediana_facilidad": null,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      }
+    },
+    "21_observaciones_completas": false,
+    "cumple_propuesta": false,
+    "repeticiones": [],
+    "conclusion": "Evaluación incompleta."
+  }
+}

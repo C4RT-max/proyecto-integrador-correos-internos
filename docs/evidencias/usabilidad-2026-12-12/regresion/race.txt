@@ -1,0 +1,14 @@
+?   	correos/cmd/mail-client	[no test files]
+?   	correos/cmd/mail-gui	[no test files]
+?   	correos/cmd/mail-server	[no test files]
+?   	correos/internal/authclient	[no test files]
+ok  	correos/internal/client	1.285s
+ok  	correos/internal/config	1.510s
+?   	correos/internal/domain	[no test files]
+ok  	correos/internal/gui	2.324s
+ok  	correos/internal/handler	1.854s
+ok  	correos/internal/mail	2.174s
+ok  	correos/internal/repository	2.608s
+?   	correos/internal/session	[no test files]
+?   	correos/internal/transport	[no test files]
+ok  	correos/internal/ui	1.648s
