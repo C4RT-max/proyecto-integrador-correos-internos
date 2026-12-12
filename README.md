@@ -165,7 +165,7 @@ La revisión conserva el historial de `fase4-poo` a partir de `2b4b6e5` e incorp
 - El instalador rechaza Python anterior a 3.10. Puede seleccionarse el ejecutable con `PYTHON_BIN=/ruta/python3 bash scripts/setup.sh`.
 - Las pruebas nuevas escriben en su propia carpeta; `EVIDENCE_DIR` permite elegir otra ubicación sin alterar evidencia histórica.
 
-[Diagrama de GUI editable](docs/arquitectura-gui.drawio) · [Bitácora técnica](docs/BITACORA_INTERFAZ.md).
+[Diagrama de GUI editable](docs/arquitectura-gui.drawio) · [Bitácora técnica y grupal](docs/BITACORA_INTERFAZ.md).
 
 ## Evaluación automatizada, separada del correo normal
 
@@ -218,7 +218,7 @@ Las 27 capturas de cierre se encuentran en `docs/evidencias/cierre-2026-12-11/cp
 
 ## Alcance de aceptación
 
-La validación corresponde a una Mac y FastAPI de demostración. No se realizó la demostración LAN; tampoco se acredita una conversación grupal. La evaluación con tres participantes externos registró 21/21 tareas completadas, 17/21 sin ayuda y mediana de facilidad de 4/5. Las mejoras posteriores están verificadas técnicamente, sin segunda evaluación humana. La publicación actual se realiza con C4RT-max. Las contribuciones posteriores se incorporarán con su autoría real, sin modificar el historial.
+La validación corresponde a una Mac y FastAPI de demostración. No se realizó la demostración LAN. El intercambio escrito de José Martín Fuel, Kevin Almache y Felipe Montenegro está incorporado a la bitácora grupal, con sus observaciones, respuestas y compromisos. La evaluación con tres participantes externos registró 21/21 tareas completadas, 17/21 sin ayuda y mediana de facilidad de 4/5. Las mejoras posteriores están verificadas técnicamente, sin segunda evaluación humana. La publicación actual se realiza con C4RT-max. Las contribuciones posteriores se incorporarán con su autoría real, sin modificar el historial.
 
 ## Resultados de usabilidad y mejoras
 

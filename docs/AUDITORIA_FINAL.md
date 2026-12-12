@@ -35,7 +35,7 @@ La matriz del PDF responde a todas las observaciones comunicadas: almacenamiento
 
 ## Contribuciones y bitácora
 
-Los autores registrados son C4RT-max y elskibidikevinxd. No se encontró un autor identificable como Felipe Montenegro. No se infiere contribución por aparecer en una portada ni se fabrican coautores. Ver BITACORA_FASE4.md: problema real de lectura persistente, decisión, archivos, CP-26 y commit fe403432a2e9cf7faaf8b44062c71d8ff3427896. La conversación grupal no está acreditada.
+Los autores registrados son C4RT-max y elskibidikevinxd. No se encontró un autor identificable como Felipe Montenegro. No se infiere contribución por aparecer en una portada ni se fabrican coautores. Ver BITACORA_FASE4.md: problema real de lectura persistente, decisión, archivos, CP-26 y commit fe403432a2e9cf7faaf8b44062c71d8ff3427896. Actualización documental del 12/12/2026: el intercambio escrito del cierre se incorporó a [BITACORA_INTERFAZ.md](BITACORA_INTERFAZ.md), con nombres completos, intervenciones y compromisos.
 
 ## Seis criterios de la rúbrica
 
@@ -46,7 +46,7 @@ Los autores registrados son C4RT-max y elskibidikevinxd. No se encontró un auto
 | FastAPI | 0,6 | Cinco escenarios comprobados con servicio demo. No se encontró servicio original alternativo. |
 | Pruebas | 0,6 | Ensayos automatizados y registros reproducibles; falta evaluación humana y capturas exigidas. |
 | Observaciones y decisiones | 0,8 | Observaciones respondidas y trazabilidad documentada; no se atribuyen conversaciones inexistentes. |
-| Bitácora | 0,4 | Problema, decisión, código, resultado y commit reales; falta conversación acreditada si se exige. |
+| Bitácora | 0,4 | Problema, decisión, código, resultado y commit reales; intercambio de cierre incorporado en BITACORA_INTERFAZ.md (actualización del 12/12/2026). |
 
 No se asigna una calificación: corresponde a la profesora. No se declara cumplimiento total mientras falten las evidencias obligatorias entre dos equipos.
 
@@ -54,7 +54,7 @@ No se asigna una calificación: corresponde a la profesora. No se declara cumpli
 
 - Ejecutar la guía LAN del README en dos computadoras físicas y capturar ambas IP y operaciones reales.
 - Evaluar usabilidad y accesibilidad con personas y registrar método, participantes consentidos y resultados reales.
-- Aportar las contribuciones y conversación del grupo que puedan acreditarse; revisar y defender la entrega.
+- Aportar las contribuciones individuales que puedan acreditarse; revisar y defender la entrega. El intercambio grupal de cierre ya está documentado.
 - Aportar capturas auténticas de terminal: la herramienta disponible bloqueó el acceso a Terminal. No se generaron imágenes que simulen capturas.
 
 Créditos: ChatGPT y Codex apoyaron revisión técnica, correcciones, documentación y pruebas, conforme a la solicitud y al apartado exigido. Se mantienen licencias y créditos históricos.
