@@ -1,0 +1,164 @@
+{
+  "CP-01": {
+    "requirement": "RF-SW-03",
+    "method": "AuthClient.Login / FastAPI login",
+    "title": "Inicio de sesión válido",
+    "source": "authclient/auth.go"
+  },
+  "CP-02": {
+    "requirement": "RF-SW-03",
+    "method": "AuthClient.Login / FastAPI login",
+    "title": "Credenciales incorrectas",
+    "source": "authclient/auth.go"
+  },
+  "CP-03": {
+    "requirement": "RF-SW-03 / RNF-03",
+    "method": "handler.ServeHTTP / AuthClient.Validate",
+    "title": "Solicitud sin sesión",
+    "source": "handler/handler.go"
+  },
+  "CP-04": {
+    "requirement": "RF-SW-03 / RNF-03",
+    "method": "AuthClient.Logout y Validate",
+    "title": "Token revocado",
+    "source": "authclient/auth.go"
+  },
+  "CP-05": {
+    "requirement": "RF-SW-01 / RF-SW-02.1–02.4",
+    "method": "MailService.Send, List y Read",
+    "title": "Envío y consulta con adjunto",
+    "source": "mail/service.go"
+  },
+  "CP-06": {
+    "requirement": "RF-SW-02 / RNF-03",
+    "method": "ParticipantAuthorizer.CanRead / MailService.Read",
+    "title": "Lectura ajena denegada",
+    "source": "mail/service.go"
+  },
+  "CP-07": {
+    "requirement": "RF-SW-02.5",
+    "method": "MailService.Delete / Store.HideCopy",
+    "title": "Eliminación de la copia propia",
+    "source": "mail/service.go; repository/store.go"
+  },
+  "CP-08": {
+    "requirement": "RNF-03 / RF-SW-02.4",
+    "method": "MailService.Download",
+    "title": "Descarga autorizada e íntegra",
+    "source": "mail/service.go"
+  },
+  "CP-09": {
+    "requirement": "RNF-03 / RF-INT-01",
+    "method": "AuthClient.Login / APIClient.Login",
+    "title": "Protección de credenciales en datos y registros",
+    "source": "authclient/auth.go; client/client.go"
+  },
+  "CP-10": {
+    "requirement": "RNF-03",
+    "method": "config.HTTPClient / transport.NewServer",
+    "title": "TLS, CA verificada y flujo cifrado",
+    "source": "config/config.go; transport/server.go"
+  },
+  "CP-11": {
+    "requirement": "RNF-03 / RNF-06",
+    "method": "Handler.ServeHTTP / FastAPI create_user y disable_user",
+    "title": "Autorización y gestión de cuentas demo",
+    "source": "handler/handler.go; auth-demo/main.py"
+  },
+  "CP-12": {
+    "requirement": "Respaldo adicional / RNF-03",
+    "method": "Store.Backup y Restore",
+    "title": "Respaldo y restauración autorizados",
+    "source": "repository/store.go"
+  },
+  "CP-13": {
+    "requirement": "RF-SW-03 / RNF-03",
+    "method": "FastAPI login",
+    "title": "Bloqueo tras cinco fallos",
+    "source": "auth-demo/main.py"
+  },
+  "CP-14": {
+    "requirement": "RF-SW-03",
+    "method": "AuthClient.Login / FastAPI login",
+    "title": "Aislamiento del bloqueo por cuenta",
+    "source": "authclient/auth.go"
+  },
+  "CP-15": {
+    "requirement": "RF-SW-02.1",
+    "method": "MailService.Send",
+    "title": "Adjunto en el límite permitido",
+    "source": "mail/service.go"
+  },
+  "CP-16": {
+    "requirement": "RF-SW-02.1 / RNF-03",
+    "method": "MailService.Send / Store.Save",
+    "title": "Adjunto superior al límite rechazado",
+    "source": "mail/service.go; repository/store.go"
+  },
+  "CP-17": {
+    "requirement": "RF-SW-02.1 / RNF-03",
+    "method": "MailService.Send",
+    "title": "Límite de envíos por usuario",
+    "source": "mail/service.go"
+  },
+  "CP-18": {
+    "requirement": "RF-SW-03 / RNF-03",
+    "method": "Handler.ServeHTTP",
+    "title": "Veinte solicitudes no autorizadas",
+    "source": "handler/handler.go"
+  },
+  "CP-19": {
+    "requirement": "RF-INT-01 / RNF-03",
+    "method": "AuthClient.Validate / Handler.ServeHTTP",
+    "title": "Fallo seguro con FastAPI detenido",
+    "source": "authclient/auth.go; handler/handler.go"
+  },
+  "CP-20": {
+    "requirement": "RNF-03",
+    "method": "FastAPI validate (reloj controlado)",
+    "title": "Vencimiento con reloj controlado",
+    "source": "auth-demo/main.py"
+  },
+  "CP-21": {
+    "requirement": "Respaldo adicional",
+    "method": "Store.BackupIfDue / Restore",
+    "title": "Antigüedad y tiempo de recuperación",
+    "source": "repository/store.go"
+  },
+  "CP-22": {
+    "requirement": "RNF-05, cobertura automatizada",
+    "method": "ui.App.Run / App.operation",
+    "title": "Recorrido automatizado del cliente de consola",
+    "source": "ui/ui.go"
+  },
+  "CP-23": {
+    "requirement": "RNF-03",
+    "method": "MailService.Send / FastAPI login",
+    "title": "Resistencia a abuso y aislamiento",
+    "source": "mail/service.go; auth-demo/main.py"
+  },
+  "CP-24": {
+    "requirement": "RF-SW-02.1 / RNF-03",
+    "method": "MailService.Send / Store.Save",
+    "title": "Entrada inválida sin guardado parcial",
+    "source": "mail/service.go; repository/store.go"
+  },
+  "CP-25": {
+    "requirement": "RNF-01",
+    "method": "Handler.ServeHTTP / MailService.List",
+    "title": "Rendimiento de treinta consultas",
+    "source": "handler/handler.go; mail/service.go"
+  },
+  "CP-26": {
+    "requirement": "RF-SW-02.4",
+    "method": "Store.MarkRead / MailService.Read",
+    "title": "Lectura persistente por destinatario",
+    "source": "repository/store.go; mail/service.go"
+  },
+  "CP-27": {
+    "requirement": "RNF-01",
+    "method": "MailService.Send, List, Read y Delete",
+    "title": "Tiempo de las cinco operaciones principales",
+    "source": "mail/service.go"
+  }
+}

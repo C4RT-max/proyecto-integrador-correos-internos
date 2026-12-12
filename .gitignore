@@ -12,3 +12,7 @@ tmp/
 runtime/
 *.pyc
 *.bak
+
+# Caché local de compilación y sesiones de evaluación privadas
+go-cache/
+evaluation-data/

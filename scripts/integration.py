@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Ejecuta pruebas reales en un solo equipo, con procesos separados y TLS verificado."""
-import base64, json, os, pathlib, ssl, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import base64, json, os, pathlib, ssl, subprocess, sys, tempfile, time, urllib.request, urllib.error, signal
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 from tls_relay import TLSRelay
+def stop_requested(*_):
+    raise KeyboardInterrupt
+signal.signal(signal.SIGTERM,stop_requested)
 results={}
-EVIDENCE = ROOT / 'docs/evidencias/validacion-macos-final'
+EVIDENCE=pathlib.Path(os.environ.get('EVIDENCE_DIR', str(ROOT/'docs/evidencias/revision-interfaz-2026-12-11/integracion')))
 EVIDENCE.mkdir(parents=True, exist_ok=True)
 def record(code,ok,detail):
     results[code]={'pass':bool(ok),'detail':detail};print(f'{code} | {"Sí" if ok else "No"} | {detail}',flush=True)
+    # El panel de captura recibe el resultado de esta ejecución y confirma la imagen.
+    endpoint=os.environ.get('CP_CAPTURE_URL')
+    if endpoint:
+        if endpoint!='http://127.0.0.1:38082/case':raise ValueError('El panel de captura debe ser local')
+        req=urllib.request.Request(endpoint,data=json.dumps({'code':code,'pass':bool(ok),'detail':detail}).encode(),headers={'Content-Type':'application/json','X-Run-Key':os.environ['CP_CAPTURE_KEY']})
+        with urllib.request.urlopen(req,timeout=45) as response:
+            if response.status!=200:raise RuntimeError('El panel no confirmó la captura')
+
 with tempfile.TemporaryDirectory() as td:
     d=pathlib.Path(td); cert=d/'cert.pem'; key=d/'key.pem'
     subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-sha256','-nodes','-days','1','-subj','/CN=lab','-addext','subjectAltName=IP:127.0.0.1','-keyout',str(key),'-out',str(cert)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
