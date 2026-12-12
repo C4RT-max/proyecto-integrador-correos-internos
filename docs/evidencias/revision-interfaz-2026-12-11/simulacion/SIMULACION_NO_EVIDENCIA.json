@@ -1,0 +1,566 @@
+{
+  "schema": 1,
+  "study": "8a0908e472f34fcca4f4d98ff67d40e2",
+  "mode": "SIMULACIÓN — NO EVIDENCIA",
+  "agreements": {
+    "P1": {
+      "consent": true,
+      "external": true,
+      "thresholds": true,
+      "at": "2026-12-11T22:56:52.334043+00:00"
+    },
+    "P2": {
+      "consent": true,
+      "external": true,
+      "thresholds": true,
+      "at": "2026-12-11T22:56:52.337496+00:00"
+    },
+    "P3": {
+      "consent": true,
+      "external": true,
+      "thresholds": true,
+      "at": "2026-12-11T22:56:52.341695+00:00"
+    }
+  },
+  "observations": [
+    {
+      "participant": "P1",
+      "task": "login",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.334043+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "enviar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.334635+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "bandeja",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.335141+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "enviados",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.335575+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "leer",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.336018+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "eliminar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.336483+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "cerrar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.337009+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "login",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.337496+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "enviar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.338001+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "bandeja",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.338543+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "enviados",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.339107+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "leer",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.339754+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "eliminar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.340411+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P2",
+      "task": "cerrar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.341058+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "login",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.341695+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "enviar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.342366+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "bandeja",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.343026+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "enviados",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.343693+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "leer",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.344369+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "eliminar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.345043+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P3",
+      "task": "cerrar",
+      "round": 1,
+      "started_at": "2026-12-11T22:56:52.345741+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    },
+    {
+      "participant": "P1",
+      "task": "login",
+      "round": 2,
+      "started_at": "2026-12-11T22:56:52.346725+00:00",
+      "seconds": 7.5,
+      "abandoned": false,
+      "rating": 4,
+      "help": false,
+      "observer_validated": true,
+      "success": true,
+      "errors": {
+        "navegacion": 0,
+        "datos": 0,
+        "interpretacion": 0,
+        "teclado": 0,
+        "tecnico": 0
+      },
+      "comment": ""
+    }
+  ],
+  "summary": {
+    "observaciones": 21,
+    "completadas_sin_ayuda": 21,
+    "tasa_sin_ayuda": 100.0,
+    "mediana_segundos": 7.5,
+    "mediana_facilidad": 4,
+    "errores": 0,
+    "bloqueos_teclado": 0,
+    "por_tarea": {
+      "login": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "enviar": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "bandeja": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "enviados": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "leer": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "eliminar": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      },
+      "cerrar": {
+        "observaciones": 3,
+        "completadas_sin_ayuda": 3,
+        "tasa_sin_ayuda": 100.0,
+        "mediana_segundos": 7.5,
+        "mediana_facilidad": 4,
+        "errores": 0,
+        "bloqueos_teclado": 0
+      }
+    },
+    "21_observaciones_completas": true,
+    "cumple_propuesta": true,
+    "repeticiones": [
+      {
+        "participant": "P1",
+        "task": "login",
+        "round": 2,
+        "started_at": "2026-12-11T22:56:52.346725+00:00",
+        "seconds": 7.5,
+        "abandoned": false,
+        "rating": 4,
+        "help": false,
+        "observer_validated": true,
+        "success": true,
+        "errors": {
+          "navegacion": 0,
+          "datos": 0,
+          "interpretacion": 0,
+          "teclado": 0,
+          "tecnico": 0
+        },
+        "comment": ""
+      }
+    ],
+    "conclusion": "Se cumplen los indicadores propuestos en la primera ronda."
+  }
+}

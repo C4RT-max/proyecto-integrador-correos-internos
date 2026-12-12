@@ -1,0 +1,3 @@
+# Correcciones documentales — Fases 1 y 2
+
+Los archivos históricos se conservan sin modificaciones. Los PDF de esta carpeta convierten los entregables de contexto, actores, contrato, integridad, guion, tablero y cronograma que estaban en Markdown; no sustituyen evidencias que el grupo no haya realizado. Los documentos Markdown de desarrollo (README, bitácoras y manuales técnicos) permanecen como fuente editable. El anexo Correcciones_Fases1_2.pdf añade la columna actor a los requisitos y criterios verificables; no cambia los códigos de Fase 2 ni afirma que los nuevos umbrales fueran originalmente definidos. El comentario de Fase 4 identifica las observaciones anteriores; no se dispone de su texto independiente de Canvas.

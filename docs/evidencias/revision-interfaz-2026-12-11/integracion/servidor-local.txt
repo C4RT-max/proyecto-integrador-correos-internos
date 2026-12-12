@@ -1,0 +1,2 @@
+2026/12/11 17:56:18 Servidor HTTPS 127.0.0.1:18443; datos privados /var/folders/9n/x152nh6j6gjf5rhny3n3tlz00000gn/T/tmpp5mljtbm/mail.json
+2026/12/11 17:56:19 Servidor HTTPS 127.0.0.1:18443; datos privados /var/folders/9n/x152nh6j6gjf5rhny3n3tlz00000gn/T/tmpp5mljtbm/mail.json

@@ -1,0 +1,9 @@
+test_CP13_block_900_seconds_and_isolation (__main__.ClockTests.test_CP13_block_900_seconds_and_isolation) ... ok
+test_CP20_absolute_28800_despite_activity (__main__.ClockTests.test_CP20_absolute_28800_despite_activity) ... ok
+test_CP20_idle_boundary_1800 (__main__.ClockTests.test_CP20_idle_boundary_1800) ... ok
+test_CP23_failure_window_expires_and_success_resets (__main__.ClockTests.test_CP23_failure_window_expires_and_success_resets) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.632s
+
+OK

@@ -1,0 +1,1 @@
+Asistente: arranque aislado, datos semilla, consentimiento, cronómetro, éxito, abandono, errores, CSV/JSON y seguridad comprobados. SIMULACIÓN — NO EVIDENCIA.

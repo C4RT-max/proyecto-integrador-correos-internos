@@ -1,0 +1,13 @@
+GUI-H01 | Sí | Formulario de inicio, contraseña oculta y etiquetas HTML.
+GUI-H02 | Sí | Credenciales incorrectas; aviso HTML visible en respuesta.
+GUI-H03 | Sí | Destinatario inexistente rechazado y campos etiquetados.
+GUI-H04 | Sí | Envío con adjunto por formulario real.
+GUI-H05 | Sí | Enviados muestra el mensaje.
+GUI-H06 | Sí | Bandeja del destinatario muestra no leído.
+GUI-H07 | Sí | Lectura, descarga íntegra y persistencia tras reinicio del servidor.
+GUI-H08 | Sí | Eliminación independiente de copia y cierre de sesión.
+GUI-H09 | Sí | Caída y recuperación del servidor.
+GUI-H10 | Sí | Caída de FastAPI y revocación tras reinicio.
+GUI-H11 | Sí | Caída de FastAPI durante login y recuperación.
+GUI-H12 | Sí | Sin sesión no hay datos; rechazo CSRF y Host externo.
+12 comprobaciones HTTP de GUI aprobadas. Laboratorio local; no acredita dos equipos ni usuarios humanos.

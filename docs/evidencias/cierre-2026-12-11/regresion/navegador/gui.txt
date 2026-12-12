@@ -1,0 +1,1 @@
+2026/12/11 23:46:02 Interfaz: http://127.0.0.1:28080 (solo en este equipo); servidor: https://127.0.0.1:28443

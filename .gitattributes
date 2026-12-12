@@ -1,0 +1,6 @@
+*.pdf binary
+*.png binary
+*.jpg binary
+*.bin binary
+*.pkt binary
+*.csv -text whitespace=cr-at-eol

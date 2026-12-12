@@ -1,0 +1,28 @@
+CP-01 | Sí | HTTP 200; token presente sin imprimirlo
+CP-02 | Sí | HTTP 401; sin token
+CP-03 | Sí | HTTP 401; sin mensajes
+CP-04 | Sí | HTTP 401 con token revocado; vencimiento temporal se evalúa en CP-20
+CP-05 | Sí | Envío 201; lectura 200/200; bandeja y enviados contienen ID
+CP-26 | Sí | Dos destinatarios inicialmente no leídos; solo B lee; tras reiniciar Go B leído y C no leído
+CP-27 | Sí | 5 muestras por operación, umbral 2000 ms; enviar: max 7.72 ms, media 7.16 ms; bandeja: max 2.09 ms, media 1.92 ms; enviados: max 1.93 ms, media 1.86 ms; leer: max 7.29 ms, media 6.76 ms; eliminar: max 6.97 ms, media 6.48 ms
+CP-06 | Sí | HTTP 403; sin cuerpo
+CP-08 | Sí | Ajeno 403; destinatario 200, contenido íntegro
+CP-07 | Sí | Borrado 200; remitente 200; destinatario 404
+CP-09 | Sí | 0 ocurrencias de clave ficticia en datos/logs del ensayo; respuestas sin clave
+CP-11 | Sí | Común/admin ajeno 403/403; alta prohibida 403; alta 201; duplicado 409; login/bandeja/baja 200/200/200; revocación/relogin 401/401 (FastAPI demo)
+CP-12 | Sí | Común 403; respaldo 200; restauración 200; dato posterior 404; previo 200; edad 0.0061 s; restauración 0.0063 s
+CP-13 | Sí | 5 fallos [401, 401, 401, 401, 401]; clave correcta posterior 429; duración 900 s configurada, sin esperar 15 min
+CP-14 | Sí | Otra cuenta HTTP 200
+CP-15 | Sí | 10.000.000 bytes; HTTP 201
+CP-16 | Sí | 10.000.001 bytes; HTTP 400; archivo sin cambios
+CP-17 | Sí | 20/21 aceptados; último 429; otra cuenta disponible
+CP-18 | Sí | 20/20 denegadas
+CP-25 | Sí | 30 consultas locales; máximo 1.59 ms; promedio 1.46 ms; umbral 2000 ms
+CP-20 | Sí | 2/2 vencimientos con marcas temporales simuladas; 1800 s inactividad y 28800 s duración
+CP-21 | Sí | Antigüedad 0.0061 s ≤ 86400 s; restauración 0.0063 s ≤ 7200 s; renovación simulada en TestBackupSchedule
+CP-10 | Sí | CA no confiable rechazada; cliente Go a FastAPI y Go por TLS; 12746 bytes reales de flujo TCP cifrado inspeccionados sin clave, token HTTP ni cuerpo en claro. trafico-tls.bin no es pcap; ensayo local
+CP-22 | Sí | Cliente Go: salida 0; menú textual, entrada inválida y flujo automatizado; accesibilidad humana no evaluada
+CP-23 | Sí | 5 fallos/900 s configurados; 20 envíos/60 s y aislamiento observados
+CP-24 | Sí | Destinatario inexistente 400, asunto vacío 400; datos sin cambios
+CP-19 | Sí | FastAPI detenido; HTTP 503; sin datos
+27/27 comprobaciones aprobadas

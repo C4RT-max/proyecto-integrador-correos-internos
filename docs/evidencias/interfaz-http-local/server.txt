@@ -1,0 +1,3 @@
+2026/12/11 22:12:25 Servidor HTTPS 127.0.0.1:28443; datos privados /tmp/tmpln95ovut/mail.json
+2026/12/11 22:12:26 Servidor HTTPS 127.0.0.1:28443; datos privados /tmp/tmpln95ovut/mail.json
+2026/12/11 22:12:26 Servidor HTTPS 127.0.0.1:28443; datos privados /tmp/tmpln95ovut/mail.json

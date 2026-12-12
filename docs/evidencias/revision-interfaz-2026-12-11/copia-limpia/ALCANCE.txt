@@ -1,0 +1,5 @@
+Instalación y regresión de la revisión candidata desde un árbol limpio de fuentes, sin .env, runtime, caché o entorno virtual del primer ensayo.
+Fecha de revisión: 11/12/2026, America/Guayaquil.
+Se siguió scripts/setup.sh con Python 3.12 seleccionado mediante PYTHON_BIN. Se instalaron los requisitos de pruebas y se ejecutó scripts/verify.sh con Chromium disponible mediante CHROMIUM_PATH.
+Todos los comandos del verificador terminaron con código 0: build, vet, 19 pruebas Go, race, 4 auth, 27 integración, 12 HTTP, 15 navegador, 6 evaluación y flujo del asistente.
+No es un clon de una publicación remota nueva ni una prueba en otra computadora. La publicación y esa verificación posterior siguen pendientes.

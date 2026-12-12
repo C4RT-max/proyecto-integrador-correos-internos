@@ -1,0 +1,58 @@
+[
+  {
+    "selector": "main",
+    "ratio": 14.49,
+    "colors": [
+      "rgb(23, 43, 61)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  {
+    "selector": ".form button",
+    "ratio": 8.41,
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(21, 82, 117)"
+    ]
+  },
+  {
+    "selector": "button.secondary",
+    "ratio": 11.17,
+    "colors": [
+      "rgb(20, 51, 75)",
+      "rgb(231, 238, 244)"
+    ]
+  },
+  {
+    "selector": "nav a[aria-current]",
+    "ratio": 13.09,
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(20, 51, 75)"
+    ]
+  },
+  {
+    "selector": "input:not([type=hidden])",
+    "ratio": 14.49,
+    "colors": [
+      "rgb(23, 43, 61)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  {
+    "selector": "textarea",
+    "ratio": 14.49,
+    "colors": [
+      "rgb(23, 43, 61)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  {
+    "selector": "footer",
+    "ratio": 7.08,
+    "colors": [
+      "rgb(67, 85, 104)",
+      "rgb(244,246,248)"
+    ]
+  }
+]

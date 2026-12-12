@@ -1,0 +1,62 @@
+[
+  {
+    "prueba": "GUI-H01",
+    "resultado": "Sí",
+    "detalle": "Formulario de inicio, contraseña oculta y etiquetas HTML."
+  },
+  {
+    "prueba": "GUI-H02",
+    "resultado": "Sí",
+    "detalle": "Credenciales incorrectas; aviso HTML visible en respuesta."
+  },
+  {
+    "prueba": "GUI-H03",
+    "resultado": "Sí",
+    "detalle": "Destinatario inexistente rechazado y campos etiquetados."
+  },
+  {
+    "prueba": "GUI-H04",
+    "resultado": "Sí",
+    "detalle": "Envío con adjunto por formulario real."
+  },
+  {
+    "prueba": "GUI-H05",
+    "resultado": "Sí",
+    "detalle": "Enviados muestra el mensaje."
+  },
+  {
+    "prueba": "GUI-H06",
+    "resultado": "Sí",
+    "detalle": "Bandeja del destinatario muestra no leído."
+  },
+  {
+    "prueba": "GUI-H07",
+    "resultado": "Sí",
+    "detalle": "Lectura, descarga íntegra y persistencia tras reinicio del servidor."
+  },
+  {
+    "prueba": "GUI-H08",
+    "resultado": "Sí",
+    "detalle": "Eliminación independiente de copia y cierre de sesión."
+  },
+  {
+    "prueba": "GUI-H09",
+    "resultado": "Sí",
+    "detalle": "Caída y recuperación del servidor."
+  },
+  {
+    "prueba": "GUI-H10",
+    "resultado": "Sí",
+    "detalle": "Caída de FastAPI y revocación tras reinicio."
+  },
+  {
+    "prueba": "GUI-H11",
+    "resultado": "Sí",
+    "detalle": "Caída de FastAPI durante login y recuperación."
+  },
+  {
+    "prueba": "GUI-H12",
+    "resultado": "Sí",
+    "detalle": "Sin sesión no hay datos; rechazo CSRF y Host externo."
+  }
+]

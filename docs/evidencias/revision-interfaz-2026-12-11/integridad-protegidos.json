@@ -1,0 +1,132 @@
+[
+  {
+    "archivo": "LICENSE",
+    "sha256": "79aca30dd1841c5a0d16c7a8efdb89d75b3a91d773952891b83f20811d1ae319",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "INTEGRIDAD_ORIGINALES.sha256",
+    "sha256": "22b6efaaba52a6203842d0d9524f2fac6b5fcde6aff8d88f56cfc089b77a78cb",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/Fase2_POO_Grupo9.pdf",
+    "sha256": "76d2d5a89b65e028b38c35a2882746cd517ed9a047dec378173f9589d8dd7540",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/Fase3_POO_Grupo9.pdf",
+    "sha256": "bb86e8c8ddaa8b159af9d5b3336335a8eedabde21c150ecc25d7c76de02f2851",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/Fase4_POO_Grupo9.pdf",
+    "sha256": "7e0224dcfe97ed7d62ee5448b8b5f364c5ef8b1c09b710f15faa12ce66e0a440",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/Redes_informe_fase_2.pdf",
+    "sha256": "f01ed6acb4ca56f619968e47d93beef616977170e08052203c6df84f5361c3f0",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/INTEGRIDAD_FASE4_HISTORICA.sha256",
+    "sha256": "acb5489b39178f9039add9cc8db28325e021bd85b53c64a285e5dab5047262a5",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Servidor-DMZ_config.txt",
+    "sha256": "67bb9f1b4ebba42cfb209e5960c212034a4bfd40d7ec5ea8be6dc5d0405241dc",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Switch-A2_config.txt",
+    "sha256": "6c859e7f9276f2031068b70275d64612ce7e2ea5455b4bb1a3afa28af13a4bbf",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Router-A_config.txt",
+    "sha256": "de2e5db38280cadcfc74938664f07efd2fea0f670f7d5dc438ab42136d6fdac4",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Switch-B2_config.txt",
+    "sha256": "3cf7e65bf0e08eb32d011a74fd1e078e0a20a7009413002c884e88daaf471974",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Switch-B1_config.txt",
+    "sha256": "1876b8809cc9a4adcaea774549b2fce508b1228c0a898870ad93727e4c672505",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Router-B_config.txt",
+    "sha256": "de19026c3f8e070e678d3d3679dc9237fb44420b25a4966249af3fb0df6a2a0f",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "configs/Switch-A1_config.txt",
+    "sha256": "056e53235b4bbcb3b2072385d1c5a9894ec750ece543d6b85b82a615f4922767",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "pkt-topology/Diagrama_pkt.png",
+    "sha256": "8ae54e664f82fd673d7b82c2c51c2ebe4553f642f1489f9ae0a3e0c373bd4a3c",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "pkt-topology/archivo_pocket_tracer_terminado_proyecto.pkt",
+    "sha256": "0ca99736c9fb854604788612794e17eabab99c168950702deee446b8043d073b",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/ENTREGA.pdf",
+    "sha256": "52e3c22bbe4682413e9c49ac30f03f9039bb1d3a01f1e8f86d9c7b45f7fa9cf6",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/INTEGRIDAD_Y_LICENCIA.pdf",
+    "sha256": "d2d61d58cd89143848a7f645925c5b41ad063e410ad74dd20148407fa6f9d6f2",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/Correcciones_Fases1_2.pdf",
+    "sha256": "f216fef456185b9a33504278009f85fcba0cd44142cb4b7dc423d1e399440c41",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/TABLERO_SEGUIMIENTO.pdf",
+    "sha256": "dde72d2e201d96c720cffb752a2731bb1e6e79c549034bf32271505224e6d7b2",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/GUION_VIDEO.pdf",
+    "sha256": "dbd75c60738a45ef4559f4078cffdf156bbaecc07ee7a92c9e2d6426537f0a2b",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/README.md",
+    "sha256": "18e04e42c921e9d10206765386afa859e6bc597f4cc6bf15ba97f3e68abf46c8",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/CONTRATO_COMUNICACION.pdf",
+    "sha256": "f449da1789e71db09c35e3b4bf985bc6c41d181edfadc71c5bef6a35951102d5",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/FASE_1.pdf",
+    "sha256": "bc913113553f31ce5948c98575a1ad6e52201af4d81ca3ef0a0a9b56537089d4",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/updated_schedule.pdf",
+    "sha256": "a1b27c255db36e64334a8877c7aaf4199899dff61a6c52ebd4aa2a2ed4e20554",
+    "identico_al_kit": true
+  },
+  {
+    "archivo": "docs/correcciones-fases-1-2/MATRIZ_ACTORES_ROLES.pdf",
+    "sha256": "487468b1a36f5b91a44f8c2e5896a153eb85d67b9afede46009fb9622dbdeb84",
+    "identico_al_kit": true
+  }
+]

@@ -1,0 +1,5 @@
+go version go1.27.0 darwin/arm64
+Sistema: macOS-26.6.2-arm64-arm-64bit
+Python de pruebas: 3.12.14
+Fecha de revisión: 2026-12-11, America/Guayaquil
+Alcance: una Mac, loopback; FastAPI demo; Chromium 148.

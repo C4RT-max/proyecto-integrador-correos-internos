@@ -1,0 +1,7 @@
+Texto principal: #172b3d / #ffffff = 14.49:1 (mínimo adoptado 4.5:1)
+Botón principal: #ffffff / #155275 = 8.41:1 (mínimo adoptado 4.5:1)
+Error: #791b25 / #fff1f1 = 9.57:1 (mínimo adoptado 4.5:1)
+Resultado: #164e30 / #e8f5ed = 8.64:1 (mínimo adoptado 4.5:1)
+Navegación activa: #ffffff / #14334b = 13.09:1 (mínimo adoptado 4.5:1)
+Foco sobre blanco: #b45b00 / #ffffff = 4.73:1 (mínimo adoptado 3:1)
+Medición estática CSS; no sustituye la prueba visual.

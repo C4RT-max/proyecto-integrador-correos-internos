@@ -1,0 +1,110 @@
+{
+  "CP-01": {
+    "pass": true,
+    "detail": "HTTP 200; token presente sin imprimirlo"
+  },
+  "CP-02": {
+    "pass": true,
+    "detail": "HTTP 401; sin token"
+  },
+  "CP-03": {
+    "pass": true,
+    "detail": "HTTP 401; sin mensajes"
+  },
+  "CP-04": {
+    "pass": true,
+    "detail": "HTTP 401 con token revocado; vencimiento temporal se evalúa en CP-20"
+  },
+  "CP-05": {
+    "pass": true,
+    "detail": "Envío 201; lectura 200/200; bandeja y enviados contienen ID"
+  },
+  "CP-26": {
+    "pass": true,
+    "detail": "Dos destinatarios inicialmente no leídos; solo B lee; tras reiniciar Go B leído y C no leído"
+  },
+  "CP-27": {
+    "pass": true,
+    "detail": "5 muestras por operación, umbral 2000 ms; enviar: max 8.70 ms, media 6.95 ms; bandeja: max 1.91 ms, media 1.75 ms; enviados: max 1.83 ms, media 1.72 ms; leer: max 8.05 ms, media 6.10 ms; eliminar: max 7.36 ms, media 5.99 ms"
+  },
+  "CP-06": {
+    "pass": true,
+    "detail": "HTTP 403; sin cuerpo"
+  },
+  "CP-08": {
+    "pass": true,
+    "detail": "Ajeno 403; destinatario 200, contenido íntegro"
+  },
+  "CP-07": {
+    "pass": true,
+    "detail": "Borrado 200; remitente 200; destinatario 404"
+  },
+  "CP-09": {
+    "pass": true,
+    "detail": "0 ocurrencias de clave ficticia en datos/logs del ensayo; respuestas sin clave"
+  },
+  "CP-11": {
+    "pass": true,
+    "detail": "Común/admin ajeno 403/403; alta prohibida 403; alta 201; duplicado 409; login/bandeja/baja 200/200/200; revocación/relogin 401/401 (FastAPI demo)"
+  },
+  "CP-12": {
+    "pass": true,
+    "detail": "Común 403; respaldo 200; restauración 200; dato posterior 404; previo 200; edad 0.0069 s; restauración 0.0061 s"
+  },
+  "CP-13": {
+    "pass": true,
+    "detail": "5 fallos [401, 401, 401, 401, 401]; clave correcta posterior 429; duración 900 s configurada, sin esperar 15 min"
+  },
+  "CP-14": {
+    "pass": true,
+    "detail": "Otra cuenta HTTP 200"
+  },
+  "CP-15": {
+    "pass": true,
+    "detail": "10.000.000 bytes; HTTP 201"
+  },
+  "CP-16": {
+    "pass": true,
+    "detail": "10.000.001 bytes; HTTP 400; archivo sin cambios"
+  },
+  "CP-17": {
+    "pass": true,
+    "detail": "20/21 aceptados; último 429; otra cuenta disponible"
+  },
+  "CP-18": {
+    "pass": true,
+    "detail": "20/20 denegadas"
+  },
+  "CP-25": {
+    "pass": true,
+    "detail": "30 consultas locales; máximo 1.56 ms; promedio 1.44 ms; umbral 2000 ms"
+  },
+  "CP-20": {
+    "pass": true,
+    "detail": "2/2 vencimientos con marcas temporales simuladas; 1800 s inactividad y 28800 s duración"
+  },
+  "CP-21": {
+    "pass": true,
+    "detail": "Antigüedad 0.0069 s ≤ 86400 s; restauración 0.0061 s ≤ 7200 s; renovación simulada en TestBackupSchedule"
+  },
+  "CP-10": {
+    "pass": true,
+    "detail": "CA no confiable rechazada; cliente Go a FastAPI y Go por TLS; 12748 bytes reales de flujo TCP cifrado inspeccionados sin clave, token HTTP ni cuerpo en claro. trafico-tls.bin no es pcap; ensayo local"
+  },
+  "CP-22": {
+    "pass": true,
+    "detail": "Cliente Go: salida 0; menú textual, entrada inválida y flujo automatizado; accesibilidad humana no evaluada"
+  },
+  "CP-23": {
+    "pass": true,
+    "detail": "5 fallos/900 s configurados; 20 envíos/60 s y aislamiento observados"
+  },
+  "CP-24": {
+    "pass": true,
+    "detail": "Destinatario inexistente 400, asunto vacío 400; datos sin cambios"
+  },
+  "CP-19": {
+    "pass": true,
+    "detail": "FastAPI detenido; HTTP 503; sin datos"
+  }
+}
