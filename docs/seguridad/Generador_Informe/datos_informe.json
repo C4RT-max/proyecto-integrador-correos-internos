@@ -1,0 +1,2242 @@
+{
+  "catalog": [
+    {
+      "codigo": "PS-01",
+      "titulo": "Credenciales válidas",
+      "requisito": "RF-SEC-01",
+      "control": "C-01",
+      "tipo": "Positiva",
+      "condiciones": "A, B, C y D activos; servicios vacíos en laboratorio.",
+      "procedimiento": "Autenticar cada cuenta y consultar la bandeja de A.",
+      "esperado": "HTTP 200 y sesión; únicamente datos propios. Repetir desde cada sede.",
+      "obtenido": [
+        {
+          "name": "Ingreso de martin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ingreso de kevin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ingreso de felipe",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ingreso de admin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Bandeja propia",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200; bandeja de A",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Repetición desde cada sede física",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "estado": "Parcialmente validada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-01.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-02",
+      "titulo": "Rechazo de credenciales",
+      "requisito": "RF-SEC-01",
+      "control": "C-01",
+      "tipo": "Negativa",
+      "condiciones": "Cuenta deshabilitada y nombres ficticios preparados.",
+      "procedimiento": "Enviar contraseña incorrecta, identificador inexistente y cuenta deshabilitada.",
+      "esperado": "HTTP 401, respuesta genérica y ninguna sesión emitida.",
+      "obtenido": [
+        {
+          "name": "Clave incorrecta",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            401,
+            {
+              "detail": "Credenciales inválidas"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Cuenta inexistente",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            401,
+            {
+              "detail": "Credenciales inválidas"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Cuenta deshabilitada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            401,
+            {
+              "detail": "Credenciales inválidas"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Mensaje genérico idéntico",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "detail": "Credenciales inválidas"
+          },
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-02.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-03",
+      "titulo": "Acceso permitido y denegado",
+      "requisito": "RF-SEC-02",
+      "control": "C-02",
+      "tipo": "Mixta",
+      "condiciones": "A envía a B un mensaje con adjunto conocido.",
+      "procedimiento": "Leer y descargar como A y B. Como C solicitar lectura, descarga y eliminación por ID.",
+      "esperado": "A y B reciben bytes íntegros; C obtiene 403 y no cambia datos.",
+      "obtenido": [
+        {
+          "name": "Lectura A",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Descarga A",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "bytes_iguales": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Lectura B",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Descarga B",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "bytes_iguales": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "GET tercero 91b7c1b69f540e32baa8bddd8c7051dd",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 403,
+            "respuesta": {
+              "error": "acceso denegado"
+            }
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "GET tercero 0",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 403,
+            "respuesta": {
+              "error": "acceso denegado"
+            }
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "DELETE tercero 91b7c1b69f540e32baa8bddd8c7051dd",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 403,
+            "respuesta": {
+              "error": "acceso denegado"
+            }
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin mutaciones de C",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Archivo de datos idéntico tras los tres rechazos",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-03.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-04",
+      "titulo": "Eliminación de copia propia",
+      "requisito": "RF-SEC-02",
+      "control": "C-02",
+      "tipo": "Mixta",
+      "condiciones": "Mensaje de A para B existente y accesible.",
+      "procedimiento": "B elimina su copia; volver a solicitar lectura y adjunto como B y A.",
+      "esperado": "B recibe 404; A mantiene mensaje y adjunto idénticos.",
+      "obtenido": [
+        {
+          "name": "B elimina",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "B no recupera ",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 404",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "B no recupera /attachments/0",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 404",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "A conserva adjunto",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Bytes originales conservados",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-04.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-05",
+      "titulo": "Roles administrativos",
+      "requisito": "RF-SEC-05",
+      "control": "C-05",
+      "tipo": "Mixta",
+      "condiciones": "C empleado y D administrador con sesiones activas.",
+      "procedimiento": "C intenta crear, deshabilitar y cambiar roles; D realiza operaciones y se comprueba el rol vigente de sesiones abiertas. D intenta leer correo ajeno.",
+      "esperado": "C no administra; D administra sin leer buzones ajenos ni hashes. Auditoría sin secretos.",
+      "obtenido": [
+        {
+          "name": "Empleado POST",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403; estado administrativo no autorizado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Empleado DELETE",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403; estado administrativo no autorizado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Empleado PATCH",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403; estado administrativo no autorizado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Alta autorizada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 201,
+            "cuenta_creada": "autorizada@interna"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rol vigente admin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "perfil_consultado": "admin"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rol vigente employee",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "perfil_consultado": "employee"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Privilegio retirado en sesión anterior",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Baja autorizada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Administrador no lee mensaje ajeno",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin consulta de contraseñas",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 404; ruta inexistente",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Auditoría administrativa",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Actor, acción, recurso, fecha y resultado registrados sin credenciales",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-05.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-06",
+      "titulo": "Almacenamiento de credenciales",
+      "requisito": "RF-SEC-03",
+      "control": "C-03",
+      "tipo": "Mixta",
+      "condiciones": "Dos cuentas nuevas con igual contraseña ficticia y persistencia habilitada.",
+      "procedimiento": "Inspeccionar parámetros y sales, comparar hashes, autenticar y buscar contraseñas conocidas en almacenamiento, logs, respuestas y copia restaurada.",
+      "esperado": "Argon2id v19, m=19456 KiB, t=2, p=1; sales de 16 bytes distintas; hashes distintos; ningún secreto legible exportado.",
+      "obtenido": [
+        {
+          "name": "Argon2id y parámetros",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "algorithm": "Argon2id",
+            "version": 19,
+            "memory_KiB": 19456,
+            "iterations": 2,
+            "parallelism": 1
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sales y hashes individuales",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "sales_distintas": true,
+            "hashes_distintos": true,
+            "salt_bytes": 16
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Verificación contra hash persistente",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "login_seconds": 0.013657
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Validación no refleja contraseña",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            422,
+            {
+              "detail": "Solicitud inválida"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin contraseña legible",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "0 coincidencias en almacén, logs y respuestas redactadas; la respuesta de validación no refleja entrada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin contraseña en copia restaurada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "0 coincidencias; hashes Argon2id restaurados",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-06.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-07",
+      "titulo": "Comunicaciones protegidas",
+      "requisito": "RF-SEC-04",
+      "control": "C-04",
+      "tipo": "Mixta",
+      "condiciones": "Tres servicios TLS locales con certificado de laboratorio confiado explícitamente.",
+      "procedimiento": "Negociar TLS, rechazar TLS 1.2, HTTP y certificados inválidos; capturar bytes cifrados de login, envío y descarga; alterar un registro con un proxy de laboratorio.",
+      "esperado": "TLS 1.3; rechazo de CA desconocida, nombre incorrecto, expiración y alteración. Sin marcadores sensibles visibles en los flujos capturados.",
+      "obtenido": [
+        {
+          "name": "Negociación FastAPI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "TLSv1.3",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazo TLS 1.2 FastAPI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Negociación anterior a TLS 1.3 rechazada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Negociación Go",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "TLSv1.3",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazo TLS 1.2 Go",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Negociación anterior a TLS 1.3 rechazada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Negociación GUI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "TLSv1.3",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazo TLS 1.2 GUI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Negociación anterior a TLS 1.3 rechazada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Formulario HTTPS con origen válido",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "formulario_aceptado": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "CA no confiable",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "SSLError de verificación",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "nombre incorrecto",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Verificación de certificado rechazada antes de petición de aplicación",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "certificado vencido",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Verificación de certificado rechazada antes de petición de aplicación",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "HTTP plano no ejecuta operación",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Canal sin TLS rechazado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Bytes cifrados de descarga",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "bytes_capturados": 3547,
+            "tipo": "Flujo TCP local, no PCAP"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Registro TLS alterado",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "registro_alterado": true,
+            "rechazo": true,
+            "almacen_sin_cambios": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Captura de login y envío cifrados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "login_HTTP": 200,
+            "envio_HTTP": 201,
+            "bytes_capturados": 8759,
+            "marcadores_legibles": false
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Captura entre dos sedes físicas",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "estado": "Parcialmente validada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-07.png",
+      "observaciones": "TLS 1.3 real local. No se instalaron máquinas virtuales ni se acreditó conexión entre sedes."
+    },
+    {
+      "codigo": "PS-08",
+      "titulo": "Restauración y acceso a respaldos",
+      "requisito": "RF-SEC-06",
+      "control": "C-06",
+      "tipo": "Mixta",
+      "condiciones": "Servicios reales sobre volumen cifrado; copia en otra imagen cifrada del mismo disco; clave externa a las imágenes.",
+      "procedimiento": "Ejecutar el supervisor de copia conjunta, comprobar 43199/43200 s con reloj controlado, provocar clave ausente y antigüedad superior a 24 h, restaurar aisladamente, reiniciar y comprobar datos y permisos.",
+      "esperado": "Edad ≤ 86400 s, restauración ≤ 7200 s; datos idénticos, permisos conservados y sesión previa inválida. Copia conjunta programada cada 12 h en otro disco.",
+      "obtenido": [
+        {
+          "name": "Usuario común backup",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Usuario común restore",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Administrador crea copia de correo",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Copia conjunta automática verificada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "AES-256-GCM; datos y permisos comparados con fuente detenida; servicios reiniciados",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Programación a 12 horas",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "43199 s: sin copia; 43200 s: copia conjunta real y reinicio",
+          "method": "Reloj controlado del programador; copia y servicios reales"
+        },
+        {
+          "name": "Alertas de fallo y antigüedad",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Alertas persistentes: copia mayor de 24 h y clave ausente; servicios reiniciados",
+          "method": "Reloj controlado; fallo real de acceso a clave"
+        },
+        {
+          "name": "Destino y custodia separados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "origen_y_destino_dispositivos_distintos": true,
+            "clave_fuera_de_copia": true,
+            "discos_fisicos_distintos": false
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Restauración conjunta aislada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "cuentas": 13,
+            "mensajes": 23,
+            "datos_y_permisos_iguales": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Antigüedad y recuperación",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "edad_s": 1.464424,
+            "recuperacion_s": 0.255565
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sesión antigua invalidada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 401 después del reinicio aislado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Cuentas y permisos restaurados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "A 200; B conserva ocultación 404; C denegado 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Adjunto restaurado íntegro",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Bytes idénticos al original",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Recuperación completa medida",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "segundos": 1.231154,
+            "incluye": [
+              "detención",
+              "descifrado",
+              "restauración",
+              "reinicio",
+              "validación de cuentas, permisos, sesiones y adjunto"
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Operación continua durante 24 horas y copia en un disco físico independiente",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "estado": "Parcialmente validada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-08.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-09",
+      "titulo": "Bloqueo por intentos",
+      "requisito": "RF-SEC-07",
+      "control": "C-07",
+      "tipo": "Mixta",
+      "condiciones": "Cuenta sin bloqueo y otra cuenta independiente.",
+      "procedimiento": "Enviar cinco fallos; probar contraseña correcta durante bloqueo; con reloj controlado verificar expiración, reinicio de contador, fallos antiguos y no extensión.",
+      "esperado": "Restricción 900 s tras cinco fallos consecutivos en 900 s; otra cuenta funciona. Repetir alternando sedes.",
+      "obtenido": [
+        {
+          "name": "Cinco fallos activan restricción",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "respuestas": [
+              401,
+              401,
+              401,
+              401,
+              401
+            ],
+            "duracion_s": 900.0
+          },
+          "method": "Funciones reales con reloj controlado"
+        },
+        {
+          "name": "Correcta bloqueada; otra cuenta disponible",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "A:429; B:200",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Antes de 900 s y sin prolongación",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP_equivalente": 429,
+            "limite_s": 1900.0
+          },
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Recuperación a 900 s",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Acceso válido",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Fallos antiguos no cuentan",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Un fallo vigente",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Éxito reinicia fallos",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Contador eliminado",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Intentos alternados desde ambas sedes físicas",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "estado": "Parcialmente validada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-09.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-10",
+      "titulo": "Tamaño de adjuntos",
+      "requisito": "RF-SEC-08",
+      "control": "C-08",
+      "tipo": "Mixta",
+      "condiciones": "Cuenta con cuota disponible y almacén medido antes de cada rechazo.",
+      "procedimiento": "Enviar suma de adjuntos de 10000000 bytes y exceso de un byte; comparar estado y temporales.",
+      "esperado": "Límite exacto admitido; 10000001 rechazado sin mensaje parcial ni cambios previos.",
+      "obtenido": [
+        {
+          "name": "10000000 bytes acumulados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "bytes": 10000000,
+            "HTTP": 201,
+            "mensajes_antes": 2,
+            "mensajes_despues": 3
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "10000001 bytes acumulados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "bytes": 10000001,
+            "HTTP": 400,
+            "mensajes_antes": 3,
+            "mensajes_despues": 3
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin temporales de rechazo",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "No quedan archivos temporales",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-10.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-11",
+      "titulo": "Frecuencia de envío",
+      "requisito": "RF-SEC-08",
+      "control": "C-08",
+      "tipo": "Mixta",
+      "condiciones": "Ventana nueva; sesión de A y destinatario B.",
+      "procedimiento": "Lanzar 21 envíos concurrentes; contar éxitos, rechazos e integridad. Ejecutar prueba Go del borde de ventana fija.",
+      "esperado": "20 aceptados y uno limitado; al vencer 60 s se habilita envío. Confirmar el mismo contador desde ambas sedes.",
+      "obtenido": [
+        {
+          "name": "21 peticiones concurrentes",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "aceptadas": 20,
+            "rechazadas": 1,
+            "nuevos_mensajes": 20
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Integridad y disponibilidad",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Mensajes previos intactos; B consulta HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Vencimiento a 60 s y aislamiento",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "=== RUN   TestRateWindowAndUserIsolation\n    service_test.go:74: 20 accepted; 21 denied; another sender accepted; 59.999999999s denied; 60s accepted (controlled clock)\n--- PASS: TestRateWindowAndUserIsolation (0.11s)\nPASS\nok  \tcorreos/internal/mail\t0.473s\n",
+          "method": "Prueba Go real con reloj inyectado"
+        },
+        {
+          "name": "Concurrencia desde clientes de ambas sedes físicas",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "estado": "Parcialmente validada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-11.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-12",
+      "titulo": "Sesiones y rutas protegidas",
+      "requisito": "RF-SEC-01",
+      "control": "C-01",
+      "tipo": "Negativa",
+      "condiciones": "Ocho rutas protegidas y sesiones inválidas, cerradas o deshabilitadas.",
+      "procedimiento": "Invocar todas las rutas con cada estado, detener autenticación y repetir; probar expiración con reloj controlado.",
+      "esperado": "401 sin sesión válida, 503 si autenticación no disponible; cero modificación. Inactividad 1800 s y máximo absoluto 28800 s.",
+      "obtenido": [
+        {
+          "name": "Ocho rutas: sin sesión",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ocho rutas: inventada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ocho rutas: cerrada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ocho rutas: deshabilitada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazos sin cambios",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Almacén idéntico",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Inactividad 1800 s",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Sesión denegada al límite",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Duración absoluta 28800 s",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Actividad no extiende el límite absoluto",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Sesiones almacenadas como hash",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Identificadores SHA-256 en memoria; no tokens completos",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Validador no disponible",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-12.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    },
+    {
+      "codigo": "PS-13",
+      "titulo": "Protección de copias y claves",
+      "requisito": "RF-SEC-03, RF-SEC-06",
+      "control": "C-03, C-06",
+      "tipo": "Mixta",
+      "condiciones": "Copias cifradas Go y conjuntas; claves de laboratorio privadas.",
+      "procedimiento": "Verificar formato y permisos; restaurar con clave incorrecta, ausente y copia alterada; buscar secretos en texto del código y logs.",
+      "esperado": "AES-256-GCM; archivos 0600; fallos sin alterar destino; claves fuera del archivo cifrado y del paquete entregado.",
+      "obtenido": [
+        {
+          "name": "Respaldo Go cifrado",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "formato": "G9BK1 + nonce + AES-GCM",
+            "bytes": 13339794
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Go rechaza copia alterada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 500,
+            "datos_intactos": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Claves privadas fuera del respaldo",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Clave Go separada, 32 bytes, permisos 0600",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "clave ausente",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Rechazo sin crear ni reemplazar destino",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "clave errónea",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Rechazo sin crear ni reemplazar destino",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "copia alterada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Rechazo sin crear ni reemplazar destino",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin secretos en respaldo cifrado",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Clave y contraseña ausentes del archivo cifrado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Permisos de cuentas y copias",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Archivos privados 0600; directorios temporales 0700",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Secretos reales en archivos publicables",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "archivos_revisados": 407,
+            "coincidencias": 0,
+            "claves_demo": "Ficticias, identificadas como laboratorio; no credenciales reales"
+          },
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "estado": "Aprobada",
+      "evidencia": "Evidencias_Seguridad/Seguridad/PS-13.png",
+      "observaciones": "Ejecución real local. Los límites temporales indicados se verificaron con reloj controlado. Los subcasos no ejecutados conservan su estado."
+    }
+  ],
+  "matrix": [
+    [
+      "R-01",
+      "RF-SEC-01",
+      "C-01",
+      "PS-01, PS-02, PS-12",
+      "PS-01: Parcialmente validada; PS-02: Aprobada; PS-12: Aprobada",
+      "Seguridad/PS-01.png / .json; Seguridad/PS-02.png / .json; Seguridad/PS-12.png / .json"
+    ],
+    [
+      "R-01",
+      "RF-SEC-07",
+      "C-07",
+      "PS-09",
+      "PS-09: Parcialmente validada",
+      "Seguridad/PS-09.png / .json"
+    ],
+    [
+      "R-02",
+      "RF-SEC-02",
+      "C-02",
+      "PS-03, PS-04",
+      "PS-03: Aprobada; PS-04: Aprobada",
+      "Seguridad/PS-03.png / .json; Seguridad/PS-04.png / .json"
+    ],
+    [
+      "R-02",
+      "RF-SEC-05",
+      "C-05",
+      "PS-05",
+      "PS-05: Aprobada",
+      "Seguridad/PS-05.png / .json"
+    ],
+    [
+      "R-03",
+      "RF-SEC-06",
+      "C-06",
+      "PS-08, PS-13",
+      "PS-08: Parcialmente validada; PS-13: Aprobada",
+      "Seguridad/PS-08.png / .json; Seguridad/PS-13.png / .json"
+    ],
+    [
+      "R-04",
+      "RF-SEC-04",
+      "C-04",
+      "PS-07",
+      "PS-07: Parcialmente validada",
+      "Seguridad/PS-07.png / .json"
+    ],
+    [
+      "R-05",
+      "RF-SEC-03",
+      "C-03",
+      "PS-06, PS-13",
+      "PS-06: Aprobada; PS-13: Aprobada",
+      "Seguridad/PS-06.png / .json; Seguridad/PS-13.png / .json"
+    ],
+    [
+      "R-05",
+      "RF-SEC-05",
+      "C-05",
+      "PS-05",
+      "PS-05: Aprobada",
+      "Seguridad/PS-05.png / .json"
+    ],
+    [
+      "R-05",
+      "RF-SEC-06",
+      "C-06",
+      "PS-08, PS-13",
+      "PS-08: Parcialmente validada; PS-13: Aprobada",
+      "Seguridad/PS-08.png / .json; Seguridad/PS-13.png / .json"
+    ],
+    [
+      "R-06",
+      "RF-SEC-08",
+      "C-08",
+      "PS-10, PS-11",
+      "PS-10: Aprobada; PS-11: Parcialmente validada",
+      "Seguridad/PS-10.png / .json; Seguridad/PS-11.png / .json"
+    ]
+  ],
+  "results": {
+    "PS-01": {
+      "code": "PS-01",
+      "title": "Credenciales válidas",
+      "requirement": "01",
+      "control": "01",
+      "subcases": [
+        {
+          "name": "Ingreso de martin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ingreso de kevin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ingreso de felipe",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ingreso de admin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "sesion_emitida": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Bandeja propia",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200; bandeja de A",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Repetición desde cada sede física",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "status": "Parcialmente validada",
+      "observed_at": "2026-12-14T00:50:37.683135+00:00",
+      "screenshot_sha256": "e08ba01b104643e5f901639190bbe562c17a2f06366716bfba94de225a4cf724"
+    },
+    "PS-02": {
+      "code": "PS-02",
+      "title": "Rechazo de credenciales",
+      "requirement": "01",
+      "control": "01",
+      "subcases": [
+        {
+          "name": "Clave incorrecta",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            401,
+            {
+              "detail": "Credenciales inválidas"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Cuenta inexistente",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            401,
+            {
+              "detail": "Credenciales inválidas"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Cuenta deshabilitada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            401,
+            {
+              "detail": "Credenciales inválidas"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Mensaje genérico idéntico",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "detail": "Credenciales inválidas"
+          },
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:37.885551+00:00",
+      "screenshot_sha256": "84bfbf5738664e388693a27e51aeb11e54a6279359c393dd061b64ea441d5556"
+    },
+    "PS-03": {
+      "code": "PS-03",
+      "title": "Acceso permitido y denegado",
+      "requirement": "02",
+      "control": "02",
+      "subcases": [
+        {
+          "name": "Lectura A",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Descarga A",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "bytes_iguales": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Lectura B",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Descarga B",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "bytes_iguales": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "GET tercero 91b7c1b69f540e32baa8bddd8c7051dd",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 403,
+            "respuesta": {
+              "error": "acceso denegado"
+            }
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "GET tercero 0",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 403,
+            "respuesta": {
+              "error": "acceso denegado"
+            }
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "DELETE tercero 91b7c1b69f540e32baa8bddd8c7051dd",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 403,
+            "respuesta": {
+              "error": "acceso denegado"
+            }
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin mutaciones de C",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Archivo de datos idéntico tras los tres rechazos",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:38.141856+00:00",
+      "screenshot_sha256": "7a9c40b1592fca2199169880534a609a0c9e5d9d874c90626a726e236ad3ba7d"
+    },
+    "PS-04": {
+      "code": "PS-04",
+      "title": "Eliminación de copia propia",
+      "requirement": "02",
+      "control": "02",
+      "subcases": [
+        {
+          "name": "B elimina",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "B no recupera ",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 404",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "B no recupera /attachments/0",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 404",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "A conserva adjunto",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Bytes originales conservados",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:38.220827+00:00",
+      "screenshot_sha256": "ee0e4923e7bea9741f897acdb2fdc4f2ab3fa3a09f34646faf0731ddedc77ccd"
+    },
+    "PS-05": {
+      "code": "PS-05",
+      "title": "Roles administrativos",
+      "requirement": "05",
+      "control": "05",
+      "subcases": [
+        {
+          "name": "Empleado POST",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403; estado administrativo no autorizado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Empleado DELETE",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403; estado administrativo no autorizado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Empleado PATCH",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403; estado administrativo no autorizado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Alta autorizada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 201,
+            "cuenta_creada": "autorizada@interna"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rol vigente admin",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "perfil_consultado": "admin"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rol vigente employee",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "perfil_consultado": "employee"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Privilegio retirado en sesión anterior",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Baja autorizada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Administrador no lee mensaje ajeno",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin consulta de contraseñas",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 404; ruta inexistente",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Auditoría administrativa",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Actor, acción, recurso, fecha y resultado registrados sin credenciales",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:38.324449+00:00",
+      "screenshot_sha256": "b320ca0222477ec08730e55cb0e1822571f6919568bc54ba5fb0e8bee1271425"
+    },
+    "PS-06": {
+      "code": "PS-06",
+      "title": "Almacenamiento de credenciales",
+      "requirement": "03",
+      "control": "03",
+      "subcases": [
+        {
+          "name": "Argon2id y parámetros",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "algorithm": "Argon2id",
+            "version": 19,
+            "memory_KiB": 19456,
+            "iterations": 2,
+            "parallelism": 1
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sales y hashes individuales",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "sales_distintas": true,
+            "hashes_distintos": true,
+            "salt_bytes": 16
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Verificación contra hash persistente",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "login_seconds": 0.013657
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Validación no refleja contraseña",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": [
+            422,
+            {
+              "detail": "Solicitud inválida"
+            }
+          ],
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin contraseña legible",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "0 coincidencias en almacén, logs y respuestas redactadas; la respuesta de validación no refleja entrada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin contraseña en copia restaurada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "0 coincidencias; hashes Argon2id restaurados",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:51.082355+00:00",
+      "screenshot_sha256": "22c900f5933ade243404fb78a825b11746e693590f68e24cc4a44516774130ae"
+    },
+    "PS-07": {
+      "code": "PS-07",
+      "title": "Comunicaciones protegidas",
+      "requirement": "04",
+      "control": "04",
+      "subcases": [
+        {
+          "name": "Negociación FastAPI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "TLSv1.3",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazo TLS 1.2 FastAPI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Negociación anterior a TLS 1.3 rechazada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Negociación Go",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "TLSv1.3",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazo TLS 1.2 Go",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Negociación anterior a TLS 1.3 rechazada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Negociación GUI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "TLSv1.3",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazo TLS 1.2 GUI",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Negociación anterior a TLS 1.3 rechazada",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Formulario HTTPS con origen válido",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "formulario_aceptado": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "CA no confiable",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "SSLError de verificación",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "nombre incorrecto",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Verificación de certificado rechazada antes de petición de aplicación",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "certificado vencido",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Verificación de certificado rechazada antes de petición de aplicación",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "HTTP plano no ejecuta operación",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Canal sin TLS rechazado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Bytes cifrados de descarga",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 200,
+            "bytes_capturados": 3547,
+            "tipo": "Flujo TCP local, no PCAP"
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Registro TLS alterado",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "registro_alterado": true,
+            "rechazo": true,
+            "almacen_sin_cambios": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Captura de login y envío cifrados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "login_HTTP": 200,
+            "envio_HTTP": 201,
+            "bytes_capturados": 8759,
+            "marcadores_legibles": false
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Captura entre dos sedes físicas",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "status": "Parcialmente validada",
+      "observed_at": "2026-12-14T00:50:39.342058+00:00",
+      "screenshot_sha256": "596fb45b73c22751c39bb68f3952135a10d87a70588da9910f65c71eb1396324"
+    },
+    "PS-08": {
+      "code": "PS-08",
+      "title": "Restauración y acceso a respaldos",
+      "requirement": "06",
+      "control": "06",
+      "subcases": [
+        {
+          "name": "Usuario común backup",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Usuario común restore",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Administrador crea copia de correo",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Copia conjunta automática verificada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "AES-256-GCM; datos y permisos comparados con fuente detenida; servicios reiniciados",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Programación a 12 horas",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "43199 s: sin copia; 43200 s: copia conjunta real y reinicio",
+          "method": "Reloj controlado del programador; copia y servicios reales"
+        },
+        {
+          "name": "Alertas de fallo y antigüedad",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Alertas persistentes: copia mayor de 24 h y clave ausente; servicios reiniciados",
+          "method": "Reloj controlado; fallo real de acceso a clave"
+        },
+        {
+          "name": "Destino y custodia separados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "origen_y_destino_dispositivos_distintos": true,
+            "clave_fuera_de_copia": true,
+            "discos_fisicos_distintos": false
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Restauración conjunta aislada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "cuentas": 13,
+            "mensajes": 23,
+            "datos_y_permisos_iguales": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Antigüedad y recuperación",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "edad_s": 1.464424,
+            "recuperacion_s": 0.255565
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sesión antigua invalidada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "HTTP 401 después del reinicio aislado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Cuentas y permisos restaurados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "A 200; B conserva ocultación 404; C denegado 403",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Adjunto restaurado íntegro",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Bytes idénticos al original",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Recuperación completa medida",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "segundos": 1.231154,
+            "incluye": [
+              "detención",
+              "descifrado",
+              "restauración",
+              "reinicio",
+              "validación de cuentas, permisos, sesiones y adjunto"
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Operación continua durante 24 horas y copia en un disco físico independiente",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "status": "Parcialmente validada",
+      "observed_at": "2026-12-14T00:50:50.678022+00:00",
+      "screenshot_sha256": "df7306ad3b565017e62a0be7c199a4d8bae986d8c6fb38c24a3d8cf760c81ad9"
+    },
+    "PS-09": {
+      "code": "PS-09",
+      "title": "Bloqueo por intentos",
+      "requirement": "07",
+      "control": "07",
+      "subcases": [
+        {
+          "name": "Cinco fallos activan restricción",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "respuestas": [
+              401,
+              401,
+              401,
+              401,
+              401
+            ],
+            "duracion_s": 900.0
+          },
+          "method": "Funciones reales con reloj controlado"
+        },
+        {
+          "name": "Correcta bloqueada; otra cuenta disponible",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "A:429; B:200",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Antes de 900 s y sin prolongación",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP_equivalente": 429,
+            "limite_s": 1900.0
+          },
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Recuperación a 900 s",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Acceso válido",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Fallos antiguos no cuentan",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Un fallo vigente",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Éxito reinicia fallos",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Contador eliminado",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Intentos alternados desde ambas sedes físicas",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "status": "Parcialmente validada",
+      "observed_at": "2026-12-14T00:50:39.718227+00:00",
+      "screenshot_sha256": "387b0bc81918726dbcf4f1b50fb12b7747e4a9ca9fec632e4a05041ef8e5466f"
+    },
+    "PS-10": {
+      "code": "PS-10",
+      "title": "Tamaño de adjuntos",
+      "requirement": "08",
+      "control": "08",
+      "subcases": [
+        {
+          "name": "10000000 bytes acumulados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "bytes": 10000000,
+            "HTTP": 201,
+            "mensajes_antes": 2,
+            "mensajes_despues": 3
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "10000001 bytes acumulados",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "bytes": 10000001,
+            "HTTP": 400,
+            "mensajes_antes": 3,
+            "mensajes_despues": 3
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin temporales de rechazo",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "No quedan archivos temporales",
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:40.145005+00:00",
+      "screenshot_sha256": "8dd6070fcb10c232012dcdd46a065d332cffb74ccdcc0e6bfedd431bfdf644f6"
+    },
+    "PS-11": {
+      "code": "PS-11",
+      "title": "Frecuencia de envío",
+      "requirement": "08",
+      "control": "08",
+      "subcases": [
+        {
+          "name": "21 peticiones concurrentes",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "aceptadas": 20,
+            "rechazadas": 1,
+            "nuevos_mensajes": 20
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Integridad y disponibilidad",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Mensajes previos intactos; B consulta HTTP 200",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Vencimiento a 60 s y aislamiento",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "=== RUN   TestRateWindowAndUserIsolation\n    service_test.go:74: 20 accepted; 21 denied; another sender accepted; 59.999999999s denied; 60s accepted (controlled clock)\n--- PASS: TestRateWindowAndUserIsolation (0.11s)\nPASS\nok  \tcorreos/internal/mail\t0.473s\n",
+          "method": "Prueba Go real con reloj inyectado"
+        },
+        {
+          "name": "Concurrencia desde clientes de ambas sedes físicas",
+          "status": "No ejecutada",
+          "expected": "Validación en el entorno previsto en Fase 2",
+          "observed": "Fuera del entorno local disponible.",
+          "method": "No ejecutada"
+        }
+      ],
+      "status": "Parcialmente validada",
+      "observed_at": "2026-12-14T00:50:45.527869+00:00",
+      "screenshot_sha256": "64c4ceafccf7b72f749f2a18fb6d84a6e35c2f5714557f9424f97e49905d8b8a"
+    },
+    "PS-12": {
+      "code": "PS-12",
+      "title": "Sesiones y rutas protegidas",
+      "requirement": "01",
+      "control": "01",
+      "subcases": [
+        {
+          "name": "Ocho rutas: sin sesión",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ocho rutas: inventada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ocho rutas: cerrada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Ocho rutas: deshabilitada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401,
+              401
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Rechazos sin cambios",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Almacén idéntico",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Inactividad 1800 s",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Sesión denegada al límite",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Duración absoluta 28800 s",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Actividad no extiende el límite absoluto",
+          "method": "Reloj controlado"
+        },
+        {
+          "name": "Sesiones almacenadas como hash",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Identificadores SHA-256 en memoria; no tokens completos",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Validador no disponible",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": [
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503,
+              503
+            ]
+          },
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:46.218275+00:00",
+      "screenshot_sha256": "2d41a31a92cd05f629b418125e8513ac23226a94405e5bed922b4bd2712e73b9"
+    },
+    "PS-13": {
+      "code": "PS-13",
+      "title": "Protección de copias y claves",
+      "requirement": "03,06",
+      "control": "03,06",
+      "subcases": [
+        {
+          "name": "Respaldo Go cifrado",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "formato": "G9BK1 + nonce + AES-GCM",
+            "bytes": 13339794
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Go rechaza copia alterada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "HTTP": 500,
+            "datos_intactos": true
+          },
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Claves privadas fuera del respaldo",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Clave Go separada, 32 bytes, permisos 0600",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "clave ausente",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Rechazo sin crear ni reemplazar destino",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "clave errónea",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Rechazo sin crear ni reemplazar destino",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "copia alterada",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Rechazo sin crear ni reemplazar destino",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Sin secretos en respaldo cifrado",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Clave y contraseña ausentes del archivo cifrado",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Permisos de cuentas y copias",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": "Archivos privados 0600; directorios temporales 0700",
+          "method": "HTTP real / inspección controlada"
+        },
+        {
+          "name": "Secretos reales en archivos publicables",
+          "status": "Aprobada",
+          "expected": "Se cumple la condición de aceptación",
+          "observed": {
+            "archivos_revisados": 407,
+            "coincidencias": 0,
+            "claves_demo": "Ficticias, identificadas como laboratorio; no credenciales reales"
+          },
+          "method": "HTTP real / inspección controlada"
+        }
+      ],
+      "status": "Aprobada",
+      "observed_at": "2026-12-14T00:50:51.023339+00:00",
+      "screenshot_sha256": "7341aa72f869fe334226b08908d6775a38b3eedd260667f8358b20f464f8be2d"
+    }
+  }
+}

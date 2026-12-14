@@ -1,0 +1,1427 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 200,
+    "response": []
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "deshabilitada@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "saluno@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "saldos@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "perfil@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "tasa@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "temporal@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/admin/users/deshabilitada@interna",
+    "status": 200,
+    "response": {
+      "status": "disabled"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 401,
+    "response": {
+      "detail": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 401,
+    "response": {
+      "detail": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 401,
+    "response": {
+      "detail": "Credenciales inválidas"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "91b7c1b69f540e32baa8bddd8c7051dd"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 200,
+    "response": {
+      "id": "91b7c1b69f540e32baa8bddd8c7051dd",
+      "sender": "martin@interna",
+      "recipients": [
+        "kevin@interna"
+      ],
+      "subject": "Seguridad Grupo 9",
+      "body": "Contenido ficticio controlado",
+      "attachments": [
+        {
+          "name": "control.txt",
+          "media_type": "text/plain",
+          "data": null
+        }
+      ],
+      "created_at": "2026-12-14T00:50:37.948818Z",
+      "read": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 200,
+    "response": {
+      "name": "control.txt",
+      "media_type": "text/plain",
+      "data": "QWRqdW50byBmaWN0aWNpbyBHcnVwbzk="
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 200,
+    "response": {
+      "id": "91b7c1b69f540e32baa8bddd8c7051dd",
+      "sender": "martin@interna",
+      "recipients": [
+        "kevin@interna"
+      ],
+      "subject": "Seguridad Grupo 9",
+      "body": "Contenido ficticio controlado",
+      "attachments": [
+        {
+          "name": "control.txt",
+          "media_type": "text/plain",
+          "data": null
+        }
+      ],
+      "created_at": "2026-12-14T00:50:37.948818Z",
+      "read": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 200,
+    "response": {
+      "name": "control.txt",
+      "media_type": "text/plain",
+      "data": "QWRqdW50byBmaWN0aWNpbyBHcnVwbzk="
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 200,
+    "response": {
+      "status": "eliminado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 404,
+    "response": {
+      "error": "mensaje no encontrado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 404,
+    "response": {
+      "error": "mensaje no encontrado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 200,
+    "response": {
+      "name": "control.txt",
+      "media_type": "text/plain",
+      "data": "QWRqdW50byBmaWN0aWNpbyBHcnVwbzk="
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 403,
+    "response": {
+      "detail": "Acceso denegado"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/admin/users/perfil@interna",
+    "status": 403,
+    "response": {
+      "detail": "Acceso denegado"
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/auth/admin/users/perfil@interna/role",
+    "status": 403,
+    "response": {
+      "detail": "Acceso denegado"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "autorizada@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/auth/admin/users/perfil@interna/role",
+    "status": 200,
+    "response": {
+      "user_id": "perfil@interna",
+      "role": "admin"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/validate",
+    "status": 200,
+    "response": {
+      "user_id": "perfil@interna",
+      "role": "admin"
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/auth/admin/users/perfil@interna/role",
+    "status": 200,
+    "response": {
+      "user_id": "perfil@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/validate",
+    "status": 200,
+    "response": {
+      "user_id": "perfil@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 403,
+    "response": {
+      "detail": "Acceso denegado"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/admin/users/autorizada@interna",
+    "status": 200,
+    "response": {
+      "status": "disabled"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/auth/admin/users/perfil@interna/password",
+    "status": 404,
+    "response": {
+      "detail": "Not Found"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "igual1@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/admin/users",
+    "status": 201,
+    "response": {
+      "user_id": "igual2@interna",
+      "role": "employee"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 422,
+    "response": {
+      "detail": "Solicitud inválida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "2d2ef60e3aaf99a897a86e7388ed5a60"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 400,
+    "response": {
+      "error": "datos inválidos: adjuntos superan 10 MB"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "8f6156d61bda9c9548535e198ebe4032"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "5d7890cf227480d349e6700513e9d7cb"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "72d643a53f5a9b01232967120052a788"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "ef0a095a91cbd6d1cd7d8a5474b4d89c"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "048da3465bc082b91841f30cac2f1f94"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "d0efe21520eaa8dc992b920ef90a41ca"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "27708a574020337ca21df024bb727aae"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "171240c73aa4c3d58fa0c6fd96603637"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "732ce50890378d8701e4760b636ebbdb"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "394acb0e56484da485390d6371879149"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "df12cb5e16d55da1dc90053f011fb8b5"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "f78a3f50bfee38c302789513e6b50c4e"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "995dceb0d53b7261d74dfb400d38a754"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "81be17408eb8804d9fd29c3f049c232e"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "7d81ce5088f92afb4dc77284a74a1ba9"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "a32e64126ee8739eb01698459dffd41d"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "b06412587e87d46ae66483a16b1d4d1f"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "23c1ff28ebf570d34470c67ed4346279"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "20ec746b7aaeaafe612389b7dde88fd5"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 201,
+    "response": {
+      "id": "223967cc19421f7525b3725ff3f4c26c"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 429,
+    "response": {
+      "error": "límite de 20 envíos por minuto"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 200,
+    "response": [
+      {
+        "id": "223967cc19421f7525b3725ff3f4c26c",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:44.653642Z",
+        "read": false
+      },
+      {
+        "id": "20ec746b7aaeaafe612389b7dde88fd5",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:44.423791Z",
+        "read": false
+      },
+      {
+        "id": "23c1ff28ebf570d34470c67ed4346279",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:44.199743Z",
+        "read": false
+      },
+      {
+        "id": "b06412587e87d46ae66483a16b1d4d1f",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:43.964851Z",
+        "read": false
+      },
+      {
+        "id": "a32e64126ee8739eb01698459dffd41d",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:43.712609Z",
+        "read": false
+      },
+      {
+        "id": "7d81ce5088f92afb4dc77284a74a1ba9",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:43.47201Z",
+        "read": false
+      },
+      {
+        "id": "81be17408eb8804d9fd29c3f049c232e",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:43.241787Z",
+        "read": false
+      },
+      {
+        "id": "995dceb0d53b7261d74dfb400d38a754",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:42.999737Z",
+        "read": false
+      },
+      {
+        "id": "f78a3f50bfee38c302789513e6b50c4e",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:42.763787Z",
+        "read": false
+      },
+      {
+        "id": "df12cb5e16d55da1dc90053f011fb8b5",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:42.531679Z",
+        "read": false
+      },
+      {
+        "id": "394acb0e56484da485390d6371879149",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:42.291809Z",
+        "read": false
+      },
+      {
+        "id": "732ce50890378d8701e4760b636ebbdb",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:42.060767Z",
+        "read": false
+      },
+      {
+        "id": "171240c73aa4c3d58fa0c6fd96603637",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:41.822525Z",
+        "read": false
+      },
+      {
+        "id": "27708a574020337ca21df024bb727aae",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:41.600917Z",
+        "read": false
+      },
+      {
+        "id": "d0efe21520eaa8dc992b920ef90a41ca",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:41.36687Z",
+        "read": false
+      },
+      {
+        "id": "048da3465bc082b91841f30cac2f1f94",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:41.137867Z",
+        "read": false
+      },
+      {
+        "id": "ef0a095a91cbd6d1cd7d8a5474b4d89c",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:40.908671Z",
+        "read": false
+      },
+      {
+        "id": "72d643a53f5a9b01232967120052a788",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:40.682635Z",
+        "read": false
+      },
+      {
+        "id": "5d7890cf227480d349e6700513e9d7cb",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:40.457448Z",
+        "read": false
+      },
+      {
+        "id": "8f6156d61bda9c9548535e198ebe4032",
+        "sender": "tasa@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:40.231134Z",
+        "read": false
+      },
+      {
+        "id": "2d2ef60e3aaf99a897a86e7388ed5a60",
+        "sender": "felipe@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "Seguridad Grupo 9",
+        "body": "",
+        "created_at": "2026-12-14T00:50:39.823083Z",
+        "read": false
+      },
+      {
+        "id": "49fae632e054125a53c8b1dc7d16329d",
+        "sender": "martin@interna",
+        "recipients": [
+          "kevin@interna"
+        ],
+        "subject": "TLS",
+        "body": "",
+        "created_at": "2026-12-14T00:50:39.143478Z",
+        "read": false
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/auth/admin/users/temporal@interna",
+    "status": 200,
+    "response": {
+      "status": "disabled"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/logout",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sent",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sent",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sent",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sent",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sent",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/messages",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 503,
+    "response": {
+      "error": "FastAPI no disponible; intente más tarde"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/backup",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/admin/restore",
+    "status": 500,
+    "response": {
+      "error": "error interno"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ok"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inbox",
+    "status": 401,
+    "response": {
+      "error": "sesión inválida o vencida"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "response": {
+      "token": "[OCULTO]"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 200,
+    "response": {
+      "id": "91b7c1b69f540e32baa8bddd8c7051dd",
+      "sender": "martin@interna",
+      "recipients": [
+        "kevin@interna"
+      ],
+      "subject": "Seguridad Grupo 9",
+      "body": "Contenido ficticio controlado",
+      "attachments": [
+        {
+          "name": "control.txt",
+          "media_type": "text/plain",
+          "data": null
+        }
+      ],
+      "created_at": "2026-12-14T00:50:37.948818Z",
+      "read": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 404,
+    "response": {
+      "error": "mensaje no encontrado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd",
+    "status": 403,
+    "response": {
+      "error": "acceso denegado"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/messages/91b7c1b69f540e32baa8bddd8c7051dd/attachments/0",
+    "status": 200,
+    "response": {
+      "name": "control.txt",
+      "media_type": "text/plain",
+      "data": "QWRqdW50byBmaWN0aWNpbyBHcnVwbzk="
+    }
+  }
+]

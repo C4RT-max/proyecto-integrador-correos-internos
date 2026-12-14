@@ -1,0 +1,91 @@
+{
+  "code": "PS-03",
+  "title": "Acceso permitido y denegado",
+  "requirement": "02",
+  "control": "02",
+  "subcases": [
+    {
+      "name": "Lectura A",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Descarga A",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "bytes_iguales": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Lectura B",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Descarga B",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "bytes_iguales": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "GET tercero 91b7c1b69f540e32baa8bddd8c7051dd",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 403,
+        "respuesta": {
+          "error": "acceso denegado"
+        }
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "GET tercero 0",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 403,
+        "respuesta": {
+          "error": "acceso denegado"
+        }
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "DELETE tercero 91b7c1b69f540e32baa8bddd8c7051dd",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 403,
+        "respuesta": {
+          "error": "acceso denegado"
+        }
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sin mutaciones de C",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Archivo de datos idéntico tras los tres rechazos",
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:38.141856+00:00"
+}

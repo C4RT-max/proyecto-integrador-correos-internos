@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 )
@@ -38,6 +39,12 @@ func New(path string) (*Store, error) {
 	s := &Store{path: path, data: state{Messages: map[string]domain.Message{}, Hidden: map[string]map[string]bool{}, Read: map[string]map[string]bool{}}}
 	b, e := os.ReadFile(path)
 	if e == nil {
+		if strings.HasSuffix(path, ".bak") {
+			b, e = openBackup(path, b)
+			if e != nil {
+				return nil, e
+			}
+		}
 		if e = json.Unmarshal(b, &s.data); e != nil {
 			return nil, e
 		}
@@ -231,6 +238,10 @@ func (s *Store) backupLocked() error {
 	if e != nil {
 		return e
 	}
+	b, e = sealBackup(s.path, b)
+	if e != nil {
+		return e
+	}
 	f, e := os.CreateTemp(filepath.Dir(s.path), ".backup-")
 	if e != nil {
 		return e
@@ -267,6 +278,10 @@ func (s *Store) Restore() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	b, e := os.ReadFile(s.path + ".bak")
+	if e != nil {
+		return e
+	}
+	b, e = openBackup(s.path, b)
 	if e != nil {
 		return e
 	}

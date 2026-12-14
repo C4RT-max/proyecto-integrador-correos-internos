@@ -1,0 +1,96 @@
+{
+  "code": "PS-05",
+  "title": "Roles administrativos",
+  "requirement": "05",
+  "control": "05",
+  "subcases": [
+    {
+      "name": "Empleado POST",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403; estado administrativo no autorizado",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Empleado DELETE",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403; estado administrativo no autorizado",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Empleado PATCH",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403; estado administrativo no autorizado",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Alta autorizada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 201,
+        "cuenta_creada": "autorizada@interna"
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Rol vigente admin",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "perfil_consultado": "admin"
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Rol vigente employee",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "perfil_consultado": "employee"
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Privilegio retirado en sesión anterior",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Baja autorizada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 200",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Administrador no lee mensaje ajeno",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sin consulta de contraseñas",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 404; ruta inexistente",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Auditoría administrativa",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Actor, acción, recurso, fecha y resultado registrados sin credenciales",
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:38.324449+00:00"
+}

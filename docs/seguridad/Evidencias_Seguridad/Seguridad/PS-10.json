@@ -1,0 +1,41 @@
+{
+  "code": "PS-10",
+  "title": "Tamaño de adjuntos",
+  "requirement": "08",
+  "control": "08",
+  "subcases": [
+    {
+      "name": "10000000 bytes acumulados",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "bytes": 10000000,
+        "HTTP": 201,
+        "mensajes_antes": 2,
+        "mensajes_despues": 3
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "10000001 bytes acumulados",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "bytes": 10000001,
+        "HTTP": 400,
+        "mensajes_antes": 3,
+        "mensajes_despues": 3
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sin temporales de rechazo",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "No quedan archivos temporales",
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:40.145005+00:00"
+}

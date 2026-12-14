@@ -1,0 +1,7 @@
+{
+  "salt": "[OCULTO]",
+  "password_hash": "[OCULTO]",
+  "role": "employee",
+  "active": true,
+  "estructura_hash": "$argon2id$v=19$m=19456,t=2,p=1$<sal oculta>$<hash oculto>"
+}

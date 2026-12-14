@@ -1,0 +1,16 @@
+GUI-01 | Sí | Inicio de sesión, campo password y etiquetas visibles.
+GUI-02 | Sí | Navegación y envío de formulario solo con teclado; error visible.
+GUI-03 | Sí | Destinatario inexistente rechazado por servidor; formulario se conserva.
+GUI-04 | Sí | RF-SW-02.1 envío con adjunto a través de APIClient.
+GUI-05 | Sí | RF-SW-02.3 consulta de enviados.
+GUI-06 | Sí | RF-SW-02.2 destinatario recibe mensaje no leído.
+GUI-07 | Sí | RF-SW-02.4 lectura y descarga íntegra; leído persiste al reiniciar Go.
+GUI-08 | Sí | RF-SW-02.5 borrado de copia propia; remitente conserva mensaje.
+GUI-09 | Sí | Servidor caído, aviso y recuperación sin cerrar interfaz.
+GUI-10 | Sí | FastAPI caído y sesión revocada tras reinicio; regreso al login.
+GUI-11 | Sí | FastAPI caído al iniciar sesión; login recuperado y cierre correcto.
+GUI-12 | Sí | Operación protegida sin sesión no muestra datos.
+GUI-13 | Sí | Todas las operaciones y descarga con Tab/Shift+Tab, Enter/Space; selector de archivo abierto con Space, archivo de prueba suministrado por automatización. No es evaluación humana.
+GUI-14 | Sí | Zoom de contenido 200%: tabla desplazable con foco, navegación y formulario accesibles. Inspección automatizada; zoom nativo del navegador no medido.
+GUI-15 | Sí | Contraste de siete pares de colores renderizados ≥4,5:1; etiquetas y nombres accesibles usados por las pruebas.
+15 comprobaciones GUI aprobadas. Laboratorio local; no acredita dos equipos ni usuarios humanos.

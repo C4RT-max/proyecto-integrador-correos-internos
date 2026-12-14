@@ -1,0 +1,64 @@
+{
+  "code": "PS-01",
+  "title": "Credenciales válidas",
+  "requirement": "01",
+  "control": "01",
+  "subcases": [
+    {
+      "name": "Ingreso de martin",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "sesion_emitida": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Ingreso de kevin",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "sesion_emitida": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Ingreso de felipe",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "sesion_emitida": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Ingreso de admin",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "sesion_emitida": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Bandeja propia",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 200; bandeja de A",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Repetición desde cada sede física",
+      "status": "No ejecutada",
+      "expected": "Validación en el entorno previsto en Fase 2",
+      "observed": "Fuera del entorno local disponible.",
+      "method": "No ejecutada"
+    }
+  ],
+  "status": "Parcialmente validada",
+  "observed_at": "2026-12-14T00:50:37.683135+00:00"
+}

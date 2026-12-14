@@ -28,14 +28,14 @@ func main() {
 	if e != nil {
 		log.Fatal(e)
 	}
-	if e := r.BackupIfDue(23 * time.Hour); e != nil {
+	if e := r.BackupIfDue(12 * time.Hour); e != nil {
 		log.Printf("Respaldo inicial: %v", e)
 	}
 	go func() {
 		tick := time.NewTicker(time.Hour)
 		defer tick.Stop()
 		for range tick.C {
-			if e := r.BackupIfDue(23 * time.Hour); e != nil {
+			if e := r.BackupIfDue(12 * time.Hour); e != nil {
 				log.Printf("Respaldo periódico: %v", e)
 			}
 		}

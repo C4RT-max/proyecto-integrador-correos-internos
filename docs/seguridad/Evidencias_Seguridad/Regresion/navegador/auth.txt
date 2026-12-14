@@ -1,0 +1,32 @@
+INFO:     Started server process [48362]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:29443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "denied", "timestamp": 1797208945.587498}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208945.67341}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797208946.1950269}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208946.931753}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48362]
+INFO:     Started server process [48390]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:29443 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48390]
+INFO:     Started server process [48391]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:29443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208948.6072068}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208948.811393}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797208949.190249}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208949.661689}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48391]

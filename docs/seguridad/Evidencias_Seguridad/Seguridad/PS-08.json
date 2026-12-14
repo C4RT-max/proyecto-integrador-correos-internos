@@ -1,0 +1,128 @@
+{
+  "code": "PS-08",
+  "title": "Restauración y acceso a respaldos",
+  "requirement": "06",
+  "control": "06",
+  "subcases": [
+    {
+      "name": "Usuario común backup",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Usuario común restore",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 403",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Administrador crea copia de correo",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 200",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Copia conjunta automática verificada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "AES-256-GCM; datos y permisos comparados con fuente detenida; servicios reiniciados",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Programación a 12 horas",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "43199 s: sin copia; 43200 s: copia conjunta real y reinicio",
+      "method": "Reloj controlado del programador; copia y servicios reales"
+    },
+    {
+      "name": "Alertas de fallo y antigüedad",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Alertas persistentes: copia mayor de 24 h y clave ausente; servicios reiniciados",
+      "method": "Reloj controlado; fallo real de acceso a clave"
+    },
+    {
+      "name": "Destino y custodia separados",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "origen_y_destino_dispositivos_distintos": true,
+        "clave_fuera_de_copia": true,
+        "discos_fisicos_distintos": false
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Restauración conjunta aislada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "cuentas": 13,
+        "mensajes": 23,
+        "datos_y_permisos_iguales": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Antigüedad y recuperación",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "edad_s": 1.464424,
+        "recuperacion_s": 0.255565
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sesión antigua invalidada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 401 después del reinicio aislado",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Cuentas y permisos restaurados",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "A 200; B conserva ocultación 404; C denegado 403",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Adjunto restaurado íntegro",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Bytes idénticos al original",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Recuperación completa medida",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "segundos": 1.231154,
+        "incluye": [
+          "detención",
+          "descifrado",
+          "restauración",
+          "reinicio",
+          "validación de cuentas, permisos, sesiones y adjunto"
+        ]
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Operación continua durante 24 horas y copia en un disco físico independiente",
+      "status": "No ejecutada",
+      "expected": "Validación en el entorno previsto en Fase 2",
+      "observed": "Fuera del entorno local disponible.",
+      "method": "No ejecutada"
+    }
+  ],
+  "status": "Parcialmente validada",
+  "observed_at": "2026-12-14T00:50:50.678022+00:00"
+}

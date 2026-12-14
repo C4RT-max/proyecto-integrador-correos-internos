@@ -1,0 +1,11 @@
+﻿Riesgo,Requisito,Control,Pruebas,Resultado,Evidencia (dentro de Evidencias_Seguridad)
+R-01,RF-SEC-01,C-01,"PS-01, PS-02, PS-12",PS-01: Parcialmente validada; PS-02: Aprobada; PS-12: Aprobada,Seguridad/PS-01.png / .json; Seguridad/PS-02.png / .json; Seguridad/PS-12.png / .json
+R-01,RF-SEC-07,C-07,PS-09,PS-09: Parcialmente validada,Seguridad/PS-09.png / .json
+R-02,RF-SEC-02,C-02,"PS-03, PS-04",PS-03: Aprobada; PS-04: Aprobada,Seguridad/PS-03.png / .json; Seguridad/PS-04.png / .json
+R-02,RF-SEC-05,C-05,PS-05,PS-05: Aprobada,Seguridad/PS-05.png / .json
+R-03,RF-SEC-06,C-06,"PS-08, PS-13",PS-08: Parcialmente validada; PS-13: Aprobada,Seguridad/PS-08.png / .json; Seguridad/PS-13.png / .json
+R-04,RF-SEC-04,C-04,PS-07,PS-07: Parcialmente validada,Seguridad/PS-07.png / .json
+R-05,RF-SEC-03,C-03,"PS-06, PS-13",PS-06: Aprobada; PS-13: Aprobada,Seguridad/PS-06.png / .json; Seguridad/PS-13.png / .json
+R-05,RF-SEC-05,C-05,PS-05,PS-05: Aprobada,Seguridad/PS-05.png / .json
+R-05,RF-SEC-06,C-06,"PS-08, PS-13",PS-08: Parcialmente validada; PS-13: Aprobada,Seguridad/PS-08.png / .json; Seguridad/PS-13.png / .json
+R-06,RF-SEC-08,C-08,"PS-10, PS-11",PS-10: Aprobada; PS-11: Parcialmente validada,Seguridad/PS-10.png / .json; Seguridad/PS-11.png / .json

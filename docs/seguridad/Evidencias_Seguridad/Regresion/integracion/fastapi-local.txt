@@ -1,0 +1,27 @@
+INFO:     Started server process [48313]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:19443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208938.0657961}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797208938.086123}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "allowed", "timestamp": 1797208938.101233}
+INFO:     {"actor": "admin@interna", "action": "login", "resource": "admin@interna", "result": "allowed", "timestamp": 1797208938.115307}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "denied", "timestamp": 1797208938.1281989}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208938.1423628}
+INFO:     {"actor": "felipe@interna", "action": "administration", "resource": "accounts", "result": "denied", "timestamp": 1797208938.432905}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "nuevo@interna", "result": "allowed", "timestamp": 1797208938.4461608}
+INFO:     {"actor": "nuevo@interna", "action": "login", "resource": "nuevo@interna", "result": "allowed", "timestamp": 1797208938.4603782}
+INFO:     {"actor": "admin@interna", "action": "disable", "resource": "nuevo@interna", "result": "allowed", "timestamp": 1797208938.463748}
+INFO:     {"actor": "nuevo@interna", "action": "login", "resource": "nuevo@interna", "result": "denied", "timestamp": 1797208938.477792}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "denied", "timestamp": 1797208938.517196}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "denied", "timestamp": 1797208938.529742}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "denied", "timestamp": 1797208938.54191}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "denied", "timestamp": 1797208938.554125}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "denied", "timestamp": 1797208938.565544}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "blocked", "timestamp": 1797208938.566908}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797208938.579007}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208939.592294}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48313]

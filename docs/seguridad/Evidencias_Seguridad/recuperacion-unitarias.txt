@@ -1,0 +1,11 @@
+test_accept_exactly_24_hours (__main__.RecoveryTests.test_accept_exactly_24_hours) ... ok
+test_key_custody_not_inside_backups (__main__.RecoveryTests.test_key_custody_not_inside_backups) ... {"time": 1797209094.288654, "code": "BACKUP_MISSING_OR_OLDER_THAN_24H"}
+{"time": 1797209094.288811, "code": "KEY_INSIDE_BACKUP_DESTINATION"}
+ok
+test_refuse_existing_destination (__main__.RecoveryTests.test_refuse_existing_destination) ... ok
+test_reject_older_than_24_hours_before_writing (__main__.RecoveryTests.test_reject_older_than_24_hours_before_writing) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

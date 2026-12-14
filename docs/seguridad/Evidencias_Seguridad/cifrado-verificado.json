@@ -1,0 +1,28 @@
+[
+  {
+    "volumen": "activo",
+    "properties": {
+      "Checksummed": false,
+      "Compressed": "no",
+      "Encrypted": true,
+      "Kernel Compatible": false,
+      "Partitioned": false,
+      "Software License Agreement": false
+    },
+    "format": "SPRS",
+    "image_type": "CSparseDiskImage"
+  },
+  {
+    "volumen": "respaldos",
+    "properties": {
+      "Checksummed": false,
+      "Compressed": "no",
+      "Encrypted": true,
+      "Kernel Compatible": false,
+      "Partitioned": false,
+      "Software License Agreement": false
+    },
+    "format": "SPRS",
+    "image_type": "CSparseDiskImage"
+  }
+]

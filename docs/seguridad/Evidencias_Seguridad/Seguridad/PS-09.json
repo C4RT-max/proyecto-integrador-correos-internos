@@ -1,0 +1,71 @@
+{
+  "code": "PS-09",
+  "title": "Bloqueo por intentos",
+  "requirement": "07",
+  "control": "07",
+  "subcases": [
+    {
+      "name": "Cinco fallos activan restricción",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "respuestas": [
+          401,
+          401,
+          401,
+          401,
+          401
+        ],
+        "duracion_s": 900.0
+      },
+      "method": "Funciones reales con reloj controlado"
+    },
+    {
+      "name": "Correcta bloqueada; otra cuenta disponible",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "A:429; B:200",
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Antes de 900 s y sin prolongación",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP_equivalente": 429,
+        "limite_s": 1900.0
+      },
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Recuperación a 900 s",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Acceso válido",
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Fallos antiguos no cuentan",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Un fallo vigente",
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Éxito reinicia fallos",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Contador eliminado",
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Intentos alternados desde ambas sedes físicas",
+      "status": "No ejecutada",
+      "expected": "Validación en el entorno previsto en Fase 2",
+      "observed": "Fuera del entorno local disponible.",
+      "method": "No ejecutada"
+    }
+  ],
+  "status": "Parcialmente validada",
+  "observed_at": "2026-12-14T00:50:39.718227+00:00"
+}

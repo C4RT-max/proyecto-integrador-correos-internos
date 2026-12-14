@@ -1,0 +1,83 @@
+{
+  "code": "PS-13",
+  "title": "Protección de copias y claves",
+  "requirement": "03,06",
+  "control": "03,06",
+  "subcases": [
+    {
+      "name": "Respaldo Go cifrado",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "formato": "G9BK1 + nonce + AES-GCM",
+        "bytes": 13339794
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Go rechaza copia alterada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 500,
+        "datos_intactos": true
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Claves privadas fuera del respaldo",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Clave Go separada, 32 bytes, permisos 0600",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "clave ausente",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Rechazo sin crear ni reemplazar destino",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "clave errónea",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Rechazo sin crear ni reemplazar destino",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "copia alterada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Rechazo sin crear ni reemplazar destino",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sin secretos en respaldo cifrado",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Clave y contraseña ausentes del archivo cifrado",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Permisos de cuentas y copias",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Archivos privados 0600; directorios temporales 0700",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Secretos reales en archivos publicables",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "archivos_revisados": 407,
+        "coincidencias": 0,
+        "claves_demo": "Ficticias, identificadas como laboratorio; no credenciales reales"
+      },
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:51.023339+00:00"
+}

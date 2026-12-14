@@ -6,6 +6,7 @@ import (
 	"correos/internal/client"
 	"correos/internal/config"
 	"correos/internal/gui"
+	"crypto/tls"
 	"errors"
 	"log"
 	"net/http"
@@ -41,8 +42,19 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	done := make(chan error, 1)
-	go func() { done <- s.ListenAndServe() }()
-	log.Printf("Interfaz: http://%s (solo en este equipo); servidor: %s", address, c.ServerURL)
+	scheme := "http"
+	cert, key := os.Getenv("GUI_TLS_CERT"), os.Getenv("GUI_TLS_KEY")
+	if cert != "" || key != "" {
+		if cert == "" || key == "" {
+			log.Fatal("Configure GUI_TLS_CERT y GUI_TLS_KEY juntos")
+		}
+		scheme = "https"
+		s.TLSConfig = &tls.Config{MinVersion: tls.VersionTLS13}
+		go func() { done <- s.ListenAndServeTLS(cert, key) }()
+	} else {
+		go func() { done <- s.ListenAndServe() }()
+	}
+	log.Printf("Interfaz: %s://%s (solo en este equipo); servidor: %s", scheme, address, c.ServerURL)
 	select {
 	case e = <-done:
 		if !errors.Is(e, http.ErrServerClosed) {

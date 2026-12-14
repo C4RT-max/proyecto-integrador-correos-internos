@@ -1,0 +1,29 @@
+INFO:     Started server process [48334]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:29443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "denied", "timestamp": 1797208941.6817229}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208941.694973}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797208941.7299469}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208941.9474182}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48334]
+INFO:     Started server process [48344]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:29443 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48344]
+INFO:     Started server process [48345]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:29443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797208943.168743}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48345]

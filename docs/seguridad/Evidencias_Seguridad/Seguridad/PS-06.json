@@ -1,0 +1,71 @@
+{
+  "code": "PS-06",
+  "title": "Almacenamiento de credenciales",
+  "requirement": "03",
+  "control": "03",
+  "subcases": [
+    {
+      "name": "Argon2id y parámetros",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "algorithm": "Argon2id",
+        "version": 19,
+        "memory_KiB": 19456,
+        "iterations": 2,
+        "parallelism": 1
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sales y hashes individuales",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "sales_distintas": true,
+        "hashes_distintos": true,
+        "salt_bytes": 16
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Verificación contra hash persistente",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": 200,
+        "login_seconds": 0.013657
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Validación no refleja contraseña",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": [
+        422,
+        {
+          "detail": "Solicitud inválida"
+        }
+      ],
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sin contraseña legible",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "0 coincidencias en almacén, logs y respuestas redactadas; la respuesta de validación no refleja entrada",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Sin contraseña en copia restaurada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "0 coincidencias; hashes Argon2id restaurados",
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:51.082355+00:00",
+  "screenshot_sha256": "656117463bc0257e74ca774d59ad05b43f4147942b0a2518044727cb685d78f7"
+}

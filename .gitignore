@@ -16,3 +16,15 @@ runtime/
 # Caché local de compilación y sesiones de evaluación privadas
 go-cache/
 evaluation-data/
+
+# Seguridad: solo evidencias redactadas; nunca firmas o volúmenes privados
+**/privado/
+**/Firmas_Grupo9_Privado/
+**/ENTREGA_CANVAS/
+*.sparseimage
+*.sparsebundle/
+*.pass
+*.g9
+*.aes
+*backup-private.json
+*config.private.json

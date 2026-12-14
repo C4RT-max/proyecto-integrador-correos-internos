@@ -1,0 +1,128 @@
+{
+  "code": "PS-12",
+  "title": "Sesiones y rutas protegidas",
+  "requirement": "01",
+  "control": "01",
+  "subcases": [
+    {
+      "name": "Ocho rutas: sin sesión",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": [
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
+        ]
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Ocho rutas: inventada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": [
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
+        ]
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Ocho rutas: cerrada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": [
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
+        ]
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Ocho rutas: deshabilitada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": [
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401,
+          401
+        ]
+      },
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Rechazos sin cambios",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Almacén idéntico",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Inactividad 1800 s",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Sesión denegada al límite",
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Duración absoluta 28800 s",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Actividad no extiende el límite absoluto",
+      "method": "Reloj controlado"
+    },
+    {
+      "name": "Sesiones almacenadas como hash",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Identificadores SHA-256 en memoria; no tokens completos",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Validador no disponible",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "HTTP": [
+          503,
+          503,
+          503,
+          503,
+          503,
+          503,
+          503,
+          503
+        ]
+      },
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:46.218275+00:00"
+}

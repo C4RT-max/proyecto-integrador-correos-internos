@@ -146,7 +146,11 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	if r.Method == "POST" {
-		if o := r.Header.Get("Origin"); o != "" && o != "http://"+a.host {
+		scheme := "http"
+		if r.TLS != nil {
+			scheme = "https"
+		}
+		if o := r.Header.Get("Origin"); o != "" && o != scheme+"://"+a.host {
 			http.Error(w, "Origen no autorizado", 403)
 			return
 		}

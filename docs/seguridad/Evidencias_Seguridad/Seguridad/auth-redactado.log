@@ -1,0 +1,89 @@
+INFO:     Started server process [49216]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:49443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "denied", "timestamp": 1797209437.4952068}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209437.584606}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209437.641252}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797209437.654311}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "allowed", "timestamp": 1797209437.6667469}
+INFO:     {"actor": "admin@interna", "action": "login", "resource": "admin@interna", "result": "allowed", "timestamp": 1797209437.680161}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "deshabilitada@interna", "result": "allowed", "timestamp": 1797209437.777129}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "saluno@interna", "result": "allowed", "timestamp": 1797209437.790763}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "saldos@interna", "result": "allowed", "timestamp": 1797209437.8041239}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "perfil@interna", "result": "allowed", "timestamp": 1797209437.817788}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "tasa@interna", "result": "allowed", "timestamp": 1797209437.831198}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "temporal@interna", "result": "allowed", "timestamp": 1797209437.844853}
+INFO:     {"actor": "admin@interna", "action": "disable", "resource": "deshabilitada@interna", "result": "allowed", "timestamp": 1797209437.8473768}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "denied", "timestamp": 1797209437.8597498}
+INFO:     {"actor": "inexistente@interna", "action": "login", "resource": "inexistente@interna", "result": "denied", "timestamp": 1797209437.8723688}
+INFO:     {"actor": "deshabilitada@interna", "action": "login", "resource": "deshabilitada@interna", "result": "denied", "timestamp": 1797209437.885188}
+INFO:     {"actor": "felipe@interna", "action": "administration", "resource": "accounts", "result": "denied", "timestamp": 1797209438.280683}
+INFO:     {"actor": "felipe@interna", "action": "administration", "resource": "accounts", "result": "denied", "timestamp": 1797209438.282476}
+INFO:     {"actor": "felipe@interna", "action": "administration", "resource": "accounts", "result": "denied", "timestamp": 1797209438.2843678}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "autorizada@interna", "result": "allowed", "timestamp": 1797209438.2971468}
+INFO:     {"actor": "perfil@interna", "action": "login", "resource": "perfil@interna", "result": "allowed", "timestamp": 1797209438.3101718}
+INFO:     {"actor": "admin@interna", "action": "role", "resource": "perfil@interna", "result": "allowed", "timestamp": 1797209438.312482}
+INFO:     {"actor": "admin@interna", "action": "role", "resource": "perfil@interna", "result": "allowed", "timestamp": 1797209438.3159292}
+INFO:     {"actor": "perfil@interna", "action": "administration", "resource": "accounts", "result": "denied", "timestamp": 1797209438.3190851}
+INFO:     {"actor": "admin@interna", "action": "disable", "resource": "autorizada@interna", "result": "allowed", "timestamp": 1797209438.320842}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "igual1@interna", "result": "allowed", "timestamp": 1797209438.4083}
+INFO:     {"actor": "admin@interna", "action": "create", "resource": "igual2@interna", "result": "allowed", "timestamp": 1797209438.421661}
+INFO:     {"actor": "igual1@interna", "action": "login", "resource": "igual1@interna", "result": "allowed", "timestamp": 1797209438.435313}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209438.579499}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209439.1379032}
+INFO:     {"actor": "tasa@interna", "action": "login", "resource": "tasa@interna", "result": "allowed", "timestamp": 1797209440.210201}
+INFO:     {"actor": "temporal@interna", "action": "login", "resource": "temporal@interna", "result": "allowed", "timestamp": 1797209445.618382}
+INFO:     {"actor": "admin@interna", "action": "disable", "resource": "temporal@interna", "result": "allowed", "timestamp": 1797209445.620886}
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209445.633852}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49216]
+INFO:     Started server process [49259]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:49443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209446.177373}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797209446.192232}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "allowed", "timestamp": 1797209446.2053492}
+INFO:     {"actor": "admin@interna", "action": "login", "resource": "admin@interna", "result": "allowed", "timestamp": 1797209446.217942}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49259]
+INFO:     Started server process [49260]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:49443 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49260]
+INFO:     Started server process [49264]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:49443 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49264]
+INFO:     Started server process [49267]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:49443 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49267]
+INFO:     Started server process [49269]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on https://127.0.0.1:49443 (Press CTRL+C to quit)
+INFO:     {"actor": "martin@interna", "action": "login", "resource": "martin@interna", "result": "allowed", "timestamp": 1797209450.643633}
+INFO:     {"actor": "kevin@interna", "action": "login", "resource": "kevin@interna", "result": "allowed", "timestamp": 1797209450.65698}
+INFO:     {"actor": "felipe@interna", "action": "login", "resource": "felipe@interna", "result": "allowed", "timestamp": 1797209450.669708}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [49269]

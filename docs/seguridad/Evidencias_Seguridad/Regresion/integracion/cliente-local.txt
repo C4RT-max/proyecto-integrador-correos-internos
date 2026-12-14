@@ -1,0 +1,50 @@
+CORREOS INTERNOS | Grupo 9
+Usuario (0 para salir): Contraseña (entrada no interactiva): Sesión iniciada
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: Error: opción inválida
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: [No leído] f9ad089ebe4c36ddd9a00058f5b7a5cc | kevin@interna -> martin@interna | Prueba
+[No leído] f17c48dc98a6763de8dde2339d37a223 | kevin@interna -> martin@interna | Prueba
+[No leído] 52c1d0f9dbd32e2dd472175dab73785c | kevin@interna -> martin@interna | Prueba
+[No leído] a7fbe3a02a62f1ab58b9b9f1bae369a9 | kevin@interna -> martin@interna | Prueba
+[No leído] 9c880c7b3cf641b9f6f404c2967e12f5 | kevin@interna -> martin@interna | Prueba
+[No leído] a6f57c0211eb93791c0cf0e84001f2e4 | kevin@interna -> martin@interna | Prueba
+[No leído] f85be79e5484ac35d0b0f3c363f6ba4e | kevin@interna -> martin@interna | Prueba
+[No leído] 73c7bc1d626abc9b8045077d06c5c33d | kevin@interna -> martin@interna | Prueba
+[No leído] 4fc90a037761ad4cda9482a93802ff12 | kevin@interna -> martin@interna | Prueba
+[No leído] c49c6ad30297ddbcf3b8f0cdab47769d | kevin@interna -> martin@interna | Prueba
+[No leído] 5032769a0cd2602b947790396a240c72 | kevin@interna -> martin@interna | Prueba
+[No leído] 95fba73a95e8eec843cf6b8397a1c471 | kevin@interna -> martin@interna | Prueba
+[No leído] 98721ed4bda9830d11574830bfe8f0f5 | kevin@interna -> martin@interna | Prueba
+[No leído] e1106dba6fcf9e224a60d98b45506714 | kevin@interna -> martin@interna | Prueba
+[No leído] 6cf102711b69a9eaf61fbc25ce11eff0 | kevin@interna -> martin@interna | Prueba
+[No leído] 112e9c48e87e61a7b6f3ed38e29a30e6 | kevin@interna -> martin@interna | Prueba
+[No leído] 2c55fe16b9471e7f1accfea38b330ca8 | kevin@interna -> martin@interna | Prueba
+[No leído] 5b24021a993a983685966d9196dde817 | kevin@interna -> martin@interna | Prueba
+[No leído] 6305ab80d29649e1089ef72c67df25aa | kevin@interna -> martin@interna | Prueba
+[No leído] 7287448ba40f1364e02fcf1afad15ad3 | kevin@interna -> martin@interna | Prueba
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: 292697cbe74a93df4850dec0c7a27902 | martin@interna -> kevin@interna | Prueba
+bb66552c4f3637578da642666285d717 | martin@interna -> kevin@interna | Prueba
+dc4d9cd054d74a7c6ce3ff95480b3d54 | martin@interna -> kevin@interna | Prueba
+1ac01f3f59350e3a03c9b6144775f4f0 | martin@interna -> kevin@interna | Prueba
+e30901cfd468da84fa72333a6e0da47a | martin@interna -> kevin@interna | Prueba
+c67cc9f39f4dfc7f3a361910da0e6e5f | martin@interna -> kevin@interna | Prueba
+b9872c84b807dc8c2aa552875e3fb46b | martin@interna -> kevin@interna,felipe@interna | Lectura
+9ed83a43763cc9c39b65bd27dd813c9e | martin@interna -> kevin@interna | Prueba
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: ID del mensaje: De: martin@interna
+Asunto: Prueba
+Mensaje de prueba
+Adjunto 0: hola.txt
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: ID del mensaje: Número de adjunto (desde 0): Error: número inválido
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: ID del mensaje: Número de adjunto (desde 0): Descargado: hola.txt
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: Destinatarios separados por coma: Asunto: Mensaje: Ruta de adjunto (vacío si ninguno): Enviado: cd5a195efe2fb784aabd7578a073d361
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: ID del mensaje: Copia eliminada
+1 Bandeja | 2 Enviados | 3 Leer | 4 Enviar | 5 Eliminar copia | 6 Descargar | 7 Cerrar sesión | 0 Salir
+Opción: Sesión cerrada
+Usuario (0 para salir): 

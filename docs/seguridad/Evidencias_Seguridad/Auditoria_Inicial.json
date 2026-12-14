@@ -1,0 +1,19 @@
+{
+  "base_commit": "45218fd10ce27a692c9845c823a23126d05446c3",
+  "auth_inspeccion_real": {
+    "algoritmo": "PBKDF2-HMAC-SHA256",
+    "iteraciones": 600000,
+    "sal_bytes": 16,
+    "hash_bytes": 32,
+    "cuentas_persistentes": false,
+    "token_completo_en_memoria": true,
+    "ruta_cambio_perfil": false
+  },
+  "revision_codigo": {
+    "respaldo_correo": "JSON sin cifrado; no incluye cuentas de FastAPI",
+    "TLS_minimo": "1.2",
+    "programacion_correo": "Renovación a las 23 h, revisión cada hora",
+    "interfaz_local": "HTTP en loopback"
+  },
+  "valores_sensibles": "No se exportan contraseñas, hashes, sales ni sesiones."
+}

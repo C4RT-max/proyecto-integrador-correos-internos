@@ -1,0 +1,101 @@
+﻿Caso,Subcaso,Estado,Esperado,Observado,Método
+PS-01,Ingreso de martin,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""sesion_emitida"": true}",HTTP real / inspección controlada
+PS-01,Ingreso de kevin,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""sesion_emitida"": true}",HTTP real / inspección controlada
+PS-01,Ingreso de felipe,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""sesion_emitida"": true}",HTTP real / inspección controlada
+PS-01,Ingreso de admin,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""sesion_emitida"": true}",HTTP real / inspección controlada
+PS-01,Bandeja propia,Aprobada,Se cumple la condición de aceptación,"""HTTP 200; bandeja de A""",HTTP real / inspección controlada
+PS-01,Repetición desde cada sede física,No ejecutada,Validación en el entorno previsto en Fase 2,"""Fuera del entorno local disponible.""",No ejecutada
+PS-02,Clave incorrecta,Aprobada,Se cumple la condición de aceptación,"[401, {""detail"": ""Credenciales inválidas""}]",HTTP real / inspección controlada
+PS-02,Cuenta inexistente,Aprobada,Se cumple la condición de aceptación,"[401, {""detail"": ""Credenciales inválidas""}]",HTTP real / inspección controlada
+PS-02,Cuenta deshabilitada,Aprobada,Se cumple la condición de aceptación,"[401, {""detail"": ""Credenciales inválidas""}]",HTTP real / inspección controlada
+PS-02,Mensaje genérico idéntico,Aprobada,Se cumple la condición de aceptación,"{""detail"": ""Credenciales inválidas""}",HTTP real / inspección controlada
+PS-03,Lectura A,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200}",HTTP real / inspección controlada
+PS-03,Descarga A,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""bytes_iguales"": true}",HTTP real / inspección controlada
+PS-03,Lectura B,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200}",HTTP real / inspección controlada
+PS-03,Descarga B,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""bytes_iguales"": true}",HTTP real / inspección controlada
+PS-03,GET tercero 91b7c1b69f540e32baa8bddd8c7051dd,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 403, ""respuesta"": {""error"": ""acceso denegado""}}",HTTP real / inspección controlada
+PS-03,GET tercero 0,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 403, ""respuesta"": {""error"": ""acceso denegado""}}",HTTP real / inspección controlada
+PS-03,DELETE tercero 91b7c1b69f540e32baa8bddd8c7051dd,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 403, ""respuesta"": {""error"": ""acceso denegado""}}",HTTP real / inspección controlada
+PS-03,Sin mutaciones de C,Aprobada,Se cumple la condición de aceptación,"""Archivo de datos idéntico tras los tres rechazos""",HTTP real / inspección controlada
+PS-04,B elimina,Aprobada,Se cumple la condición de aceptación,"""HTTP 200""",HTTP real / inspección controlada
+PS-04,B no recupera ,Aprobada,Se cumple la condición de aceptación,"""HTTP 404""",HTTP real / inspección controlada
+PS-04,B no recupera /attachments/0,Aprobada,Se cumple la condición de aceptación,"""HTTP 404""",HTTP real / inspección controlada
+PS-04,A conserva adjunto,Aprobada,Se cumple la condición de aceptación,"""Bytes originales conservados""",HTTP real / inspección controlada
+PS-05,Empleado POST,Aprobada,Se cumple la condición de aceptación,"""HTTP 403; estado administrativo no autorizado""",HTTP real / inspección controlada
+PS-05,Empleado DELETE,Aprobada,Se cumple la condición de aceptación,"""HTTP 403; estado administrativo no autorizado""",HTTP real / inspección controlada
+PS-05,Empleado PATCH,Aprobada,Se cumple la condición de aceptación,"""HTTP 403; estado administrativo no autorizado""",HTTP real / inspección controlada
+PS-05,Alta autorizada,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 201, ""cuenta_creada"": ""autorizada@interna""}",HTTP real / inspección controlada
+PS-05,Rol vigente admin,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""perfil_consultado"": ""admin""}",HTTP real / inspección controlada
+PS-05,Rol vigente employee,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""perfil_consultado"": ""employee""}",HTTP real / inspección controlada
+PS-05,Privilegio retirado en sesión anterior,Aprobada,Se cumple la condición de aceptación,"""HTTP 403""",HTTP real / inspección controlada
+PS-05,Baja autorizada,Aprobada,Se cumple la condición de aceptación,"""HTTP 200""",HTTP real / inspección controlada
+PS-05,Administrador no lee mensaje ajeno,Aprobada,Se cumple la condición de aceptación,"""HTTP 403""",HTTP real / inspección controlada
+PS-05,Sin consulta de contraseñas,Aprobada,Se cumple la condición de aceptación,"""HTTP 404; ruta inexistente""",HTTP real / inspección controlada
+PS-05,Auditoría administrativa,Aprobada,Se cumple la condición de aceptación,"""Actor, acción, recurso, fecha y resultado registrados sin credenciales""",HTTP real / inspección controlada
+PS-06,Argon2id y parámetros,Aprobada,Se cumple la condición de aceptación,"{""algorithm"": ""Argon2id"", ""version"": 19, ""memory_KiB"": 19456, ""iterations"": 2, ""parallelism"": 1}",HTTP real / inspección controlada
+PS-06,Sales y hashes individuales,Aprobada,Se cumple la condición de aceptación,"{""sales_distintas"": true, ""hashes_distintos"": true, ""salt_bytes"": 16}",HTTP real / inspección controlada
+PS-06,Verificación contra hash persistente,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""login_seconds"": 0.013657}",HTTP real / inspección controlada
+PS-06,Validación no refleja contraseña,Aprobada,Se cumple la condición de aceptación,"[422, {""detail"": ""Solicitud inválida""}]",HTTP real / inspección controlada
+PS-06,Sin contraseña legible,Aprobada,Se cumple la condición de aceptación,"""0 coincidencias en almacén, logs y respuestas redactadas; la respuesta de validación no refleja entrada""",HTTP real / inspección controlada
+PS-06,Sin contraseña en copia restaurada,Aprobada,Se cumple la condición de aceptación,"""0 coincidencias; hashes Argon2id restaurados""",HTTP real / inspección controlada
+PS-07,Negociación FastAPI,Aprobada,Se cumple la condición de aceptación,"""TLSv1.3""",HTTP real / inspección controlada
+PS-07,Rechazo TLS 1.2 FastAPI,Aprobada,Se cumple la condición de aceptación,"""Negociación anterior a TLS 1.3 rechazada""",HTTP real / inspección controlada
+PS-07,Negociación Go,Aprobada,Se cumple la condición de aceptación,"""TLSv1.3""",HTTP real / inspección controlada
+PS-07,Rechazo TLS 1.2 Go,Aprobada,Se cumple la condición de aceptación,"""Negociación anterior a TLS 1.3 rechazada""",HTTP real / inspección controlada
+PS-07,Negociación GUI,Aprobada,Se cumple la condición de aceptación,"""TLSv1.3""",HTTP real / inspección controlada
+PS-07,Rechazo TLS 1.2 GUI,Aprobada,Se cumple la condición de aceptación,"""Negociación anterior a TLS 1.3 rechazada""",HTTP real / inspección controlada
+PS-07,Formulario HTTPS con origen válido,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""formulario_aceptado"": true}",HTTP real / inspección controlada
+PS-07,CA no confiable,Aprobada,Se cumple la condición de aceptación,"""SSLError de verificación""",HTTP real / inspección controlada
+PS-07,nombre incorrecto,Aprobada,Se cumple la condición de aceptación,"""Verificación de certificado rechazada antes de petición de aplicación""",HTTP real / inspección controlada
+PS-07,certificado vencido,Aprobada,Se cumple la condición de aceptación,"""Verificación de certificado rechazada antes de petición de aplicación""",HTTP real / inspección controlada
+PS-07,HTTP plano no ejecuta operación,Aprobada,Se cumple la condición de aceptación,"""Canal sin TLS rechazado""",HTTP real / inspección controlada
+PS-07,Bytes cifrados de descarga,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 200, ""bytes_capturados"": 3547, ""tipo"": ""Flujo TCP local, no PCAP""}",HTTP real / inspección controlada
+PS-07,Registro TLS alterado,Aprobada,Se cumple la condición de aceptación,"{""registro_alterado"": true, ""rechazo"": true, ""almacen_sin_cambios"": true}",HTTP real / inspección controlada
+PS-07,Captura de login y envío cifrados,Aprobada,Se cumple la condición de aceptación,"{""login_HTTP"": 200, ""envio_HTTP"": 201, ""bytes_capturados"": 8759, ""marcadores_legibles"": false}",HTTP real / inspección controlada
+PS-07,Captura entre dos sedes físicas,No ejecutada,Validación en el entorno previsto en Fase 2,"""Fuera del entorno local disponible.""",No ejecutada
+PS-08,Usuario común backup,Aprobada,Se cumple la condición de aceptación,"""HTTP 403""",HTTP real / inspección controlada
+PS-08,Usuario común restore,Aprobada,Se cumple la condición de aceptación,"""HTTP 403""",HTTP real / inspección controlada
+PS-08,Administrador crea copia de correo,Aprobada,Se cumple la condición de aceptación,"""HTTP 200""",HTTP real / inspección controlada
+PS-08,Copia conjunta automática verificada,Aprobada,Se cumple la condición de aceptación,"""AES-256-GCM; datos y permisos comparados con fuente detenida; servicios reiniciados""",HTTP real / inspección controlada
+PS-08,Programación a 12 horas,Aprobada,Se cumple la condición de aceptación,"""43199 s: sin copia; 43200 s: copia conjunta real y reinicio""",Reloj controlado del programador; copia y servicios reales
+PS-08,Alertas de fallo y antigüedad,Aprobada,Se cumple la condición de aceptación,"""Alertas persistentes: copia mayor de 24 h y clave ausente; servicios reiniciados""",Reloj controlado; fallo real de acceso a clave
+PS-08,Destino y custodia separados,Aprobada,Se cumple la condición de aceptación,"{""origen_y_destino_dispositivos_distintos"": true, ""clave_fuera_de_copia"": true, ""discos_fisicos_distintos"": false}",HTTP real / inspección controlada
+PS-08,Restauración conjunta aislada,Aprobada,Se cumple la condición de aceptación,"{""cuentas"": 13, ""mensajes"": 23, ""datos_y_permisos_iguales"": true}",HTTP real / inspección controlada
+PS-08,Antigüedad y recuperación,Aprobada,Se cumple la condición de aceptación,"{""edad_s"": 1.464424, ""recuperacion_s"": 0.255565}",HTTP real / inspección controlada
+PS-08,Sesión antigua invalidada,Aprobada,Se cumple la condición de aceptación,"""HTTP 401 después del reinicio aislado""",HTTP real / inspección controlada
+PS-08,Cuentas y permisos restaurados,Aprobada,Se cumple la condición de aceptación,"""A 200; B conserva ocultación 404; C denegado 403""",HTTP real / inspección controlada
+PS-08,Adjunto restaurado íntegro,Aprobada,Se cumple la condición de aceptación,"""Bytes idénticos al original""",HTTP real / inspección controlada
+PS-08,Recuperación completa medida,Aprobada,Se cumple la condición de aceptación,"{""segundos"": 1.231154, ""incluye"": [""detención"", ""descifrado"", ""restauración"", ""reinicio"", ""validación de cuentas, permisos, sesiones y adjunto""]}",HTTP real / inspección controlada
+PS-08,Operación continua durante 24 horas y copia en un disco físico independiente,No ejecutada,Validación en el entorno previsto en Fase 2,"""Fuera del entorno local disponible.""",No ejecutada
+PS-09,Cinco fallos activan restricción,Aprobada,Se cumple la condición de aceptación,"{""respuestas"": [401, 401, 401, 401, 401], ""duracion_s"": 900.0}",Funciones reales con reloj controlado
+PS-09,Correcta bloqueada; otra cuenta disponible,Aprobada,Se cumple la condición de aceptación,"""A:429; B:200""",Reloj controlado
+PS-09,Antes de 900 s y sin prolongación,Aprobada,Se cumple la condición de aceptación,"{""HTTP_equivalente"": 429, ""limite_s"": 1900.0}",Reloj controlado
+PS-09,Recuperación a 900 s,Aprobada,Se cumple la condición de aceptación,"""Acceso válido""",Reloj controlado
+PS-09,Fallos antiguos no cuentan,Aprobada,Se cumple la condición de aceptación,"""Un fallo vigente""",Reloj controlado
+PS-09,Éxito reinicia fallos,Aprobada,Se cumple la condición de aceptación,"""Contador eliminado""",Reloj controlado
+PS-09,Intentos alternados desde ambas sedes físicas,No ejecutada,Validación en el entorno previsto en Fase 2,"""Fuera del entorno local disponible.""",No ejecutada
+PS-10,10000000 bytes acumulados,Aprobada,Se cumple la condición de aceptación,"{""bytes"": 10000000, ""HTTP"": 201, ""mensajes_antes"": 2, ""mensajes_despues"": 3}",HTTP real / inspección controlada
+PS-10,10000001 bytes acumulados,Aprobada,Se cumple la condición de aceptación,"{""bytes"": 10000001, ""HTTP"": 400, ""mensajes_antes"": 3, ""mensajes_despues"": 3}",HTTP real / inspección controlada
+PS-10,Sin temporales de rechazo,Aprobada,Se cumple la condición de aceptación,"""No quedan archivos temporales""",HTTP real / inspección controlada
+PS-11,21 peticiones concurrentes,Aprobada,Se cumple la condición de aceptación,"{""aceptadas"": 20, ""rechazadas"": 1, ""nuevos_mensajes"": 20}",HTTP real / inspección controlada
+PS-11,Integridad y disponibilidad,Aprobada,Se cumple la condición de aceptación,"""Mensajes previos intactos; B consulta HTTP 200""",HTTP real / inspección controlada
+PS-11,Vencimiento a 60 s y aislamiento,Aprobada,Se cumple la condición de aceptación,"""=== RUN   TestRateWindowAndUserIsolation\n    service_test.go:74: 20 accepted; 21 denied; another sender accepted; 59.999999999s denied; 60s accepted (controlled clock)\n--- PASS: TestRateWindowAndUserIsolation (0.11s)\nPASS\nok  \tcorreos/internal/mail\t0.473s\n""",Prueba Go real con reloj inyectado
+PS-11,Concurrencia desde clientes de ambas sedes físicas,No ejecutada,Validación en el entorno previsto en Fase 2,"""Fuera del entorno local disponible.""",No ejecutada
+PS-12,Ocho rutas: sin sesión,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": [401, 401, 401, 401, 401, 401, 401, 401]}",HTTP real / inspección controlada
+PS-12,Ocho rutas: inventada,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": [401, 401, 401, 401, 401, 401, 401, 401]}",HTTP real / inspección controlada
+PS-12,Ocho rutas: cerrada,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": [401, 401, 401, 401, 401, 401, 401, 401]}",HTTP real / inspección controlada
+PS-12,Ocho rutas: deshabilitada,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": [401, 401, 401, 401, 401, 401, 401, 401]}",HTTP real / inspección controlada
+PS-12,Rechazos sin cambios,Aprobada,Se cumple la condición de aceptación,"""Almacén idéntico""",HTTP real / inspección controlada
+PS-12,Inactividad 1800 s,Aprobada,Se cumple la condición de aceptación,"""Sesión denegada al límite""",Reloj controlado
+PS-12,Duración absoluta 28800 s,Aprobada,Se cumple la condición de aceptación,"""Actividad no extiende el límite absoluto""",Reloj controlado
+PS-12,Sesiones almacenadas como hash,Aprobada,Se cumple la condición de aceptación,"""Identificadores SHA-256 en memoria; no tokens completos""",HTTP real / inspección controlada
+PS-12,Validador no disponible,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": [503, 503, 503, 503, 503, 503, 503, 503]}",HTTP real / inspección controlada
+PS-13,Respaldo Go cifrado,Aprobada,Se cumple la condición de aceptación,"{""formato"": ""G9BK1 + nonce + AES-GCM"", ""bytes"": 13339794}",HTTP real / inspección controlada
+PS-13,Go rechaza copia alterada,Aprobada,Se cumple la condición de aceptación,"{""HTTP"": 500, ""datos_intactos"": true}",HTTP real / inspección controlada
+PS-13,Claves privadas fuera del respaldo,Aprobada,Se cumple la condición de aceptación,"""Clave Go separada, 32 bytes, permisos 0600""",HTTP real / inspección controlada
+PS-13,clave ausente,Aprobada,Se cumple la condición de aceptación,"""Rechazo sin crear ni reemplazar destino""",HTTP real / inspección controlada
+PS-13,clave errónea,Aprobada,Se cumple la condición de aceptación,"""Rechazo sin crear ni reemplazar destino""",HTTP real / inspección controlada
+PS-13,copia alterada,Aprobada,Se cumple la condición de aceptación,"""Rechazo sin crear ni reemplazar destino""",HTTP real / inspección controlada
+PS-13,Sin secretos en respaldo cifrado,Aprobada,Se cumple la condición de aceptación,"""Clave y contraseña ausentes del archivo cifrado""",HTTP real / inspección controlada
+PS-13,Permisos de cuentas y copias,Aprobada,Se cumple la condición de aceptación,"""Archivos privados 0600; directorios temporales 0700""",HTTP real / inspección controlada
+PS-13,Secretos reales en archivos publicables,Aprobada,Se cumple la condición de aceptación,"{""archivos_revisados"": 407, ""coincidencias"": 0, ""claves_demo"": ""Ficticias, identificadas como laboratorio; no credenciales reales""}",HTTP real / inspección controlada

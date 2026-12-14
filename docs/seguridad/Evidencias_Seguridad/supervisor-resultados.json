@@ -1,0 +1,9 @@
+{
+  "supervisor_real": "Aprobado",
+  "copia_inicial_verificada": true,
+  "copia_programada_tras_reinicio": true,
+  "estado_temporal": "Estado previo adelantado 43201 s; no espera física de 12 h",
+  "sesion_previa_HTTP": 401,
+  "GUI_HTTPS_HTTP": 200,
+  "sin_datos_secretos": true
+}

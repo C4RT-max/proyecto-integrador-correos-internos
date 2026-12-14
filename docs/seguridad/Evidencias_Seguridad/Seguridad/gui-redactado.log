@@ -1,0 +1,2 @@
+2026/12/13 19:50:37 Interfaz: https://127.0.0.1:48080 (solo en este equipo); servidor: https://127.0.0.1:48443
+2026/12/13 19:50:38 http: TLS handshake error from 127.0.0.1:53499: tls: client offered only unsupported versions: [303 302 301]

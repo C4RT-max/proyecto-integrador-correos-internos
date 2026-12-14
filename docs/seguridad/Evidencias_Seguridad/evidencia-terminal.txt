@@ -1,0 +1,16 @@
+POST /auth/login martin HTTP 200 sesión oculta
+POST /auth/login felipe HTTP 200 sesión oculta
+POST /auth/login admin HTTP 200 sesión oculta
+Credencial incorrecta: 401 {'detail': 'Credenciales inválidas'}
+POST 58443/messages => HTTP 201
+GET 58443/messages/9da5ec632661de4cc10a02507bd6a30f => HTTP 200
+GET 58443/messages/9da5ec632661de4cc10a02507bd6a30f => HTTP 403
+POST 59443/auth/admin/users => HTTP 201
+POST 59443/auth/admin/users => HTTP 403
+INSPECCIÓN REAL DE ALMACENAMIENTO (valores sensibles ocultos)
+password_hash: $argon2id$v=19$m=19456,t=2,p=1$[sal oculta]$[hash oculto]
+Sal: 16 bytes; sales distintas: True ; hashes distintos: True
+Almacén activo: 0o600
+Código verificado:
+PASSWORD_HASHER = PasswordHasher(memory_cost=19456, time_cost=2, parallelism=1, salt_len=16, hash_len=32, type=Type.ID)
+Supervisor: {'supervisor_real': 'Aprobado', 'copia_inicial_verificada': True, 'copia_programada_tras_reinicio': True, 'estado_temporal': 'Estado previo adelantado 43201 s; no espera física de 12 h', 'sesion_previa_HTTP': 401, 'GUI_HTTPS_HTTP': 200, 'sin_datos_secretos': True}

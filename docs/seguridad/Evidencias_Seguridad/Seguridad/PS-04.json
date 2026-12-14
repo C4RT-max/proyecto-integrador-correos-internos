@@ -1,0 +1,38 @@
+{
+  "code": "PS-04",
+  "title": "Eliminación de copia propia",
+  "requirement": "02",
+  "control": "02",
+  "subcases": [
+    {
+      "name": "B elimina",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 200",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "B no recupera ",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 404",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "B no recupera /attachments/0",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "HTTP 404",
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "A conserva adjunto",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": "Bytes originales conservados",
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:38.220827+00:00"
+}

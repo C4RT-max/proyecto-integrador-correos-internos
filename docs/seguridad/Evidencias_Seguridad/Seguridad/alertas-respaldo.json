@@ -1,0 +1,14 @@
+[
+  {
+    "time": 100000.0,
+    "code": "BACKUP_MISSING_OR_OLDER_THAN_24H"
+  },
+  {
+    "time": 229601.0,
+    "code": "BACKUP_MISSING_OR_OLDER_THAN_24H"
+  },
+  {
+    "time": 229601.0,
+    "code": "BACKUP_FAILED_FileNotFoundError"
+  }
+]

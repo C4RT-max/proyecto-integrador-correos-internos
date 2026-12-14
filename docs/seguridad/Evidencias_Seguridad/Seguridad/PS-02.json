@@ -1,0 +1,55 @@
+{
+  "code": "PS-02",
+  "title": "Rechazo de credenciales",
+  "requirement": "01",
+  "control": "01",
+  "subcases": [
+    {
+      "name": "Clave incorrecta",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": [
+        401,
+        {
+          "detail": "Credenciales inválidas"
+        }
+      ],
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Cuenta inexistente",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": [
+        401,
+        {
+          "detail": "Credenciales inválidas"
+        }
+      ],
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Cuenta deshabilitada",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": [
+        401,
+        {
+          "detail": "Credenciales inválidas"
+        }
+      ],
+      "method": "HTTP real / inspección controlada"
+    },
+    {
+      "name": "Mensaje genérico idéntico",
+      "status": "Aprobada",
+      "expected": "Se cumple la condición de aceptación",
+      "observed": {
+        "detail": "Credenciales inválidas"
+      },
+      "method": "HTTP real / inspección controlada"
+    }
+  ],
+  "status": "Aprobada",
+  "observed_at": "2026-12-14T00:50:37.885551+00:00"
+}

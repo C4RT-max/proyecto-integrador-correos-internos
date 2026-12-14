@@ -1,0 +1,10 @@
+2026/12/13 19:50:36 Servidor HTTPS 127.0.0.1:48443; datos privados /Users/c4rt/Documents/Codex/2026-12-11/necesito-que-completes-definitivamente-nuestro-proyecto/work/seguridad/cierre/montaje-activo/g9-security-al_tc7n_/mail.json
+2026/12/13 19:50:38 http: TLS handshake error from 127.0.0.1:53497: tls: client offered only unsupported versions: [303 302 301]
+2026/12/13 19:50:38 http: TLS handshake error from 127.0.0.1:53501: local error: tls: bad record MAC
+2026/12/13 19:50:38 http: TLS handshake error from 127.0.0.1:53506: client sent an HTTP request to an HTTPS server
+2026/12/13 19:50:38 http: TLS handshake error from 127.0.0.1:53507: client sent an HTTP request to an HTTPS server
+2026/12/13 19:50:38 http: TLS handshake error from 127.0.0.1:53511: local error: tls: bad record MAC
+2026/12/13 19:50:47 Servidor HTTPS 127.0.0.1:48443; datos privados /Users/c4rt/Documents/Codex/2026-12-11/necesito-que-completes-definitivamente-nuestro-proyecto/work/seguridad/cierre/montaje-activo/g9-security-al_tc7n_/mail.json
+2026/12/13 19:50:48 Servidor HTTPS 127.0.0.1:48443; datos privados /Users/c4rt/Documents/Codex/2026-12-11/necesito-que-completes-definitivamente-nuestro-proyecto/work/seguridad/cierre/montaje-activo/g9-security-al_tc7n_/mail.json
+2026/12/13 19:50:49 Servidor HTTPS 127.0.0.1:48443; datos privados /Users/c4rt/Documents/Codex/2026-12-11/necesito-que-completes-definitivamente-nuestro-proyecto/work/seguridad/cierre/montaje-activo/g9-security-al_tc7n_/mail.json
+2026/12/13 19:50:50 Servidor HTTPS 127.0.0.1:48443; datos privados /Users/c4rt/Documents/Codex/2026-12-11/necesito-que-completes-definitivamente-nuestro-proyecto/work/seguridad/cierre/montaje-activo/g9-security-al_tc7n_/restaurado/mail.json
