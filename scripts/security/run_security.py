@@ -100,6 +100,12 @@ try:
   def send(t,attachments=None):return request(mail,'/messages','POST',t,{'recipients':['kevin@interna'],'subject':'Seguridad Grupo 9','body':'Contenido ficticio controlado','attachments':attachments or []})
   certobj=x509.load_pem_x509_certificate(crt.read_bytes());spki=base64.b64encode(hashlib.sha256(certobj.public_key().public_bytes(serialization.Encoding.DER,serialization.PublicFormat.SubjectPublicKeyInfo)).digest()).decode()
   browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--ignore-certificate-errors-spki-list='+spki]);page=browser.new_page(viewport={'width':1300,'height':900});page.goto(f'http://127.0.0.1:{panel.server_port}')
+  for _ in range(150):
+   try:
+    if requests.get(gui+'/login',verify=str(crt),timeout=1).status_code==200:break
+   except requests.RequestException:pass
+   time.sleep(.1)
+  else:raise RuntimeError('GUI no inició')
   direct=browser.new_page(viewport={'width':1280,'height':850});direct.goto(gui+'/login')
   direct.get_by_label('Usuario',exact=True).fill('martin@interna');direct.get_by_label('Contraseña',exact=True).fill('incorrecta');direct.get_by_role('button',name='Iniciar sesión').click();direct.get_by_role('alert').wait_for();direct.screenshot(path=str(OUT/'DIRECTA-01-rechazo.png'),full_page=True)
   direct.get_by_label('Usuario',exact=True).fill('martin@interna');direct.get_by_label('Contraseña',exact=True).fill(env['DEMO_PASSWORD_MARTIN']);direct.get_by_role('button',name='Iniciar sesión').click();direct.get_by_role('navigation').wait_for();direct.screenshot(path=str(OUT/'DIRECTA-02-ingreso.png'),full_page=True)
